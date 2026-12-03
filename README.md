@@ -1,1 +1,101 @@
-# Aura-Asistent-inteligent-
+# Aura Asistente Inteligente
+
+Asistente personal para el teléfono de Yovany Moreno. Habla en español, de usted, y no simula lo que el teléfono no puede hacer.
+
+La versión 1.0 cubre la conversación, la hora, la batería, la salud del equipo, el clima, las notas, los recordatorios, el calendario, el control del teléfono, las llamadas y los SMS con confirmación, la traducción, la lectura de texto y de códigos QR, la calculadora, la búsqueda con fuente, el dólar en Venezuela, los gastos, el diagnóstico de red y las notificaciones activas.
+
+## Instalar el APK desde el teléfono
+
+1. En GitHub, abra la pestaña **Actions** de este repositorio.
+2. Entre en **Compilar APK**. Si acaba de unir cambios a `main`, espere a que termine. Si no hay ninguna ejecución, pulse **Run workflow**.
+3. Al terminar, abra la ejecución y descargue el artefacto `aura-asistente-apk`.
+4. Descomprima el archivo y toque `app-release.apk`.
+5. Si Android lo pide, permita instalar apps de este origen.
+
+Si no hay un almacén de claves en los secretos, ese APK está firmado con la clave de depuración. Sirve para uso personal. Un APK firmado después con otra clave no podrá actualizarlo: habrá que desinstalarlo, y se pierden las notas y los ajustes locales.
+
+## Crear el almacén de claves solo con el teléfono
+
+Hace falta Termux. Instálelo desde **F-Droid**, no desde Play Store: la copia de Play Store está abandonada y no sirve.
+
+En Termux:
+
+```sh
+pkg update
+pkg install openjdk-17
+keytool -genkeypair -v \
+  -keystore aura.jks \
+  -alias aura \
+  -keyalg RSA \
+  -keysize 2048 \
+  -validity 10000
+```
+
+Guarde las contraseñas. El alias tiene que ser `aura` si usa el nombre previsto en los secretos.
+
+Codifique el archivo (una sola línea, sin espacios):
+
+```sh
+base64 -w 0 aura.jks
+```
+
+Copie esa línea. No la pegue en el chat ni en un archivo del repositorio.
+
+En el navegador del teléfono, abra el repositorio en GitHub → **Settings** → **Secrets and variables** → **Actions** → **New repository secret** y cree:
+
+| Secreto | Valor |
+| --- | --- |
+| `KEYSTORE_BASE64` | la línea que produjo `base64` |
+| `KEYSTORE_PASSWORD` | contraseña del almacén |
+| `KEY_ALIAS` | `aura` |
+| `KEY_PASSWORD` | contraseña de la clave |
+
+Evite saltos de línea dentro de las contraseñas. Vuelva a ejecutar **Compilar APK**. Si los cuatro secretos existen, el APK se firma con ellos. Si falta alguno, se firma con la clave de depuración y la compilación igual termina.
+
+`android/key.properties` y los archivos `.jks` están en `.gitignore`. No los suba.
+
+## Ajustes restringidos (Android 13 y 14)
+
+Una app instalada fuera de Play Store no puede activar Accesibilidad ni el acceso a notificaciones hasta que usted lo permita:
+
+1. Ajustes → Aplicaciones → Aura Asistente Inteligente.
+2. Toque los tres puntos de arriba a la derecha.
+3. Toque **Permitir ajustes restringidos**.
+4. Vuelva a Aura → Permisos especiales y abra el permiso.
+
+La misma guía está dentro de la app, en **Permisos especiales**.
+
+## Motores
+
+Las claves se escriben en la app, en Ajustes o en la bienvenida. Se guardan en el almacén seguro de Android. No van en el repositorio.
+
+- **Sin clave.** La hora, la batería, la linterna, el volumen, el brillo, las notas, los cálculos y el resto de órdenes locales funcionan. El chat no inventa una respuesta.
+- **Gemini.** Clave de Google AI Studio. Es el motor principal. El modelo inicial es `gemini-flash-latest`. Si su clave admite otro, escríbalo en Ajustes (por ejemplo `gemini-3.8-flash`).
+- **OpenRouter.** Clave opcional. Solo se usa si Gemini responde 429, 408, un error 5xx o se agota el tiempo. Solo entran modelos cuyo nombre contiene `:free` y cuyo precio publicado es cero.
+- **Ollama.** Interruptor **Offline** en la pantalla principal. La URL inicial es `http://127.0.0.1:11434`. En el teléfono solo responde si Ollama está en marcha (Termux u otro equipo de su red). Modelos sugeridos: `qwen2.5:1.5b`, `gemma2:2b`, `llama3.2:3b`. Son lentos. Si no hay servidor, Aura lo dice y no inventa la respuesta.
+
+Cuando el texto sale del teléfono, la pantalla lo indica. La copia local de la conversación va cifrada.
+
+## Compilar en un equipo, si algún día tiene uno
+
+Hace falta Flutter estable y el SDK de Android. Java 21.
+
+```sh
+flutter pub get
+flutter analyze
+flutter test
+flutter build apk --release
+```
+
+El APK queda en `build/app/outputs/flutter-apk/app-release.apk`.
+
+## Android
+
+| | |
+| --- | --- |
+| Identificador | `com.aura.asistente` |
+| Mínimo | Android 8.0 (API 26) |
+| Objetivo | Android 14 (API 34), el Tecno POVA 5 |
+| Compilación | API 37, exigida por las bibliotecas; no cambia el comportamiento en Android 14 |
+
+Los detalles de lo que no hace esta versión están en [LIMITACIONES.md](LIMITACIONES.md). El historial está en [CHANGELOG.md](CHANGELOG.md).

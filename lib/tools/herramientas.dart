@@ -171,12 +171,21 @@ class _Salud extends Herramienta {
     String? version;
     DateTime? parche;
     String? errorParcial;
+    List<Map<String, dynamic>>? uso;
+    String? avisoUso;
     try {
       bateria = await s.nativo.bateria();
       disco = await s.nativo.almacenamiento();
       ram = await s.nativo.memoria();
     } on NativoException catch (e) {
       errorParcial = e.mensaje;
+    }
+    try {
+      uso = await s.nativo.usoHoy();
+    } on NativoException catch (e) {
+      avisoUso = e.esPermiso
+          ? 'Sin el acceso de uso no puedo decir qué aplicaciones estuvieron en primer plano hoy.'
+          : e.mensaje;
     }
     try {
       final info = await (s.dispositivo ?? DeviceInfoPlugin()).androidInfo;
@@ -210,9 +219,14 @@ class _Salud extends Herramienta {
         },
     ];
     final puntaje = resultado.puntaje;
-    final voz = puntaje == null
+    var voz = puntaje == null
         ? 'No pude medir la salud del teléfono. ${errorParcial ?? ''}'
         : 'La salud del teléfono es $puntaje de 100, ${_nombre(ctx)}.';
+    if (uso != null && uso.isNotEmpty) {
+      voz = '$voz Hoy, ${uso.first['nombre']} estuvo ${uso.first['minutos']} minutos en primer plano.';
+    } else if (avisoUso != null) {
+      voz = '$voz $avisoUso';
+    }
     return ResultadoHerramienta(
       voz: voz,
       exito: puntaje != null,
@@ -226,7 +240,12 @@ class _Salud extends Herramienta {
           'almacenamiento': ?disco,
           'memoria': ?ram,
           'aviso': ?errorParcial,
+          'uso': ?uso,
+          'avisoUso': ?avisoUso,
         },
+        acciones: avisoUso == null
+            ? const []
+            : [AccionTarjeta.abrirAjuste('Abrir acceso de uso', 'acceso_uso')],
       ),
       datos: {'puntaje': puntaje, 'factores': factores},
     );

@@ -205,6 +205,15 @@ class _Salud extends StatelessWidget {
               padding: const EdgeInsets.only(top: 4),
               child: Text('${f['nombre']}: ${f['explicacion']}', style: const TextStyle(fontSize: 13, color: AuraColors.textoSuave)),
             ),
+        if (datos['avisoUso'] != null)
+          Padding(
+            padding: const EdgeInsets.only(top: 8),
+            child: Text('${datos['avisoUso']}', style: const TextStyle(fontSize: 13, color: AuraColors.textoSuave)),
+          ),
+        if (datos['uso'] is List)
+          for (final app in (datos['uso'] as List).take(5))
+            if (app is Map)
+              Text('${app['nombre']}: ${app['minutos']} min en primer plano', style: const TextStyle(fontSize: 13)),
       ],
     );
   }
