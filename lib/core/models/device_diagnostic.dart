@@ -1,5 +1,5 @@
 class DeviceDiagnostic {
-  final double batteryLevel; // 0.0 a 1.0
+  final double batteryLevel;
   final bool isCharging;
   final double ramAvailableGB;
   final double ramTotalGB;
@@ -7,7 +7,7 @@ class DeviceDiagnostic {
   final double storageTotalGB;
   final String androidVersion;
   final String securityPatch;
-  final String networkStatus; // 'Conectado (Wi-Fi)', 'Conectado (Móvil)', 'Sin conexión'
+  final String networkStatus;
 
   const DeviceDiagnostic({
     required this.batteryLevel,
@@ -64,4 +64,6 @@ class DeviceDiagnostic {
       return 'El sistema opera en condiciones óptimas. Todos los parámetros principales están dentro del rango seguro.';
     }
 
-    return 'Puntaje de $score/100 debido a: ${reasons.join(
+    return 'Puntaje de $score/100 debido a: ${reasons.join(" ")}';
+  }
+}
