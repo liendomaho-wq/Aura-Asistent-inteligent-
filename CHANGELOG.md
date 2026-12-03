@@ -1,0 +1,1 @@
+# Changelog\n\n## 1.0.0\n- Versión inicial Fase 1: Núcleo neuronal, chat, permisos, herramientas base y almacenamiento seguro.\n
