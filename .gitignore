@@ -44,5 +44,10 @@ app.*.map.json
 /android/app/profile
 /android/app/release
 
+# Firma. Nunca se sube el almacén de claves ni sus contraseñas.
+android/key.properties
+**/*.jks
+**/*.keystore
+
 # Widget Preview related
 .widget_preview/

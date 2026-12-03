@@ -6,7 +6,8 @@ class AvisoInterpretado {
     required this.segundos,
     required this.texto,
     required this.cuando,
-  }) : esTemporizador = true;
+  })  : esTemporizador = true,
+        esAlarmaDeReloj = false;
 
   const AvisoInterpretado.fecha({
     required this.cuando,
@@ -27,7 +28,7 @@ final _temporizador = RegExp(
 );
 
 final _hora = RegExp(
-  r'a las\s+(\d{1,2}|[a-z]+)(?:[: y]\s*(\d{1,2}|[a-z]+))?(?:\s+de la\s+(manana|tarde|noche))?',
+  r'a las\s+(\d{1,2}|[a-z]+)(?:\s*:\s*(\d{1,2})|\s+y\s+(\d{1,2}|[a-z]+))?(?:\s+de la\s+(manana|tarde|noche))?',
 );
 
 /// Interpreta "temporizador 5 minutos", "recuérdame a las 8 comprar pan"
@@ -62,11 +63,11 @@ AvisoInterpretado? interpretarAviso(String frase, DateTime ahora) {
   if (!RegExp(r'recuerd|alarma|avisa|cita').hasMatch(normal)) return null;
 
   var h = numeroDesde(hora.group(1)!)?.round();
-  final minutoToken = hora.group(2);
+  final minutoToken = hora.group(2) ?? hora.group(3);
   var minuto = minutoToken == null ? 0 : numeroDesde(minutoToken)?.round();
   if (h == null || minuto == null || h > 24 || minuto > 59) return null;
   if (h == 24) h = 0;
-  final periodo = hora.group(3);
+  final periodo = hora.group(4);
   if (periodo == 'tarde' && h < 12) h += 12;
   if (periodo == 'noche' && h < 12) h += 12;
   if (periodo == 'manana' && h == 12) h = 0;

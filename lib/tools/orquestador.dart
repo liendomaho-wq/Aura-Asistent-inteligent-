@@ -149,45 +149,36 @@ class Orquestador {
     String? aviso;
 
     try {
-      for (var ronda = 0; ronda < 3; ronda++) {
-        final respuesta = await motor.responder(
-          offline: ajustes.modoOffline,
-          sistema: sistema.toString(),
-          mensajes: mensajes,
-          herramientas: _esquemas(),
-          tieneGemini: ajustes.tieneGemini,
-          tieneOpenRouter: ajustes.tieneOpenRouter,
-          claveGemini: ajustes.claveGemini,
-          claveOpenRouter: ajustes.claveOpenRouter,
-          modeloGemini: ajustes.modeloGemini,
-          modeloOpenRouter: ajustes.modeloOpenRouter,
-          urlOllama: ajustes.urlOllama,
-          modeloOllama: ajustes.modeloOllama,
-          alLlegarTexto: alLlegarTexto,
-        );
-        origen = respuesta.motor;
-        aviso = respuesta.aviso ?? aviso;
-        final turno = respuesta.turno;
-        if (!turno.pideHerramienta) {
-          final visual = interpretarRespuestaModelo(turno.texto ?? '', origen: _etiqueta(origen, aviso));
-          tarjetas.add(visual.tarjeta);
-          voz = visual.habla;
-          break;
-        }
-        mensajes.add(MensajeIa.modelo(turno.texto, llamadas: turno.llamadas));
+      // Una sola ronda: si el modelo pide una herramienta, su tarjeta es la
+      // respuesta. No se le pide que reescriba las cifras.
+      final respuesta = await motor.responder(
+        offline: ajustes.modoOffline,
+        sistema: sistema.toString(),
+        mensajes: mensajes,
+        herramientas: _esquemas(),
+        tieneGemini: ajustes.tieneGemini,
+        tieneOpenRouter: ajustes.tieneOpenRouter,
+        claveGemini: ajustes.claveGemini,
+        claveOpenRouter: ajustes.claveOpenRouter,
+        modeloGemini: ajustes.modeloGemini,
+        modeloOpenRouter: ajustes.modeloOpenRouter,
+        urlOllama: ajustes.urlOllama,
+        modeloOllama: ajustes.modeloOllama,
+        alLlegarTexto: alLlegarTexto,
+      );
+      origen = respuesta.motor;
+      aviso = respuesta.aviso ?? aviso;
+      final turno = respuesta.turno;
+      if (!turno.pideHerramienta) {
+        final visual = interpretarRespuestaModelo(turno.texto ?? '', origen: _etiqueta(origen, aviso));
+        tarjetas.add(visual.tarjeta);
+        voz = visual.habla;
+      } else {
         for (final llamada in turno.llamadas) {
           final resultado = await _ejecutar(llamada.nombre, llamada.argumentos, ctx);
           tarjetas.add(resultado.tarjeta.conOrigen(_etiqueta(origen, aviso)));
           voz = resultado.voz;
-          mensajes.add(MensajeIa.herramienta(
-            nombreHerramienta: llamada.nombre,
-            idLlamada: llamada.id,
-            resultado: resultado.datos,
-          ));
         }
-        // La tarjeta de la herramienta ya muestra el dato real. No se pide
-        // al modelo que lo reescriba: así no puede alterar las cifras.
-        break;
       }
     } on ErrorMotor catch (e) {
       final guia = ajustes.modoOffline

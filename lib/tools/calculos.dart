@@ -41,7 +41,7 @@ ResultadoCalculo? calcularExpresion(String entrada) {
   try {
     final expresion = GrammarParser().parse(limpia);
     final valor = RealEvaluator().evaluate(expresion);
-    if (valor is! num || valor.isNaN || valor.isInfinite) return null;
+    if (valor.isNaN || valor.isInfinite) return null;
     return ResultadoCalculo(entrada.trim(), valor.toDouble());
   } catch (_) {
     return null;
