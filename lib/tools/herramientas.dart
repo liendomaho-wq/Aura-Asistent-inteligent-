@@ -25,6 +25,7 @@ import 'herramienta.dart';
 import 'herramientas_fase2.dart';
 import 'herramientas_fase3.dart';
 import 'herramientas_fase4.dart';
+import 'herramientas_fase5.dart';
 
 /// Dependencias reales que comparten las herramientas.
 class ServiciosAura {
@@ -80,6 +81,7 @@ List<Herramienta> crearHerramientas(ServiciosAura s) => [
       ...crearHerramientasFase2(s),
       ...crearHerramientasFase3(s),
       ...crearHerramientasFase4(s),
+      ...crearHerramientasFase5(s),
     ];
 
 ResultadoHerramienta _error(String titulo, String detalle) =>
