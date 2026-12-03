@@ -1,1 +1,29 @@
-import 'package:flutter/material.dart';\nimport 'package:flutter_riverpod/flutter_riverpod.dart';\n\nvoid main() {\n  runApp(const ProviderScope(child: DevCorpApp()));\n}\n\nclass DevCorpApp extends StatelessWidget {\n  const DevCorpApp({super.key});\n\n  @override\n\n  Widget build(BuildContext context) {\n    return MaterialApp(\n      title: 'Aura Asistent inteligent',\n      theme: ThemeData(\n        brightness: Brightness.dark,\n        scaffoldBackgroundColor: const Color(0xFF05070F),\n        colorScheme: const ColorScheme.dark(\n          primary: Color(0xFF00E5FF),\n          secondary: Color(0xFF7C4DFF),\n          surface: Color(0xFF0B1226),\n        ),\n        useMaterial3: true,\n      ),\n      home: const HomeScreen(),\n    );\n  }\n}\n\nclass HomeScreen extends StatelessWidget {\n  const HomeScreen({super.key});\n\n  @override\n  Widget build(BuildContext context) {\n    return Scaffold(\n      appBar: AppBar(\n        title: const Text('Aura Asistente Inteligente'),\n        backgroundColor: const Color(0xFF0B1226),\n      ),\n      body: const Center(\n        child: Padding(\n          padding: EdgeInsets.all(16),\n          child: Text(\n            'Bienvenido, Don Yovany. Aura está inicializada y lista.',\n            textAlign: TextAlign.center,\n            style: TextStyle(fontSize: 18, color: Colors.white70),\n          ),\n        ),\n      ),\n    );\n  }\n}\n
+import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'features/onboarding/onboarding_screen.dart';
+
+void main() {
+  runApp(const ProviderScope(child: DevCorpApp()));
+}
+
+class DevCorpApp extends StatelessWidget {
+  const DevCorpApp({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return MaterialApp(
+      title: 'Aura Asistente Inteligente',
+      theme: ThemeData(
+        brightness: Brightness.dark,
+        scaffoldBackgroundColor: const Color(0xFF05070F),
+        colorScheme: const ColorScheme.dark(
+          primary: Color(0xFF00E5FF),
+          secondary: Color(0xFF7C4DFF),
+          surface: Color(0xFF0B1226),
+        ),
+        useMaterial3: true,
+      ),
+      home: const OnboardingScreen(),
+    );
+  }
+}
