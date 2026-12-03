@@ -45,7 +45,7 @@ Esto es lo que Aura no hace, o hace solo en parte, y por qué. No hay funciones 
 - El clima es Open-Meteo, con la ubicación aproximada (solo `ACCESS_COARSE_LOCATION`) o con la ciudad que usted diga. Si niega la ubicación, pida «clima en Maracaibo».
 - La búsqueda cita Wikipedia en español y, si no hay artículo, la respuesta instantánea de DuckDuckGo. No es una búsqueda web completa.
 - El diagnóstico de red mide latencia HTTP (no un ping ICMP) y una sola descarga corta de 200 KB. No es un test de velocidad de laboratorio. La IP es la local de la interfaz, no la IP pública.
-- La traducción y el OCR son de ML Kit, en el teléfono. El primer uso de un idioma descarga el modelo. El APK release pesa unos 157 MB por esas bibliotecas. Idiomas de traducción: español, inglés, portugués, francés, italiano y alemán.
+- La traducción y el OCR son de ML Kit, en el teléfono. El primer uso de un idioma descarga el modelo. El APK release de la 1.1 pesa unos 208 MB: ML Kit, el lector de PDF y Vosk. El modelo de «Oye Aura» no va dentro del APK; se descarga aparte. Idiomas de traducción: español, inglés, portugués, francés, italiano y alemán.
 - El calendario y los contactos se leen con los contratos de Android (`CalendarContract` y `ContactsContract`). No se usan `device_calendar` ni `flutter_contacts`: el primero no compila con las versiones actuales de `timezone` y el segundo cambió su API de forma incompatible.
 - `sqlite3_flutter_libs` no se incluye: desde sqlite3 3 la base usa sus propios binarios.
 
