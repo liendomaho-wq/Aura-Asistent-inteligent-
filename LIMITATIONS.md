@@ -1,0 +1,1 @@
+# Limitaciones Reales\n\n- Sin root: ciertas acciones de sistema profundo requieren la guía manual de Ajustes Restringidos.\n- Acciones críticas (llamadas, SMS, pagos) requieren siempre confirmación explícita de Yovany.\n
