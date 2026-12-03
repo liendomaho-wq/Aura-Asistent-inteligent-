@@ -67,7 +67,7 @@ class _ItemPermiso {
 }
 
 const _items = [
-  _ItemPermiso('accesibilidad', 'accesibilidad', 'Accesibilidad', 'Permite bloquear la pantalla, abrir el panel de notificaciones y volver atrás. No lee el contenido de otras apps.', true),
+  _ItemPermiso('accesibilidad', 'accesibilidad', 'Accesibilidad', 'Permite acciones globales y, solo cuando usted lo confirma, leer el texto visible. No se guarda. Si lo activó en una versión anterior, desactívelo y actívelo de nuevo.', true),
   _ItemPermiso('acceso_notificaciones', 'acceso_notificaciones', 'Acceso a notificaciones', 'Permite leer las notificaciones activas para resumirlas. No se guardan en disco.', true),
   _ItemPermiso('superposicion', 'superposicion', 'Dibujar encima', 'Si lo concede y activa «Oye Aura», aparece un botón flotante. Sin el permiso, la escucha puede seguir con la notificación, pero el botón no se muestra.', false),
   _ItemPermiso('acceso_uso', 'acceso_uso', 'Acceso de uso', 'Permite ver qué apps estuvieron en primer plano hoy. Sin este permiso esa cifra no aparece.', false),

@@ -2777,6 +2777,406 @@ class ActasCompanion extends UpdateCompanion<Acta> {
   }
 }
 
+class $RutinasTable extends Rutinas with TableInfo<$RutinasTable, Rutina> {
+  @override
+  final GeneratedDatabase attachedDatabase;
+  final String? _alias;
+  $RutinasTable(this.attachedDatabase, [this._alias]);
+  static const VerificationMeta _idMeta = const VerificationMeta('id');
+  @override
+  late final GeneratedColumn<int> id = GeneratedColumn<int>(
+    'id',
+    aliasedName,
+    false,
+    hasAutoIncrement: true,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+    defaultConstraints: GeneratedColumn.constraintIsAlways(
+      'PRIMARY KEY AUTOINCREMENT',
+    ),
+  );
+  static const VerificationMeta _nombreMeta = const VerificationMeta('nombre');
+  @override
+  late final GeneratedColumn<String> nombre = GeneratedColumn<String>(
+    'nombre',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _pasosMeta = const VerificationMeta('pasos');
+  @override
+  late final GeneratedColumn<String> pasos = GeneratedColumn<String>(
+    'pasos',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _umbralBateriaMeta = const VerificationMeta(
+    'umbralBateria',
+  );
+  @override
+  late final GeneratedColumn<int> umbralBateria = GeneratedColumn<int>(
+    'umbral_bateria',
+    aliasedName,
+    true,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _activaMeta = const VerificationMeta('activa');
+  @override
+  late final GeneratedColumn<bool> activa = GeneratedColumn<bool>(
+    'activa',
+    aliasedName,
+    false,
+    type: DriftSqlType.bool,
+    requiredDuringInsert: false,
+    defaultConstraints: GeneratedColumn.constraintIsAlways(
+      'CHECK ("activa" IN (0, 1))',
+    ),
+    defaultValue: const Constant(true),
+  );
+  static const VerificationMeta _creadaMeta = const VerificationMeta('creada');
+  @override
+  late final GeneratedColumn<DateTime> creada = GeneratedColumn<DateTime>(
+    'creada',
+    aliasedName,
+    false,
+    type: DriftSqlType.dateTime,
+    requiredDuringInsert: true,
+  );
+  @override
+  List<GeneratedColumn> get $columns => [
+    id,
+    nombre,
+    pasos,
+    umbralBateria,
+    activa,
+    creada,
+  ];
+  @override
+  String get aliasedName => _alias ?? actualTableName;
+  @override
+  String get actualTableName => $name;
+  static const String $name = 'rutinas';
+  @override
+  VerificationContext validateIntegrity(
+    Insertable<Rutina> instance, {
+    bool isInserting = false,
+  }) {
+    final context = VerificationContext();
+    final data = instance.toColumns(true);
+    if (data.containsKey('id')) {
+      context.handle(_idMeta, id.isAcceptableOrUnknown(data['id']!, _idMeta));
+    }
+    if (data.containsKey('nombre')) {
+      context.handle(
+        _nombreMeta,
+        nombre.isAcceptableOrUnknown(data['nombre']!, _nombreMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_nombreMeta);
+    }
+    if (data.containsKey('pasos')) {
+      context.handle(
+        _pasosMeta,
+        pasos.isAcceptableOrUnknown(data['pasos']!, _pasosMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_pasosMeta);
+    }
+    if (data.containsKey('umbral_bateria')) {
+      context.handle(
+        _umbralBateriaMeta,
+        umbralBateria.isAcceptableOrUnknown(
+          data['umbral_bateria']!,
+          _umbralBateriaMeta,
+        ),
+      );
+    }
+    if (data.containsKey('activa')) {
+      context.handle(
+        _activaMeta,
+        activa.isAcceptableOrUnknown(data['activa']!, _activaMeta),
+      );
+    }
+    if (data.containsKey('creada')) {
+      context.handle(
+        _creadaMeta,
+        creada.isAcceptableOrUnknown(data['creada']!, _creadaMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_creadaMeta);
+    }
+    return context;
+  }
+
+  @override
+  Set<GeneratedColumn> get $primaryKey => {id};
+  @override
+  Rutina map(Map<String, dynamic> data, {String? tablePrefix}) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return Rutina(
+      id: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}id'],
+      )!,
+      nombre: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}nombre'],
+      )!,
+      pasos: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}pasos'],
+      )!,
+      umbralBateria: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}umbral_bateria'],
+      ),
+      activa: attachedDatabase.typeMapping.read(
+        DriftSqlType.bool,
+        data['${effectivePrefix}activa'],
+      )!,
+      creada: attachedDatabase.typeMapping.read(
+        DriftSqlType.dateTime,
+        data['${effectivePrefix}creada'],
+      )!,
+    );
+  }
+
+  @override
+  $RutinasTable createAlias(String alias) {
+    return $RutinasTable(attachedDatabase, alias);
+  }
+}
+
+class Rutina extends DataClass implements Insertable<Rutina> {
+  final int id;
+  final String nombre;
+  final String pasos;
+  final int? umbralBateria;
+  final bool activa;
+  final DateTime creada;
+  const Rutina({
+    required this.id,
+    required this.nombre,
+    required this.pasos,
+    this.umbralBateria,
+    required this.activa,
+    required this.creada,
+  });
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    map['id'] = Variable<int>(id);
+    map['nombre'] = Variable<String>(nombre);
+    map['pasos'] = Variable<String>(pasos);
+    if (!nullToAbsent || umbralBateria != null) {
+      map['umbral_bateria'] = Variable<int>(umbralBateria);
+    }
+    map['activa'] = Variable<bool>(activa);
+    map['creada'] = Variable<DateTime>(creada);
+    return map;
+  }
+
+  RutinasCompanion toCompanion(bool nullToAbsent) {
+    return RutinasCompanion(
+      id: Value(id),
+      nombre: Value(nombre),
+      pasos: Value(pasos),
+      umbralBateria: umbralBateria == null && nullToAbsent
+          ? const Value.absent()
+          : Value(umbralBateria),
+      activa: Value(activa),
+      creada: Value(creada),
+    );
+  }
+
+  factory Rutina.fromJson(
+    Map<String, dynamic> json, {
+    ValueSerializer? serializer,
+  }) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return Rutina(
+      id: serializer.fromJson<int>(json['id']),
+      nombre: serializer.fromJson<String>(json['nombre']),
+      pasos: serializer.fromJson<String>(json['pasos']),
+      umbralBateria: serializer.fromJson<int?>(json['umbralBateria']),
+      activa: serializer.fromJson<bool>(json['activa']),
+      creada: serializer.fromJson<DateTime>(json['creada']),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'id': serializer.toJson<int>(id),
+      'nombre': serializer.toJson<String>(nombre),
+      'pasos': serializer.toJson<String>(pasos),
+      'umbralBateria': serializer.toJson<int?>(umbralBateria),
+      'activa': serializer.toJson<bool>(activa),
+      'creada': serializer.toJson<DateTime>(creada),
+    };
+  }
+
+  Rutina copyWith({
+    int? id,
+    String? nombre,
+    String? pasos,
+    Value<int?> umbralBateria = const Value.absent(),
+    bool? activa,
+    DateTime? creada,
+  }) => Rutina(
+    id: id ?? this.id,
+    nombre: nombre ?? this.nombre,
+    pasos: pasos ?? this.pasos,
+    umbralBateria: umbralBateria.present
+        ? umbralBateria.value
+        : this.umbralBateria,
+    activa: activa ?? this.activa,
+    creada: creada ?? this.creada,
+  );
+  Rutina copyWithCompanion(RutinasCompanion data) {
+    return Rutina(
+      id: data.id.present ? data.id.value : this.id,
+      nombre: data.nombre.present ? data.nombre.value : this.nombre,
+      pasos: data.pasos.present ? data.pasos.value : this.pasos,
+      umbralBateria: data.umbralBateria.present
+          ? data.umbralBateria.value
+          : this.umbralBateria,
+      activa: data.activa.present ? data.activa.value : this.activa,
+      creada: data.creada.present ? data.creada.value : this.creada,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('Rutina(')
+          ..write('id: $id, ')
+          ..write('nombre: $nombre, ')
+          ..write('pasos: $pasos, ')
+          ..write('umbralBateria: $umbralBateria, ')
+          ..write('activa: $activa, ')
+          ..write('creada: $creada')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode =>
+      Object.hash(id, nombre, pasos, umbralBateria, activa, creada);
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is Rutina &&
+          other.id == this.id &&
+          other.nombre == this.nombre &&
+          other.pasos == this.pasos &&
+          other.umbralBateria == this.umbralBateria &&
+          other.activa == this.activa &&
+          other.creada == this.creada);
+}
+
+class RutinasCompanion extends UpdateCompanion<Rutina> {
+  final Value<int> id;
+  final Value<String> nombre;
+  final Value<String> pasos;
+  final Value<int?> umbralBateria;
+  final Value<bool> activa;
+  final Value<DateTime> creada;
+  const RutinasCompanion({
+    this.id = const Value.absent(),
+    this.nombre = const Value.absent(),
+    this.pasos = const Value.absent(),
+    this.umbralBateria = const Value.absent(),
+    this.activa = const Value.absent(),
+    this.creada = const Value.absent(),
+  });
+  RutinasCompanion.insert({
+    this.id = const Value.absent(),
+    required String nombre,
+    required String pasos,
+    this.umbralBateria = const Value.absent(),
+    this.activa = const Value.absent(),
+    required DateTime creada,
+  }) : nombre = Value(nombre),
+       pasos = Value(pasos),
+       creada = Value(creada);
+  static Insertable<Rutina> custom({
+    Expression<int>? id,
+    Expression<String>? nombre,
+    Expression<String>? pasos,
+    Expression<int>? umbralBateria,
+    Expression<bool>? activa,
+    Expression<DateTime>? creada,
+  }) {
+    return RawValuesInsertable({
+      if (id != null) 'id': id,
+      if (nombre != null) 'nombre': nombre,
+      if (pasos != null) 'pasos': pasos,
+      if (umbralBateria != null) 'umbral_bateria': umbralBateria,
+      if (activa != null) 'activa': activa,
+      if (creada != null) 'creada': creada,
+    });
+  }
+
+  RutinasCompanion copyWith({
+    Value<int>? id,
+    Value<String>? nombre,
+    Value<String>? pasos,
+    Value<int?>? umbralBateria,
+    Value<bool>? activa,
+    Value<DateTime>? creada,
+  }) {
+    return RutinasCompanion(
+      id: id ?? this.id,
+      nombre: nombre ?? this.nombre,
+      pasos: pasos ?? this.pasos,
+      umbralBateria: umbralBateria ?? this.umbralBateria,
+      activa: activa ?? this.activa,
+      creada: creada ?? this.creada,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (id.present) {
+      map['id'] = Variable<int>(id.value);
+    }
+    if (nombre.present) {
+      map['nombre'] = Variable<String>(nombre.value);
+    }
+    if (pasos.present) {
+      map['pasos'] = Variable<String>(pasos.value);
+    }
+    if (umbralBateria.present) {
+      map['umbral_bateria'] = Variable<int>(umbralBateria.value);
+    }
+    if (activa.present) {
+      map['activa'] = Variable<bool>(activa.value);
+    }
+    if (creada.present) {
+      map['creada'] = Variable<DateTime>(creada.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('RutinasCompanion(')
+          ..write('id: $id, ')
+          ..write('nombre: $nombre, ')
+          ..write('pasos: $pasos, ')
+          ..write('umbralBateria: $umbralBateria, ')
+          ..write('activa: $activa, ')
+          ..write('creada: $creada')
+          ..write(')'))
+        .toString();
+  }
+}
+
 abstract class _$BaseDatos extends GeneratedDatabase {
   _$BaseDatos(QueryExecutor e) : super(e);
   $BaseDatosManager get managers => $BaseDatosManager(this);
@@ -2788,6 +3188,7 @@ abstract class _$BaseDatos extends GeneratedDatabase {
   late final $HabitosTable habitos = $HabitosTable(this);
   late final $MarcasHabitoTable marcasHabito = $MarcasHabitoTable(this);
   late final $ActasTable actas = $ActasTable(this);
+  late final $RutinasTable rutinas = $RutinasTable(this);
   @override
   Iterable<TableInfo<Table, Object?>> get allTables =>
       allSchemaEntities.whereType<TableInfo<Table, Object?>>();
@@ -2801,6 +3202,7 @@ abstract class _$BaseDatos extends GeneratedDatabase {
     habitos,
     marcasHabito,
     actas,
+    rutinas,
   ];
 }
 
@@ -4354,6 +4756,222 @@ typedef $$ActasTableProcessedTableManager =
       Acta,
       PrefetchHooks Function()
     >;
+typedef $$RutinasTableCreateCompanionBuilder = RutinasCompanion Function({
+  Value<int> id,
+  required String nombre,
+  required String pasos,
+  Value<int?> umbralBateria,
+  Value<bool> activa,
+  required DateTime creada,
+});
+typedef $$RutinasTableUpdateCompanionBuilder = RutinasCompanion Function({
+  Value<int> id,
+  Value<String> nombre,
+  Value<String> pasos,
+  Value<int?> umbralBateria,
+  Value<bool> activa,
+  Value<DateTime> creada,
+});
+
+class $$RutinasTableFilterComposer
+    extends Composer<_$BaseDatos, $RutinasTable> {
+  $$RutinasTableFilterComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnFilters<int> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get nombre => $composableBuilder(
+    column: $table.nombre,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get pasos => $composableBuilder(
+    column: $table.pasos,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get umbralBateria => $composableBuilder(
+    column: $table.umbralBateria,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<bool> get activa => $composableBuilder(
+    column: $table.activa,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<DateTime> get creada => $composableBuilder(
+    column: $table.creada,
+    builder: (column) => ColumnFilters(column),
+  );
+}
+
+class $$RutinasTableOrderingComposer
+    extends Composer<_$BaseDatos, $RutinasTable> {
+  $$RutinasTableOrderingComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnOrderings<int> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get nombre => $composableBuilder(
+    column: $table.nombre,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get pasos => $composableBuilder(
+    column: $table.pasos,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get umbralBateria => $composableBuilder(
+    column: $table.umbralBateria,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<bool> get activa => $composableBuilder(
+    column: $table.activa,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<DateTime> get creada => $composableBuilder(
+    column: $table.creada,
+    builder: (column) => ColumnOrderings(column),
+  );
+}
+
+class $$RutinasTableAnnotationComposer
+    extends Composer<_$BaseDatos, $RutinasTable> {
+  $$RutinasTableAnnotationComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  GeneratedColumn<int> get id =>
+      $composableBuilder(column: $table.id, builder: (column) => column);
+
+  GeneratedColumn<String> get nombre =>
+      $composableBuilder(column: $table.nombre, builder: (column) => column);
+
+  GeneratedColumn<String> get pasos =>
+      $composableBuilder(column: $table.pasos, builder: (column) => column);
+
+  GeneratedColumn<int> get umbralBateria => $composableBuilder(
+    column: $table.umbralBateria,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<bool> get activa =>
+      $composableBuilder(column: $table.activa, builder: (column) => column);
+
+  GeneratedColumn<DateTime> get creada =>
+      $composableBuilder(column: $table.creada, builder: (column) => column);
+}
+
+class $$RutinasTableTableManager
+    extends
+        RootTableManager<
+          _$BaseDatos,
+          $RutinasTable,
+          Rutina,
+          $$RutinasTableFilterComposer,
+          $$RutinasTableOrderingComposer,
+          $$RutinasTableAnnotationComposer,
+          $$RutinasTableCreateCompanionBuilder,
+          $$RutinasTableUpdateCompanionBuilder,
+          (Rutina, BaseReferences<_$BaseDatos, $RutinasTable, Rutina>),
+          Rutina,
+          PrefetchHooks Function()
+        > {
+  $$RutinasTableTableManager(_$BaseDatos db, $RutinasTable table)
+    : super(
+        TableManagerState(
+          db: db,
+          table: table,
+          createFilteringComposer: () =>
+              $$RutinasTableFilterComposer($db: db, $table: table),
+          createOrderingComposer: () =>
+              $$RutinasTableOrderingComposer($db: db, $table: table),
+          createComputedFieldComposer: () =>
+              $$RutinasTableAnnotationComposer($db: db, $table: table),
+          updateCompanionCallback:
+              ({
+                Value<int> id = const Value.absent(),
+                Value<String> nombre = const Value.absent(),
+                Value<String> pasos = const Value.absent(),
+                Value<int?> umbralBateria = const Value.absent(),
+                Value<bool> activa = const Value.absent(),
+                Value<DateTime> creada = const Value.absent(),
+              }) => RutinasCompanion(
+                id: id,
+                nombre: nombre,
+                pasos: pasos,
+                umbralBateria: umbralBateria,
+                activa: activa,
+                creada: creada,
+              ),
+          createCompanionCallback:
+              ({
+                Value<int> id = const Value.absent(),
+                required String nombre,
+                required String pasos,
+                Value<int?> umbralBateria = const Value.absent(),
+                Value<bool> activa = const Value.absent(),
+                required DateTime creada,
+              }) => RutinasCompanion.insert(
+                id: id,
+                nombre: nombre,
+                pasos: pasos,
+                umbralBateria: umbralBateria,
+                activa: activa,
+                creada: creada,
+              ),
+          withReferenceMapper: (p0) => p0
+              .map(
+                (e) => (
+                  e.readTable<$RutinasTable, Rutina>(table),
+                  BaseReferences<_$BaseDatos, $RutinasTable, Rutina>(
+                    db,
+                    table,
+                    e,
+                  ),
+                ),
+              )
+              .toList(),
+          prefetchHooksCallback: null,
+        ),
+      );
+}
+
+typedef $$RutinasTableProcessedTableManager =
+    ProcessedTableManager<
+      _$BaseDatos,
+      $RutinasTable,
+      Rutina,
+      $$RutinasTableFilterComposer,
+      $$RutinasTableOrderingComposer,
+      $$RutinasTableAnnotationComposer,
+      $$RutinasTableCreateCompanionBuilder,
+      $$RutinasTableUpdateCompanionBuilder,
+      (Rutina, BaseReferences<_$BaseDatos, $RutinasTable, Rutina>),
+      Rutina,
+      PrefetchHooks Function()
+    >;
 
 class $BaseDatosManager {
   final _$BaseDatos _db;
@@ -4374,4 +4992,6 @@ class $BaseDatosManager {
       $$MarcasHabitoTableTableManager(_db, _db.marcasHabito);
   $$ActasTableTableManager get actas =>
       $$ActasTableTableManager(_db, _db.actas);
+  $$RutinasTableTableManager get rutinas =>
+      $$RutinasTableTableManager(_db, _db.rutinas);
 }

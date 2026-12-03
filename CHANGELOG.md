@@ -1,5 +1,16 @@
 # Registro de cambios
 
+## 1.2.0 — 3 de diciembre de 2026
+
+Salud del sistema, accesibilidad y automatización local.
+
+- Tarjeta de sistema con el estado térmico, la corriente y el tiempo de carga que Android entrega, el tiempo encendido, la pantalla, la versión y el tamaño del APK. Esas cifras no alteran el puntaje 0-100.
+- Lista de sensores por nombre, sin lecturas inventadas.
+- Estado de accesibilidad: escala de texto, animación, TalkBack, contraste y servicios activos. El tamaño del texto del sistema se cambia solo con permiso y confirmación.
+- Lectura del texto visible de la ventana actual, con confirmación y sin guardarlo. Si el servicio se activó en una versión anterior, hay que desactivarlo y activarlo de nuevo.
+- Rutinas locales (presets Noche y Ahorro, o pasos propios). Se confirman al guardar, al ejecutar y al borrar. Si la batería baja del umbral al abrir Aura, se avisa y no se ejecutan solas.
+- Aura no publica en redes. Si se lo piden, lo dice y, como mucho, abre la hoja de compartir para que usted elija.
+
 ## 1.1.0 — 3 de diciembre de 2026
 
 Voz avanzada, comunicación y productividad. Cada función muestra una tarjeta y, si la voz está activa, se lee.

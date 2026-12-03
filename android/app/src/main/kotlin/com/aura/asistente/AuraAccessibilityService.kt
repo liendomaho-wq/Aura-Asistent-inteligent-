@@ -2,12 +2,11 @@ package com.aura.asistente
 
 import android.accessibilityservice.AccessibilityService
 import android.view.accessibility.AccessibilityEvent
+import android.view.accessibility.AccessibilityNodeInfo
 
 /**
- * Servicio de accesibilidad de Aura. En la Fase 1 solo ejecuta acciones
- * globales que el usuario pide en voz alta (bloquear pantalla, abrir el panel
- * de notificaciones o los ajustes rápidos, captura de pantalla, atrás, inicio).
- * No lee el contenido de la pantalla (canRetrieveWindowContent=false).
+ * Acciones globales y, solo cuando Flutter lo pide, el texto visible.
+ * Los eventos no se guardan.
  */
 class AuraAccessibilityService : AccessibilityService() {
 
@@ -17,7 +16,7 @@ class AuraAccessibilityService : AccessibilityService() {
     }
 
     override fun onAccessibilityEvent(event: AccessibilityEvent?) {
-        // Sin uso en la Fase 1: no se procesan eventos de otras apps.
+        // No se almacenan. La lectura ocurre solo en [leerVentana].
     }
 
     override fun onInterrupt() {}
@@ -28,6 +27,34 @@ class AuraAccessibilityService : AccessibilityService() {
     }
 
     fun ejecutar(accion: Int): Boolean = performGlobalAction(accion)
+
+    fun leerVentana(): Map<String, Any?> {
+        val raiz = rootInActiveWindow ?: throw ErrorAura(
+            "SIN_VENTANA",
+            "No hay una ventana legible. Si acaba de activar Accesibilidad, desactívela y actívela de nuevo: el servicio ahora puede leer el texto visible.",
+        )
+        val textos = mutableListOf<String>()
+        val paquete = raiz.packageName?.toString() ?: ""
+        try {
+            recoger(raiz, textos, 0)
+        } finally {
+            raiz.recycle()
+        }
+        return mapOf("paquete" to paquete, "textos" to textos)
+    }
+
+    private fun recoger(nodo: AccessibilityNodeInfo, salida: MutableList<String>, profundidad: Int) {
+        if (salida.size >= 40 || profundidad > 14) return
+        val texto = nodo.text?.toString()?.trim().orEmpty()
+        if (texto.isNotEmpty()) salida.add(texto)
+        val descripcion = nodo.contentDescription?.toString()?.trim().orEmpty()
+        if (descripcion.isNotEmpty() && descripcion != texto) salida.add(descripcion)
+        for (i in 0 until nodo.childCount) {
+            val hijo = nodo.getChild(i) ?: continue
+            recoger(hijo, salida, profundidad + 1)
+            hijo.recycle()
+        }
+    }
 
     companion object {
         @Volatile

@@ -8,6 +8,8 @@ import '../../core/theme.dart';
 import '../cards/tarjeta.dart';
 import '../cards/vista_tarjeta.dart';
 import '../fase2/pantallas_fase2.dart';
+import '../fase3/logica_fase3.dart';
+import '../fase3/pantalla_rutinas.dart';
 import '../finance/pantalla_gastos.dart';
 import '../notes/pantalla_notas.dart';
 import '../permissions/pantalla_permisos.dart';
@@ -32,6 +34,7 @@ class _PantallaAuraState extends ConsumerState<PantallaAura> with WidgetsBinding
   final _foco = FocusNode();
   bool _oyendo = false;
   bool _preparandoOye = false;
+  DateTime? _ultimoAvisoBateria;
 
   @override
   void initState() {
@@ -60,6 +63,7 @@ class _PantallaAuraState extends ConsumerState<PantallaAura> with WidgetsBinding
       if (await nativo.pedirEscuchar()) {
         await ref.read(estadoProvider.notifier).escucharAhora(confirmar: _confirmar, navegar: _navegar);
       }
+      await _avisarBateria();
       final compartido = await nativo.compartidoPendiente();
       if (compartido == null || !mounted) return;
       final texto = compartido['texto'] ?? '';
@@ -114,6 +118,35 @@ class _PantallaAuraState extends ConsumerState<PantallaAura> with WidgetsBinding
     ));
   }
 
+  Future<void> _avisarBateria() async {
+    try {
+      final rutinas = await ref.read(baseDatosProvider).listarRutinas();
+      final conUmbral = rutinas.where((r) => r.umbralBateria != null && r.activa).toList();
+      if (conUmbral.isEmpty) return;
+      final previo = _ultimoAvisoBateria;
+      if (previo != null && DateTime.now().difference(previo) < const Duration(minutes: 30)) return;
+      final nivel = (await ref.read(nativoProvider).bateria())['nivel'];
+      if (nivel is! num) return;
+      final tocadas = conUmbral.where((r) => disparaPorBateria(nivel: nivel.toInt(), umbral: r.umbralBateria)).toList();
+      if (tocadas.isEmpty || !mounted) return;
+      _ultimoAvisoBateria = DateTime.now();
+      await ref.read(estadoProvider.notifier).mostrar(
+            Tarjeta(
+              tipo: 'rutina',
+              titulo: 'Batería baja',
+              datos: {'texto': 'La batería está al ${nivel.toInt()} %. Estas rutinas no se ejecutaron solas:\n${tocadas.map((r) => r.nombre).join('\n')}'},
+              acciones: [
+                for (final r in tocadas.take(3))
+                  AccionTarjeta.herramienta('Ejecutar ${r.nombre}', 'ejecutar_rutina', {'nombre': r.nombre}),
+              ],
+            ),
+            'La batería está al ${nivel.toInt()} por ciento. Hay rutinas que puedo ejecutar si usted lo confirma.',
+          );
+    } catch (_) {
+      // Si la batería no se lee, no invento un aviso.
+    }
+  }
+
   Future<bool> _confirmar(String titulo, String detalle) {
     if (!mounted) return Future.value(false);
     return confirmarAccion(
@@ -155,6 +188,9 @@ class _PantallaAuraState extends ConsumerState<PantallaAura> with WidgetsBinding
         return Navigator.push<String>(context, MaterialPageRoute(builder: (_) => const PantallaGrabacion()));
       case 'asistente':
         await Navigator.push(context, MaterialPageRoute(builder: (_) => const PantallaAsistente()));
+        return null;
+      case 'rutinas':
+        await Navigator.push(context, MaterialPageRoute(builder: (_) => const PantallaRutinas()));
         return null;
       case 'pdf':
         return elegirPdf();
@@ -233,7 +269,7 @@ class _PantallaAuraState extends ConsumerState<PantallaAura> with WidgetsBinding
             children: [
               const ListTile(
                 title: Text('Aura Asistente Inteligente', style: TextStyle(color: AuraColors.dorado)),
-                subtitle: Text('Versión 1.1'),
+                subtitle: Text('Versión 1.2'),
               ),
               ListTile(leading: const Icon(Icons.note_alt_outlined), title: const Text('Notas'), onTap: () => _abrir('notas')),
               ListTile(leading: const Icon(Icons.alarm_outlined), title: const Text('Recordatorios'), onTap: () => _abrir('recordatorios')),
@@ -242,6 +278,7 @@ class _PantallaAuraState extends ConsumerState<PantallaAura> with WidgetsBinding
               ListTile(leading: const Icon(Icons.payments_outlined), title: const Text('Gastos'), onTap: () => _abrir('gastos')),
               ListTile(leading: const Icon(Icons.document_scanner_outlined), title: const Text('Leer texto'), onTap: () => _abrir('ocr')),
               ListTile(leading: const Icon(Icons.qr_code_scanner), title: const Text('Código QR'), onTap: () => _abrir('qr')),
+              ListTile(leading: const Icon(Icons.account_tree_outlined), title: const Text('Rutinas'), onTap: () => _abrir('rutinas')),
               ListTile(leading: const Icon(Icons.record_voice_over_outlined), title: const Text('Asistente predeterminado'), onTap: () => _abrir('asistente')),
               ListTile(leading: const Icon(Icons.admin_panel_settings_outlined), title: const Text('Permisos especiales'), onTap: () => _abrir('permisos')),
               ListTile(leading: const Icon(Icons.tune), title: const Text('Ajustes'), onTap: () => _abrir('ajustes')),
