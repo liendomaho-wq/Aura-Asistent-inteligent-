@@ -136,4 +136,17 @@ class AuraNativo {
   Future<bool> pedirEscuchar() => _invocar<bool>('pedirEscuchar');
 
   Future<bool> pedirPermiso(String permiso) => _invocar<bool>('pedirPermiso', {'permiso': permiso});
+
+  Future<Map<String, dynamic>> saludSistema() => _mapa('saludSistema');
+
+  Future<Map<String, dynamic>> accesibilidadSistema() => _mapa('accesibilidadSistema');
+
+  Future<double> fijarEscalaTexto(double escala) => _invocar<double>('fijarEscalaTexto', {'escala': escala});
+
+  Future<Map<String, dynamic>> leerVentana() => _mapa('leerVentana');
+
+  Future<List<String>> sensores() async {
+    final lista = await _invocar<List<Object?>>('sensores');
+    return [for (final item in lista) item.toString()];
+  }
 }

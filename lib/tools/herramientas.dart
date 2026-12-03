@@ -23,6 +23,7 @@ import '../features/reminders/conflictos.dart';
 import 'calculos.dart';
 import 'herramienta.dart';
 import 'herramientas_fase2.dart';
+import 'herramientas_fase3.dart';
 
 /// Dependencias reales que comparten las herramientas.
 class ServiciosAura {
@@ -76,6 +77,7 @@ List<Herramienta> crearHerramientas(ServiciosAura s) => [
       _Notificaciones(s),
       _Vision(),
       ...crearHerramientasFase2(s),
+      ...crearHerramientasFase3(s),
     ];
 
 ResultadoHerramienta _error(String titulo, String detalle) =>

@@ -81,6 +81,16 @@ class Actas extends Table {
   DateTimeColumn get creada => dateTime()();
 }
 
+/// Rutina local. Los pasos son JSON. No publica en redes ni sale del teléfono.
+class Rutinas extends Table {
+  IntColumn get id => integer().autoIncrement()();
+  TextColumn get nombre => text()();
+  TextColumn get pasos => text()();
+  IntColumn get umbralBateria => integer().nullable()();
+  BoolColumn get activa => boolean().withDefault(const Constant(true))();
+  DateTimeColumn get creada => dateTime()();
+}
+
 class Mensajes extends Table {
   IntColumn get id => integer().autoIncrement()();
   TextColumn get rol => text()(); // usuario | asistente
@@ -88,7 +98,7 @@ class Mensajes extends Table {
   DateTimeColumn get fecha => dateTime()();
 }
 
-@DriftDatabase(tables: [Notas, Recordatorios, Gastos, Mensajes, Tareas, Habitos, MarcasHabito, Actas])
+@DriftDatabase(tables: [Notas, Recordatorios, Gastos, Mensajes, Tareas, Habitos, MarcasHabito, Actas, Rutinas])
 class BaseDatos extends _$BaseDatos {
   BaseDatos([QueryExecutor? ejecutor]) : super(ejecutor ?? _abrir());
 
@@ -96,7 +106,7 @@ class BaseDatos extends _$BaseDatos {
   BaseDatos.memoria() : super(NativeDatabase.memory());
 
   @override
-  int get schemaVersion => 2;
+  int get schemaVersion => 3;
 
   @override
   MigrationStrategy get migration => MigrationStrategy(
@@ -107,6 +117,9 @@ class BaseDatos extends _$BaseDatos {
             await m.createTable(habitos);
             await m.createTable(marcasHabito);
             await m.createTable(actas);
+          }
+          if (from < 3) {
+            await m.createTable(rutinas);
           }
         },
       );
@@ -199,6 +212,18 @@ class BaseDatos extends _$BaseDatos {
         ..orderBy([(a) => OrderingTerm.desc(a.creada)])
         ..limit(limite))
       .get();
+
+  // ------------------------------------------------------------------ Rutinas
+  Future<int> crearRutina(String nombre, String pasos, int? umbralBateria) => into(rutinas).insert(RutinasCompanion.insert(
+        nombre: nombre,
+        pasos: pasos,
+        umbralBateria: Value(umbralBateria),
+        creada: DateTime.now(),
+      ));
+
+  Future<List<Rutina>> listarRutinas() => (select(rutinas)..orderBy([(r) => OrderingTerm.asc(r.nombre)])).get();
+
+  Future<void> borrarRutina(int id) => (delete(rutinas)..where((r) => r.id.equals(id))).go();
 
   // ---------------------------------------------------------- Recordatorios
   Future<int> crearRecordatorio(String texto, DateTime fecha, bool exacto) =>

@@ -1,4 +1,5 @@
 import '../core/texto.dart';
+import '../features/fase3/logica_fase3.dart';
 import '../features/finance/tasa_dolar.dart';
 import '../features/reminders/interpretar_aviso.dart';
 import 'calculos.dart';
@@ -148,6 +149,31 @@ IntencionLocal? detectarIntencion(String frase, {DateTime? ahora}) {
   if (normal.startsWith('comparte ') || normal.startsWith('compartir ')) {
     final texto = frase.replaceFirst(RegExp(r'^.*?\b(comparte|compartir)\b', caseSensitive: false), '').trim();
     if (texto.isNotEmpty) return IntencionLocal('compartir', {'texto': texto});
+  }
+  if (quierePublicarEnRedes(frase)) {
+    return IntencionLocal('publicar', {'texto': frase});
+  }
+  if (RegExp(r'\b(salud completa|estado termico|diagnostico del sistema|cuanto lleva encendido)\b').hasMatch(normal)) {
+    return const IntencionLocal('salud_sistema');
+  }
+  if (normal.contains('sensores')) return const IntencionLocal('sensores');
+  if (RegExp(r'\b(lee la pantalla|que dice la pantalla|texto de la pantalla)\b').hasMatch(normal)) {
+    return const IntencionLocal('leer_pantalla');
+  }
+  if (normal.contains('ejecuta') && normal.contains('rutina')) {
+    final nombre = frase.replaceFirst(RegExp(r'^.*?\brutina\b', caseSensitive: false), '').trim();
+    return IntencionLocal('ejecutar_rutina', {'nombre': nombre});
+  }
+  if (normal.contains('rutina') || normal.contains('automatizacion')) {
+    return const IntencionLocal('listar_rutinas');
+  }
+  if (!normal.startsWith('abre') &&
+      !normal.startsWith('abrir') &&
+      RegExp(r'\b(accesibilidad|talkback|tamano del texto)\b').hasMatch(normal)) {
+    if (normal.contains('grande') || normal.contains('escala')) {
+      return const IntencionLocal('escala_texto', {'escala': 1.15});
+    }
+    return const IntencionLocal('accesibilidad');
   }
   if (RegExp(r'\b(anota|apunta|nueva nota|crea una nota)\b').hasMatch(normal)) {
     final contenido = frase

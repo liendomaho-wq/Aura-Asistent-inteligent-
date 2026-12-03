@@ -6,6 +6,8 @@ La versión 1.0 cubre la conversación, la hora, la batería, la salud del equip
 
 La versión 1.1 añade «Oye Aura» (Vosk, sin clave de pago), el seguimiento por turnos, el botón flotante, el auricular, la guía de asistente predeterminado, la respuesta y el resumen de notificaciones, los borradores de Gmail, el filtro y el registro de llamadas, las notas por significado, las tareas, el Pomodoro, los hábitos, el resumen, los PDF con texto, las actas, los archivos privados de Aura, el control de la música, la grabación con transcripción y compartir hacia y desde Aura.
 
+La versión 1.2 añade la salud extendida del sistema, el estado de accesibilidad, la lectura del texto visible con confirmación, las rutinas locales y el rechazo explícito a publicar en redes.
+
 ## Instalar el APK desde el teléfono
 
 1. En GitHub, abra la pestaña **Actions** de este repositorio.
@@ -91,6 +93,13 @@ Cuando el texto sale del teléfono, la pantalla lo indica. La copia local de la 
   5. Si Google se lo pide, cree también un cliente de tipo **Web** y pegue ese identificador en Ajustes, campo «Cliente de Google».
 - **Filtro de llamadas.** Aura abre el diálogo del rol. Hasta que lo conceda, las reglas no rechazan llamadas. No hay una lista de spam: solo los números que usted guarde.
 - **PDF y actas.** El PDF tiene que tener texto seleccionable. La transcripción de una reunión necesita el mismo modelo de «Oye Aura» y no distingue voces.
+
+## Versión 1.2
+
+- **Sistema.** Pida «salud completa». Verá térmico, corriente, pantalla y tiempo encendido solo si Android los entrega.
+- **Pantalla.** «Lee la pantalla» pide confirmación. Si Accesibilidad se activó en la 1.1, desactívela y actívela otra vez.
+- **Rutinas.** Menú → Rutinas. Noche baja el volumen y pide no molestar. Ahorro apaga la linterna y abre el ahorro de batería. Nada se ejecuta solo.
+- **Redes.** Aura no publica. Si lo pide, se lo dice.
 
 ## Compilar en un equipo, si algún día tiene uno
 
