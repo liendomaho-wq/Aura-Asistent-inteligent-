@@ -1,9 +1,1 @@
-import 'package:flutter_test/flutter_test.dart';
-import 'package:aura_asistent_inteligent_a3tv/main.dart';
-
-void main() {
-  testWidgets('Renderiza pantalla inicial', (tester) async {
-    await tester.pumpWidget(const DevCorpApp());
-    expect(find.text('Aura Asistent inteligent'), findsOneWidget);
-  });
-}
+import 'package:flutter_test/flutter_test.dart';\nimport 'package:flutter_riverpod/flutter_riverpod.dart';\nimport 'package:aura_asistent_inteligent_a3tv/main.dart';\n\nvoid main() {\n  testWidgets('Renderiza pantalla inicial correctamente', (tester) async {\n    await tester.pumpWidget(const ProviderScope(child: DevCorpApp()));\n    expect(find.text('Aura Asistente Inteligente'), findsOneWidget);\n  });\n}\n
