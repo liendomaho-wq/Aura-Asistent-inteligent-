@@ -18,7 +18,7 @@ val hasReleaseKeystore = releaseStoreFile != null && file(releaseStoreFile).exis
 
 android {
     namespace = "com.aura.asistente"
-    compileSdk = 36
+    compileSdk = 37
     ndkVersion = flutter.ndkVersion
 
     compileOptions {
@@ -33,7 +33,8 @@ android {
         // Android 8.0 como mínimo; el teléfono objetivo es Android 14 (API 34).
         minSdk = 26
         // targetSdk 34 = Android 14, la versión exacta del Tecno POVA 5.
-        // compileSdk es 36 porque lo exigen los plugins (ML Kit, notificaciones).
+        // compileSdk es 37 porque lo exigen permission_handler y androidx.core 1.19;
+        // compilar con un SDK más nuevo no cambia el comportamiento en Android 14.
         targetSdk = 34
         versionCode = flutter.versionCode
         versionName = flutter.versionName
