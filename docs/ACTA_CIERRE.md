@@ -1,6 +1,6 @@
 # Acta de Junta General (Todas las Áreas) — Aura Asistent inteligent
 
-- **Rama de entrega**: `feat/mejora-i1fu`
+- **Rama de entrega**: `feat/mejora-lic9`
 - **Stack detectado**: Flutter / Android APK (16 archivos)
 - **1. Recepción & Revisión**: Sofía Vance (RECEP.PM), Clara Gómez (REVISIÓN) ✓
 - **2. Arquitectura & UI/UX**: Mateo Silva (ARQ.SR), Lucía Navarro (UX.LEAD) ✓
