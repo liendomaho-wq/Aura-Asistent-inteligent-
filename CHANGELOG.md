@@ -1,5 +1,8 @@
 # Changelog
 
+## v1.2.0 — Aura Asistent inteligent (2026-12-03)
+- App Android (Flutter / APK) (Security 100/100)
+
 ## v1.1.0 — Aura Asistent inteligent (2026-12-03)
 - App Android (Flutter / APK) (Security 100/100)
 
