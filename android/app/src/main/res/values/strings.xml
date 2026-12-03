@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="descripcion_accesibilidad">Permite que Aura ejecute, solo cuando usted lo pide, acciones globales: bloquear la pantalla, abrir el panel de notificaciones o los ajustes rápidos y tomar una captura. Aura no lee el contenido de su pantalla.</string>
+</resources>
