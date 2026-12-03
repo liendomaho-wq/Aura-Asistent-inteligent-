@@ -1,5 +1,17 @@
 # Registro de cambios
 
+## 1.4.0 — 3 de diciembre de 2026
+
+Cierre del encargo: trabajo local, borradores, estudio y exportación. Sin publicación en redes y sin plataformas externas.
+
+- Clientes y trabajos con el monto que usted anota. Cobrar solo cambia el estado y pide confirmación.
+- Horas por marca de inicio y de fin. El tiempo es esa diferencia.
+- Resumen por moneda, sin conversión.
+- Borradores de texto con conteo de palabras y minutos a 200 por minuto.
+- Tarjetas de estudio y repaso SM-2.
+- Enlaces http o https y CSV por la hoja de compartir, ambos con confirmación.
+- Compartir un texto también pide confirmación.
+
 ## 1.3.0 — 3 de diciembre de 2026
 
 Cámara, ubicación aproximada y postura de seguridad. Nada de esto es un antivirus ni una publicación en redes.

@@ -196,13 +196,101 @@ IntencionLocal? detectarIntencion(String frase, {DateTime? ahora}) {
   if (distancia != null && distancia.group(1)!.trim().isNotEmpty) {
     return IntencionLocal('distancia', {'nombre': distancia.group(1)!.trim()});
   }
-  if ((normal.contains('borra') || normal.contains('elimina')) && normal.contains('lugar')) {
+  if ((normal.contains('borra') || normal.contains('elimina')) && RegExp(r'\blugares?\b').hasMatch(normal)) {
     final nombre = normal.replaceFirst(RegExp(r'^.*?\blugar\b'), '').trim();
     if (nombre.isNotEmpty) return IntencionLocal('borrar_lugar', {'nombre': nombre});
   }
   if (RegExp(r'\b(seguridad del telefono|postura de seguridad|hay vpn|dns privado|depuracion usb)\b').hasMatch(normal) ||
       (normal.contains('seguro') && normal.contains('telefono'))) {
     return const IntencionLocal('seguridad_equipo');
+  }
+  if (RegExp(r'\b(cuanto me deben|resumen de trabajo|resumen freelance)\b').hasMatch(normal)) {
+    return const IntencionLocal('resumen_trabajo');
+  }
+  if (normal.contains('mis clientes') || normal.contains('lista de clientes')) {
+    return const IntencionLocal('listar_clientes');
+  }
+  final nuevoCliente = RegExp(r'(?:nuevo|crea|crear|anade|anadir) cliente (.+)$').firstMatch(normal);
+  if (nuevoCliente != null && nuevoCliente.group(1)!.trim().isNotEmpty) {
+    return IntencionLocal('crear_cliente', {'nombre': nuevoCliente.group(1)!.trim()});
+  }
+  if (normal.contains('mis trabajos') || normal.contains('lista de trabajos')) {
+    return const IntencionLocal('listar_trabajos');
+  }
+  final nuevoTrabajo = RegExp(r'(?:nuevo|crea|crear) trabajo (.+)$').firstMatch(normal);
+  if (nuevoTrabajo != null && nuevoTrabajo.group(1)!.trim().isNotEmpty) {
+    return IntencionLocal('crear_trabajo', {'pedido': nuevoTrabajo.group(1)!.trim()});
+  }
+  final cobrar = RegExp(r'(?:cobrar el trabajo|marcar como cobrado) (.+)$').firstMatch(normal);
+  if (cobrar != null && cobrar.group(1)!.trim().isNotEmpty) {
+    return IntencionLocal('cobrar_trabajo', {'titulo': cobrar.group(1)!.trim()});
+  }
+  final inicioHoras = RegExp(r'(?:empieza a contar horas|iniciar horas)(?: de| en)? (.+)$').firstMatch(normal);
+  if (inicioHoras != null && inicioHoras.group(1)!.trim().isNotEmpty) {
+    return IntencionLocal('iniciar_horas', {'titulo': inicioHoras.group(1)!.trim()});
+  }
+  final finHoras = RegExp(r'(?:para de contar horas|cerrar horas)(?: de| en)? (.+)$').firstMatch(normal);
+  if (finHoras != null && finHoras.group(1)!.trim().isNotEmpty) {
+    return IntencionLocal('cerrar_horas', {'titulo': finHoras.group(1)!.trim()});
+  }
+  if (normal.contains('mis borradores') || normal.contains('borradores de texto')) {
+    return const IntencionLocal('listar_borradores_texto');
+  }
+  final borrador = RegExp(r'(?:nuevo|crea|crear) borrador (.+)$').firstMatch(normal);
+  if (borrador != null && borrador.group(1)!.trim().isNotEmpty) {
+    final resto = borrador.group(1)!.trim();
+    final corte = resto.indexOf(':');
+    if (corte > 0) {
+      return IntencionLocal('borrador_texto', {
+        'titulo': resto.substring(0, corte).trim(),
+        'cuerpo': resto.substring(corte + 1).trim(),
+      });
+    }
+    return IntencionLocal('borrador_texto', {'titulo': resto});
+  }
+  if (RegExp(r'\b(cuantas palabras|contar palabras)\b').hasMatch(normal)) {
+    final titulo = normal.replaceFirst(RegExp(r'^.*?\bpalabras\b'), '').trim();
+    return IntencionLocal('medir_texto', {if (titulo.isNotEmpty) 'titulo': titulo});
+  }
+  if (normal == 'repasar' || normal.contains('repasar tarjetas')) {
+    return const IntencionLocal('repasar');
+  }
+  if (normal == 'la sabia' || normal == 'si la sabia') {
+    return const IntencionLocal('responder_tarjeta', {'sabia': true});
+  }
+  if (normal == 'no la sabia' || normal == 'no me la sabia') {
+    return const IntencionLocal('responder_tarjeta', {'sabia': false});
+  }
+  final tarjeta = RegExp(r'(?:nueva tarjeta|tarjeta de estudio) (.+)$').firstMatch(normal);
+  if (tarjeta != null) {
+    final resto = tarjeta.group(1)!.trim();
+    final corte = resto.indexOf('|');
+    final separador = corte >= 0 ? corte : resto.indexOf(' respuesta ');
+    if (separador > 0) {
+      final ancho = corte >= 0 ? 1 : ' respuesta '.length;
+      return IntencionLocal('crear_tarjeta', {
+        'frente': resto.substring(0, separador).trim(),
+        'reverso': resto.substring(separador + ancho).trim(),
+      });
+    }
+  }
+  final exportar = RegExp(r'exporta(?:r)? (?:los |las |el |la )?(gastos|clientes|trabajos|lugares|borradores|tarjetas|enlaces)\b').firstMatch(normal);
+  if (exportar != null) {
+    return IntencionLocal('exportar', {'tipo': exportar.group(1)});
+  }
+  final guardarEnlace = RegExp(r'guarda(?:r)? el enlace (.+)$').firstMatch(normal);
+  if (guardarEnlace != null) {
+    final resto = guardarEnlace.group(1)!.trim();
+    final url = RegExp(r'https?://\S+').firstMatch(resto);
+    if (url != null) {
+      final nombre = resto.replaceAll(url.group(0)!, '').trim();
+      if (nombre.isNotEmpty) return IntencionLocal('guardar_enlace', {'nombre': nombre, 'url': url.group(0)});
+    }
+  }
+  if (normal.contains('mis enlaces')) return const IntencionLocal('listar_enlaces');
+  final abrirEnlace = RegExp(r'^abre el enlace (.+)$').firstMatch(normal);
+  if (abrirEnlace != null && abrirEnlace.group(1)!.trim().isNotEmpty) {
+    return IntencionLocal('abrir_enlace', {'nombre': abrirEnlace.group(1)!.trim()});
   }
   if (RegExp(r'\b(anota|apunta|nueva nota|crea una nota)\b').hasMatch(normal)) {
     final contenido = frase

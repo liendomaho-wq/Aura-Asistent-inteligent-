@@ -10,6 +10,22 @@ La versión 1.2 añade la salud extendida del sistema, el estado de accesibilida
 
 La versión 1.3 añade la lista de cámaras, una foto que se queda en el teléfono, la ubicación aproximada con lugares guardados y la postura de seguridad que Android sí informa. No es un antivirus y no publica en redes.
 
+La versión 1.4 cierra el encargo: clientes y trabajos locales, horas por marcas de inicio y fin, borradores de texto, tarjetas de estudio, enlaces http o https y exportación CSV por la hoja de compartir. Nada de eso se publica solo ni se sincroniza con una plataforma.
+
+## Estado final
+
+Aura 1.4 es el cierre de las cinco entregas. Cada respuesta que puede medirse sale del teléfono, de una API pública o de un dato que usted escribió. Si falta un permiso, la tarjeta lo dice y abre el ajuste.
+
+| Versión | Qué quedó |
+| --- | --- |
+| 1.0 | Conversación, hora, batería, salud 0-100, clima, notas, recordatorios, calendario, control del teléfono, llamadas y SMS con confirmación, traducción, OCR, QR, calculadora, búsqueda con fuente, dólar, gastos, red y notificaciones |
+| 1.1 | «Oye Aura», seguimiento, botón flotante, auricular, guía de asistente, notificaciones, borradores de Gmail, filtro de llamadas, notas por significado, tareas, Pomodoro, hábitos, resumen, PDF, actas, archivos, música, grabación y compartir |
+| 1.2 | Salud extendida del sistema, accesibilidad, lectura de la pantalla con confirmación, rutinas locales y rechazo a publicar en redes |
+| 1.3 | Cámaras, foto local, ubicación aproximada, lugares, distancia en línea recta y postura de seguridad |
+| 1.4 | Trabajo freelance local, borradores, repaso, enlaces y exportación |
+
+Lo que sigue fuera está en [LIMITACIONES.md](LIMITACIONES.md): conversación de audio simultánea con Gemini, antivirus, redes sociales, facturación fiscal y plataformas de freelance.
+
 ## Instalar el APK desde el teléfono
 
 1. En GitHub, abra la pestaña **Actions** de este repositorio.
@@ -109,6 +125,13 @@ Cuando el texto sale del teléfono, la pantalla lo indica. La copia local de la 
 - **Foto.** «Toma una foto» pide confirmación, abre la cámara y dice tamaño y resolución. La imagen no se envía. Para leer texto impreso siga usando «lee esto».
 - **Lugares.** «Dónde estoy» usa la ubicación aproximada y dice la precisión. «Guarda este lugar como casa» lo deja en el teléfono. «A cuánto estoy de casa» es línea recta, no una ruta. Menú → Lugares. No hay seguimiento en segundo plano.
 - **Seguridad.** «Seguridad del teléfono» junta bloqueo, cifrado, depuración USB, parche, biometría, VPN, DNS privado y el tipo de Wi-Fi si Android lo da. El puntaje omite lo que no se midió. No lee Play Protect y no busca malware. Los botones abren el ajuste correspondiente. El DNS privado está dentro de la red inalámbrica: Android no tiene una pantalla pública solo para eso.
+
+## Versión 1.4
+
+- **Trabajo.** Menú → Trabajo. «Nuevo cliente María». «Nuevo trabajo logo para María por 50 dólares». «Empieza a contar horas de logo» y «cierra horas de logo» guardan la diferencia entre las dos marcas. «Cobrar el trabajo logo» solo cambia el estado. «Cuánto me deben» suma por moneda, sin convertir.
+- **Borradores.** Menú → Borradores. «Nuevo borrador título: texto». El conteo de palabras y los minutos usan 200 palabras por minuto. No se publican.
+- **Estudio.** Menú → Estudio. «Nueva tarjeta capital de Francia | París». «Repasar», luego «la sabía» o «no la sabía». El siguiente día sale del algoritmo SM-2.
+- **Enlaces y CSV.** «Guarda el enlace portafolio https://…» solo acepta http o https. «Abre el enlace portafolio» pide confirmación. «Exporta los gastos» (también clientes, trabajos, lugares, borradores, tarjetas o enlaces) abre la hoja de compartir si usted confirma. Compartir cualquier texto también pide confirmación.
 
 ## Compilar en un equipo, si algún día tiene uno
 

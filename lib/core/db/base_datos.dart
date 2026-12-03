@@ -109,7 +109,88 @@ class Mensajes extends Table {
   DateTimeColumn get fecha => dateTime()();
 }
 
-@DriftDatabase(tables: [Notas, Recordatorios, Gastos, Mensajes, Tareas, Habitos, MarcasHabito, Actas, Rutinas, Lugares])
+/// Cliente de un trabajo propio. No se sincroniza con ninguna plataforma.
+@DataClassName('Cliente')
+class Clientes extends Table {
+  IntColumn get id => integer().autoIncrement()();
+  TextColumn get nombre => text()();
+  TextColumn get contacto => text().nullable()();
+  TextColumn get nota => text().nullable()();
+  DateTimeColumn get creada => dateTime()();
+}
+
+/// Encargo local. El monto es el que escribió el usuario. Aura no cobra.
+@DataClassName('Trabajo')
+class Trabajos extends Table {
+  IntColumn get id => integer().autoIncrement()();
+  IntColumn get clienteId => integer()();
+  TextColumn get titulo => text()();
+  TextColumn get estado => text().withDefault(const Constant('presupuesto'))();
+  RealColumn get monto => real().nullable()();
+  TextColumn get moneda => text().withDefault(const Constant('USD'))();
+  DateTimeColumn get creada => dateTime()();
+}
+
+/// Marcas de inicio y fin. El tiempo es la diferencia, no un servicio en segundo plano.
+@DataClassName('SesionTrabajo')
+class SesionesTrabajo extends Table {
+  IntColumn get id => integer().autoIncrement()();
+  IntColumn get trabajoId => integer()();
+  DateTimeColumn get inicio => dateTime()();
+  DateTimeColumn get fin => dateTime().nullable()();
+}
+
+/// Texto propio. No se publica en redes.
+@DataClassName('BorradorTexto')
+class BorradoresTexto extends Table {
+  IntColumn get id => integer().autoIncrement()();
+  TextColumn get titulo => text()();
+  TextColumn get cuerpo => text()();
+  DateTimeColumn get creada => dateTime()();
+  DateTimeColumn get actualizada => dateTime()();
+}
+
+/// Tarjeta de estudio escrita por el usuario.
+@DataClassName('TarjetaEstudio')
+class TarjetasEstudio extends Table {
+  IntColumn get id => integer().autoIncrement()();
+  TextColumn get frente => text()();
+  TextColumn get reverso => text()();
+  RealColumn get facilidad => real().withDefault(const Constant(2.5))();
+  IntColumn get intervaloDias => integer().withDefault(const Constant(0))();
+  IntColumn get repeticiones => integer().withDefault(const Constant(0))();
+  DateTimeColumn get proxima => dateTime()();
+  BoolColumn get enCurso => boolean().withDefault(const Constant(false))();
+  DateTimeColumn get creada => dateTime()();
+}
+
+/// Enlace http o https que el usuario guardó para abrirlo él.
+@DataClassName('EnlaceGuardado')
+class Enlaces extends Table {
+  IntColumn get id => integer().autoIncrement()();
+  TextColumn get nombre => text()();
+  TextColumn get url => text()();
+  DateTimeColumn get creada => dateTime()();
+}
+
+@DriftDatabase(tables: [
+  Notas,
+  Recordatorios,
+  Gastos,
+  Mensajes,
+  Tareas,
+  Habitos,
+  MarcasHabito,
+  Actas,
+  Rutinas,
+  Lugares,
+  Clientes,
+  Trabajos,
+  SesionesTrabajo,
+  BorradoresTexto,
+  TarjetasEstudio,
+  Enlaces,
+])
 class BaseDatos extends _$BaseDatos {
   BaseDatos([QueryExecutor? ejecutor]) : super(ejecutor ?? _abrir());
 
@@ -117,7 +198,7 @@ class BaseDatos extends _$BaseDatos {
   BaseDatos.memoria() : super(NativeDatabase.memory());
 
   @override
-  int get schemaVersion => 4;
+  int get schemaVersion => 5;
 
   @override
   MigrationStrategy get migration => MigrationStrategy(
@@ -134,6 +215,14 @@ class BaseDatos extends _$BaseDatos {
           }
           if (from < 4) {
             await m.createTable(lugares);
+          }
+          if (from < 5) {
+            await m.createTable(clientes);
+            await m.createTable(trabajos);
+            await m.createTable(sesionesTrabajo);
+            await m.createTable(borradoresTexto);
+            await m.createTable(tarjetasEstudio);
+            await m.createTable(enlaces);
           }
         },
       );
@@ -252,6 +341,124 @@ class BaseDatos extends _$BaseDatos {
   Future<List<Lugar>> listarLugares() => (select(lugares)..orderBy([(l) => OrderingTerm.asc(l.nombre)])).get();
 
   Future<void> borrarLugar(int id) => (delete(lugares)..where((l) => l.id.equals(id))).go();
+
+  // --------------------------------------------------------------- Freelance
+  Future<int> crearCliente(String nombre, {String? contacto, String? nota}) => into(clientes).insert(ClientesCompanion.insert(
+        nombre: nombre,
+        contacto: Value(contacto),
+        nota: Value(nota),
+        creada: DateTime.now(),
+      ));
+
+  Future<List<Cliente>> listarClientes() => (select(clientes)..orderBy([(c) => OrderingTerm.asc(c.nombre)])).get();
+
+  Future<int> trabajosDeCliente(int clienteId) async =>
+      (select(trabajos)..where((t) => t.clienteId.equals(clienteId))).get().then((l) => l.length);
+
+  Future<void> borrarCliente(int id) => (delete(clientes)..where((c) => c.id.equals(id))).go();
+
+  Future<int> crearTrabajo(int clienteId, String titulo, {double? monto, String moneda = 'USD'}) =>
+      into(trabajos).insert(TrabajosCompanion.insert(
+        clienteId: clienteId,
+        titulo: titulo,
+        monto: Value(monto),
+        moneda: Value(moneda),
+        creada: DateTime.now(),
+      ));
+
+  Future<List<Trabajo>> listarTrabajos() => (select(trabajos)..orderBy([(t) => OrderingTerm.desc(t.creada)])).get();
+
+  Future<void> marcarCobrado(int id) =>
+      (update(trabajos)..where((t) => t.id.equals(id))).write(const TrabajosCompanion(estado: Value('cobrado')));
+
+  Future<void> borrarTrabajo(int id) async {
+    await (delete(sesionesTrabajo)..where((s) => s.trabajoId.equals(id))).go();
+    await (delete(trabajos)..where((t) => t.id.equals(id))).go();
+  }
+
+  Future<int> iniciarSesion(int trabajoId) => into(sesionesTrabajo).insert(SesionesTrabajoCompanion.insert(
+        trabajoId: trabajoId,
+        inicio: DateTime.now(),
+      ));
+
+  Future<SesionTrabajo?> sesionAbierta(int trabajoId) => (select(sesionesTrabajo)
+        ..where((s) => s.trabajoId.equals(trabajoId) & s.fin.isNull())
+        ..limit(1))
+      .getSingleOrNull();
+
+  Future<void> cerrarSesion(int id, DateTime fin) =>
+      (update(sesionesTrabajo)..where((s) => s.id.equals(id))).write(SesionesTrabajoCompanion(fin: Value(fin)));
+
+  Future<List<SesionTrabajo>> sesionesDe(int trabajoId) =>
+      (select(sesionesTrabajo)..where((s) => s.trabajoId.equals(trabajoId))).get();
+
+  // ------------------------------------------------------------------ Textos
+  Future<int> crearBorradorTexto(String titulo, String cuerpo) {
+    final ahora = DateTime.now();
+    return into(borradoresTexto).insert(BorradoresTextoCompanion.insert(
+      titulo: titulo,
+      cuerpo: cuerpo,
+      creada: ahora,
+      actualizada: ahora,
+    ));
+  }
+
+  Future<List<BorradorTexto>> listarBorradoresTexto() =>
+      (select(borradoresTexto)..orderBy([(b) => OrderingTerm.desc(b.actualizada)])).get();
+
+  Future<void> borrarBorradorTexto(int id) => (delete(borradoresTexto)..where((b) => b.id.equals(id))).go();
+
+  // ----------------------------------------------------------------- Estudio
+  Future<int> crearTarjetaEstudio(String frente, String reverso) {
+    final ahora = DateTime.now();
+    return into(tarjetasEstudio).insert(TarjetasEstudioCompanion.insert(
+      frente: frente,
+      reverso: reverso,
+      proxima: ahora,
+      creada: ahora,
+    ));
+  }
+
+  Future<List<TarjetaEstudio>> listarTarjetasEstudio() =>
+      (select(tarjetasEstudio)..orderBy([(t) => OrderingTerm.asc(t.proxima)])).get();
+
+  Future<TarjetaEstudio?> siguienteTarjeta(DateTime ahora) => (select(tarjetasEstudio)
+        ..where((t) => t.proxima.isSmallerOrEqualValue(ahora))
+        ..orderBy([(t) => OrderingTerm.asc(t.proxima)])
+        ..limit(1))
+      .getSingleOrNull();
+
+  Future<TarjetaEstudio?> tarjetaEnCurso() =>
+      (select(tarjetasEstudio)..where((t) => t.enCurso.equals(true))..limit(1)).getSingleOrNull();
+
+  Future<void> marcarTarjetaEnCurso(int id) async {
+    await (update(tarjetasEstudio)..where((t) => t.enCurso.equals(true))).write(const TarjetasEstudioCompanion(enCurso: Value(false)));
+    await (update(tarjetasEstudio)..where((t) => t.id.equals(id))).write(const TarjetasEstudioCompanion(enCurso: Value(true)));
+  }
+
+  Future<void> guardarRepaso(int id, {required double facilidad, required int intervalo, required int repeticiones, required DateTime proxima}) =>
+      (update(tarjetasEstudio)..where((t) => t.id.equals(id))).write(TarjetasEstudioCompanion(
+        facilidad: Value(facilidad),
+        intervaloDias: Value(intervalo),
+        repeticiones: Value(repeticiones),
+        proxima: Value(proxima),
+        enCurso: const Value(false),
+      ));
+
+  Future<void> borrarTarjetaEstudio(int id) => (delete(tarjetasEstudio)..where((t) => t.id.equals(id))).go();
+
+  // ------------------------------------------------------------------ Enlaces
+  Future<int> guardarEnlace(String nombre, String url) => into(enlaces).insert(EnlacesCompanion.insert(
+        nombre: nombre,
+        url: url,
+        creada: DateTime.now(),
+      ));
+
+  Future<List<EnlaceGuardado>> listarEnlaces() => (select(enlaces)..orderBy([(e) => OrderingTerm.asc(e.nombre)])).get();
+
+  Future<void> borrarEnlace(int id) => (delete(enlaces)..where((e) => e.id.equals(id))).go();
+
+  Future<List<Gasto>> listarGastos() => (select(gastos)..orderBy([(g) => OrderingTerm.desc(g.fecha)])).get();
 
   // ---------------------------------------------------------- Recordatorios
   Future<int> crearRecordatorio(String texto, DateTime fecha, bool exacto) =>

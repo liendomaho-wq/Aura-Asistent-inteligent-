@@ -677,6 +677,8 @@ class _Compartir extends Herramienta {
   Future<ResultadoHerramienta> ejecutar(Map<String, dynamic> args, ContextoHerramienta ctx) async {
     final texto = args.texto('texto');
     if (texto == null) return _fallo('Compartir', 'No hay texto.');
+    final ok = await ctx.confirmar('Compartir', 'Abriré la hoja de compartir. Aura no publica sola en redes.');
+    if (!ok) return ResultadoHerramienta(voz: 'No compartí nada.', tarjeta: Tarjeta.texto('Compartir', 'Cancelado.'));
     await SharePlus.instance.share(ShareParams(text: texto, title: 'Aura'));
     return ResultadoHerramienta(
       voz: 'Abrí la hoja de compartir.',

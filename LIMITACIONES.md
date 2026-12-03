@@ -1,4 +1,4 @@
-# Limitaciones de la versión 1.3
+# Limitaciones de la versión 1.4
 
 Esto es lo que Aura no hace, o hace solo en parte, y por qué. No hay funciones simuladas: si un dato no existe, la pantalla lo dice.
 
@@ -45,7 +45,7 @@ Esto es lo que Aura no hace, o hace solo en parte, y por qué. No hay funciones 
 - El clima es Open-Meteo, con la ubicación aproximada (solo `ACCESS_COARSE_LOCATION`) o con la ciudad que usted diga. Si niega la ubicación, pida «clima en Maracaibo».
 - La búsqueda cita Wikipedia en español y, si no hay artículo, la respuesta instantánea de DuckDuckGo. No es una búsqueda web completa.
 - El diagnóstico de red mide latencia HTTP (no un ping ICMP) y una sola descarga corta de 200 KB. No es un test de velocidad de laboratorio. La IP es la local de la interfaz, no la IP pública.
-- La traducción y el OCR son de ML Kit, en el teléfono. El primer uso de un idioma descarga el modelo. El APK release de la 1.3 pesa unos 208 MB: ML Kit, el lector de PDF y Vosk. El modelo de «Oye Aura» no va dentro del APK; se descarga aparte. Idiomas de traducción: español, inglés, portugués, francés, italiano y alemán.
+- La traducción y el OCR son de ML Kit, en el teléfono. El primer uso de un idioma descarga el modelo. El APK release de la 1.4 pesa unos 209 MB: ML Kit, el lector de PDF y Vosk. El modelo de «Oye Aura» no va dentro del APK; se descarga aparte. Idiomas de traducción: español, inglés, portugués, francés, italiano y alemán.
 - El calendario y los contactos se leen con los contratos de Android (`CalendarContract` y `ContactsContract`). No se usan `device_calendar` ni `flutter_contacts`: el primero no compila con las versiones actuales de `timezone` y el segundo cambió su API de forma incompatible.
 - `sqlite3_flutter_libs` no se incluye: desde sqlite3 3 la base usa sus propios binarios.
 
@@ -78,6 +78,16 @@ Esto es lo que Aura no hace, o hace solo en parte, y por qué. No hay funciones 
 - La ubicación es aproximada (`ACCESS_COARSE_LOCATION`, precisión baja). La tarjeta muestra los metros que reporta el teléfono. No hay `ACCESS_BACKGROUND_LOCATION` ni un rastreo continuo. Borrar un lugar pide confirmación. La distancia es línea recta (haversine), no calles ni tráfico. «Abrir en el mapa» entrega un enlace `geo:` a la app de mapas que usted elija; Aura no publica el punto.
 - El puntaje de seguridad solo usa bloqueo, cifrado, depuración USB, opciones de desarrollador y antigüedad del parche, y deja fuera el factor que Android no informó. No cambia el puntaje de salud 0-100. No es un antivirus. Play Protect no se puede leer con una API pública, y Aura lo dice. El nombre de la red Wi-Fi no se muestra. El tipo de seguridad del Wi-Fi solo aparece en Android 12 o superior y solo si el sistema lo entrega; si falta el permiso, se dice que no se pudo leer. La VPN es la de la red activa, no un historial. El DNS privado se lee del ajuste del sistema; el botón abre la red inalámbrica, que es donde está ese ajuste.
 
-## Lo que esta versión no incluye
+## Trabajo, textos, estudio y enlaces (1.4)
 
-Trabajo freelance, contenido, aprendizaje e integraciones no están. La conversación de audio simultánea con Gemini tampoco. No hay botones que finjan tenerlas.
+- Un cliente, un trabajo y un monto existen solo porque usted los escribió. Aura no consulta Workana, Fiverr, PayPal ni un banco. Marcar cobrado cambia una palabra en la base local; no hay un pago. El texto de presupuesto no es una factura fiscal y no se envía solo.
+- Las horas son la diferencia entre el inicio y el fin guardados. No hay un servicio que cuente en segundo plano. Si pasan más de 24 horas, se dice y se guarda esa diferencia.
+- El resumen no convierte USD y VES. Las monedas que no sean esas dos no entran en la suma.
+- Un borrador es texto local. Contar palabras parte por espacios. Los minutos de lectura asumen 200 palabras por minuto y lo dicen. No hay un generador de artículos ni un calendario editorial.
+- Las tarjetas de estudio salen de lo que usted escribe. No se descarga un curso. «La sabía» vale 5 y «no la sabía» vale 1 en SM-2; no hay una nota intermedia que usted no haya dado. La respuesta se muestra después de responder.
+- Un enlace guardado tiene que ser http o https. No se aceptan otros esquemas, no se lee la página y no se guarda una sesión. Abrirlo pide confirmación y sale de Aura.
+- Exportar arma un CSV y abre la hoja de compartir. Las tarjetas exportadas incluyen la respuesta, y el diálogo lo dice. Compartir un texto cualquiera también pide confirmación. Aura no elige la app de destino y no publica en redes.
+
+## Lo que el encargo completo deja fuera
+
+La conversación de audio simultánea con Gemini no está. Tampoco un antivirus, la lectura de Play Protect, el seguimiento de ubicación en segundo plano, la descripción de una foto, ni la conexión con Instagram, X, Facebook, TikTok, plataformas de freelance, pasarelas de pago o facturación fiscal. No hay botones que finjan tenerlas.

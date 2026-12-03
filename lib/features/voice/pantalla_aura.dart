@@ -11,6 +11,7 @@ import '../fase2/pantallas_fase2.dart';
 import '../fase3/logica_fase3.dart';
 import '../fase3/pantalla_rutinas.dart';
 import '../fase4/pantalla_lugares.dart';
+import '../fase5/pantalla_fase5.dart';
 import '../finance/pantalla_gastos.dart';
 import '../notes/pantalla_notas.dart';
 import '../permissions/pantalla_permisos.dart';
@@ -196,6 +197,15 @@ class _PantallaAuraState extends ConsumerState<PantallaAura> with WidgetsBinding
       case 'lugares':
         await Navigator.push(context, MaterialPageRoute(builder: (_) => const PantallaLugares()));
         return null;
+      case 'trabajo':
+        await Navigator.push(context, MaterialPageRoute(builder: (_) => const PantallaTrabajo()));
+        return null;
+      case 'borradores':
+        await Navigator.push(context, MaterialPageRoute(builder: (_) => const PantallaBorradores()));
+        return null;
+      case 'estudio':
+        await Navigator.push(context, MaterialPageRoute(builder: (_) => const PantallaEstudio()));
+        return null;
       case 'pdf':
         return elegirPdf();
       default:
@@ -273,7 +283,7 @@ class _PantallaAuraState extends ConsumerState<PantallaAura> with WidgetsBinding
             children: [
               const ListTile(
                 title: Text('Aura Asistente Inteligente', style: TextStyle(color: AuraColors.dorado)),
-                subtitle: Text('Versión 1.3'),
+                subtitle: Text('Versión 1.4'),
               ),
               ListTile(leading: const Icon(Icons.note_alt_outlined), title: const Text('Notas'), onTap: () => _abrir('notas')),
               ListTile(leading: const Icon(Icons.alarm_outlined), title: const Text('Recordatorios'), onTap: () => _abrir('recordatorios')),
@@ -284,6 +294,9 @@ class _PantallaAuraState extends ConsumerState<PantallaAura> with WidgetsBinding
               ListTile(leading: const Icon(Icons.qr_code_scanner), title: const Text('Código QR'), onTap: () => _abrir('qr')),
               ListTile(leading: const Icon(Icons.account_tree_outlined), title: const Text('Rutinas'), onTap: () => _abrir('rutinas')),
               ListTile(leading: const Icon(Icons.place_outlined), title: const Text('Lugares'), onTap: () => _abrir('lugares')),
+              ListTile(leading: const Icon(Icons.work_outline), title: const Text('Trabajo'), onTap: () => _abrir('trabajo')),
+              ListTile(leading: const Icon(Icons.edit_note), title: const Text('Borradores'), onTap: () => _abrir('borradores')),
+              ListTile(leading: const Icon(Icons.school_outlined), title: const Text('Estudio'), onTap: () => _abrir('estudio')),
               ListTile(leading: const Icon(Icons.record_voice_over_outlined), title: const Text('Asistente predeterminado'), onTap: () => _abrir('asistente')),
               ListTile(leading: const Icon(Icons.admin_panel_settings_outlined), title: const Text('Permisos especiales'), onTap: () => _abrir('permisos')),
               ListTile(leading: const Icon(Icons.tune), title: const Text('Ajustes'), onTap: () => _abrir('ajustes')),
