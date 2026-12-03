@@ -1,5 +1,8 @@
 # Changelog
 
+## v1.1.0 — Aura Asistent inteligent (2026-12-03)
+- App Android (Flutter / APK) (Security 100/100)
+
 ## 1.1.0
 - Implementación de Fase 1:
   - Diagnóstico de dispositivo con cálculo de puntaje 0–100 transparente basado en métricas disponibles.
