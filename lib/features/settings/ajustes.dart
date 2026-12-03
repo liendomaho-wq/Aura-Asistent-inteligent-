@@ -28,6 +28,7 @@ class AjustesAura {
     this.exigirHuella = true,
     this.memoriaActiva = true,
     this.promptPersonalizado,
+    this.clienteGoogle = '',
   });
 
   final String nombreUsuario;
@@ -58,6 +59,9 @@ class AjustesAura {
 
   /// Null = usar el asset assets/prompts/system_prompt.txt.
   final String? promptPersonalizado;
+
+  /// Identificador público de cliente OAuth (web), si Google Cloud lo exige. No es una clave secreta.
+  final String clienteGoogle;
 
   bool get tieneGemini => claveGemini.trim().isNotEmpty;
   bool get tieneOpenRouter => claveOpenRouter.trim().isNotEmpty;
@@ -95,6 +99,7 @@ class AjustesAura {
     bool? exigirHuella,
     bool? memoriaActiva,
     String? promptPersonalizado,
+    String? clienteGoogle,
     bool borrarPrompt = false,
   }) {
     return AjustesAura(
@@ -121,6 +126,7 @@ class AjustesAura {
       memoriaActiva: memoriaActiva ?? this.memoriaActiva,
       promptPersonalizado:
           borrarPrompt ? null : (promptPersonalizado ?? this.promptPersonalizado),
+      clienteGoogle: clienteGoogle ?? this.clienteGoogle,
     );
   }
 }
@@ -169,6 +175,7 @@ class RepositorioAjustes {
       exigirHuella: p.getBool('huella') ?? true,
       memoriaActiva: p.getBool('memoria') ?? true,
       promptPersonalizado: p.getString('prompt'),
+      clienteGoogle: p.getString('cliente_google') ?? '',
     );
   }
 
@@ -193,6 +200,7 @@ class RepositorioAjustes {
     await p.setInt('susurro_fin', a.horaFinSusurro);
     await p.setBool('huella', a.exigirHuella);
     await p.setBool('memoria', a.memoriaActiva);
+    await p.setString('cliente_google', a.clienteGoogle);
     if (a.promptPersonalizado == null) {
       await p.remove('prompt');
     } else {

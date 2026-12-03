@@ -245,6 +245,11 @@ class _Notas extends StatelessWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
+        if (datos['aviso'] != null)
+          Padding(
+            padding: const EdgeInsets.only(bottom: 8),
+            child: Text('${datos['aviso']}', style: const TextStyle(fontSize: 12, color: AuraColors.textoSuave)),
+          ),
         for (final n in notas)
           if (n is Map)
             Padding(

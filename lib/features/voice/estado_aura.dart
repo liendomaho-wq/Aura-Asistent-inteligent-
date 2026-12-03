@@ -7,7 +7,9 @@ import '../../tools/herramienta.dart';
 import '../../tools/herramientas.dart';
 import '../../tools/orquestador.dart';
 import '../cards/tarjeta.dart';
+import '../fase2/logica_fase2.dart';
 import '../settings/ajustes.dart';
+import 'activacion.dart';
 import 'nucleo_particulas.dart';
 import 'servicio_voz.dart';
 
@@ -41,6 +43,12 @@ final vozProvider = Provider<ServicioVoz>((ref) {
   return voz;
 });
 
+final activacionProvider = Provider<ServicioActivacion>((ref) {
+  final servicio = ServicioActivacion();
+  ref.onDispose(servicio.cerrar);
+  return servicio;
+});
+
 class EstadoConversacion {
   const EstadoConversacion({
     this.nucleo = EstadoNucleo.reposo,
@@ -50,6 +58,7 @@ class EstadoConversacion {
     this.ocupado = false,
     this.parcial = '',
     this.escuchando = false,
+    this.seguimiento = false,
   });
 
   final EstadoNucleo nucleo;
@@ -59,6 +68,7 @@ class EstadoConversacion {
   final bool ocupado;
   final String parcial;
   final bool escuchando;
+  final bool seguimiento;
 
   EstadoConversacion copiar({
     EstadoNucleo? nucleo,
@@ -68,6 +78,7 @@ class EstadoConversacion {
     bool? ocupado,
     String? parcial,
     bool? escuchando,
+    bool? seguimiento,
   }) {
     return EstadoConversacion(
       nucleo: nucleo ?? this.nucleo,
@@ -77,6 +88,7 @@ class EstadoConversacion {
       ocupado: ocupado ?? this.ocupado,
       parcial: parcial ?? this.parcial,
       escuchando: escuchando ?? this.escuchando,
+      seguimiento: seguimiento ?? this.seguimiento,
     );
   }
 }
@@ -93,6 +105,12 @@ class EstadoAura extends Notifier<EstadoConversacion> {
     final limpio = texto.trim();
     if (limpio.isEmpty || state.ocupado) return;
     final ajustes = ref.read(ajustesProvider);
+    if (esCierreSeguimiento(limpio)) {
+      state = state.copiar(seguimiento: false, ocupado: false, nucleo: EstadoNucleo.reposo, aviso: 'Dejo de escuchar.');
+      await ref.read(vozProvider).hablar('Dejo de escuchar.', ajustes);
+      await ref.read(activacionProvider).recuperar();
+      return;
+    }
     state = state.copiar(
       nucleo: EstadoNucleo.piensa,
       ocupado: true,
@@ -108,12 +126,16 @@ class EstadoAura extends Notifier<EstadoConversacion> {
         state = state.copiar(parcial: parcial, nucleo: EstadoNucleo.piensa);
       },
     );
+    final pideSeguir = turno.tarjetas.any((t) => t.datos['seguimiento'] == true);
+    final corta = turno.tarjetas.any((t) => t.datos['seguimiento'] == false);
+    final seguir = corta ? false : (pideSeguir || state.seguimiento);
     state = state.copiar(
       tarjetas: [...turno.tarjetas, ...state.tarjetas].take(8).toList(),
       nucleo: EstadoNucleo.habla,
       ocupado: false,
       aviso: _aviso(turno),
       parcial: '',
+      seguimiento: seguir,
     );
     await ref.read(vozProvider).hablar(turno.voz, ajustes);
     final extra = ref.read(vozProvider).avisoVoz;
@@ -122,6 +144,11 @@ class EstadoAura extends Notifier<EstadoConversacion> {
         nucleo: EstadoNucleo.reposo,
         aviso: extra == null ? state.aviso : '${state.aviso} $extra',
       );
+    }
+    if (seguir) {
+      await alternarMicrofono(confirmar: confirmar, navegar: navegar);
+    } else {
+      await ref.read(activacionProvider).recuperar();
     }
   }
 
@@ -164,10 +191,12 @@ class EstadoAura extends Notifier<EstadoConversacion> {
       }
       return;
     }
+    await ref.read(activacionProvider).soltarMicrofono();
     final ajustes = ref.read(ajustesProvider);
     final listo = await voz.preparar(ajustes);
     if (!listo) {
       state = state.copiar(aviso: 'El reconocimiento de voz no está disponible. Escriba su pedido.');
+      await ref.read(activacionProvider).recuperar();
       return;
     }
     state = state.copiar(escuchando: true, nucleo: EstadoNucleo.escucha, parcial: '', aviso: 'La escucho.');
@@ -187,9 +216,29 @@ class EstadoAura extends Notifier<EstadoConversacion> {
           escuchando: false,
           nucleo: EstadoNucleo.reposo,
           aviso: 'No pude oír: $error',
+          seguimiento: false,
         );
+        ref.read(activacionProvider).recuperar();
       },
     );
+  }
+
+  Future<void> escucharAhora({
+    required Confirmador confirmar,
+    required Navegador navegar,
+  }) async {
+    state = state.copiar(seguimiento: true, aviso: 'La oí. Diga su pedido.');
+    if (!state.escuchando && !state.ocupado) {
+      await alternarMicrofono(confirmar: confirmar, navegar: navegar);
+    }
+  }
+
+  Future<void> mostrar(Tarjeta tarjeta, String vozTexto) async {
+    state = state.copiar(
+      tarjetas: [tarjeta, ...state.tarjetas].take(8).toList(),
+      aviso: vozTexto,
+    );
+    await ref.read(vozProvider).hablar(vozTexto, ref.read(ajustesProvider));
   }
 
   String _aviso(TurnoAura turno) {

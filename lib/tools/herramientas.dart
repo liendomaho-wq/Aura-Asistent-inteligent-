@@ -17,10 +17,12 @@ import '../core/texto.dart';
 import '../features/cards/tarjeta.dart';
 import '../features/device_health/puntaje_salud.dart';
 import '../features/finance/interpretar_gasto.dart';
+import '../features/notes/embeddings.dart';
 import '../features/finance/tasa_dolar.dart';
 import '../features/reminders/conflictos.dart';
 import 'calculos.dart';
 import 'herramienta.dart';
+import 'herramientas_fase2.dart';
 
 /// Dependencias reales que comparten las herramientas.
 class ServiciosAura {
@@ -73,6 +75,7 @@ List<Herramienta> crearHerramientas(ServiciosAura s) => [
       _Red(s),
       _Notificaciones(s),
       _Vision(),
+      ...crearHerramientasFase2(s),
     ];
 
 ResultadoHerramienta _error(String titulo, String detalle) =>
@@ -390,8 +393,11 @@ class _Notas extends Herramienta {
     if (contenido == null) return _error('Nota', 'Falta el texto de la nota.');
     final titulo = args.texto('titulo') ?? (contenido.length > 42 ? '${contenido.substring(0, 42)}…' : contenido);
     final id = await s.db.crearNota(titulo, contenido);
+    final conVector = await guardarVectorNota(s.db, s.dio, ctx.ajustes, id, '$titulo\n$contenido');
     return ResultadoHerramienta(
-      voz: 'Nota guardada, ${_nombre(ctx)}.',
+      voz: conVector
+          ? 'Nota guardada, ${_nombre(ctx)}. También guardé su vector para buscarla por significado.'
+          : 'Nota guardada, ${_nombre(ctx)}. Sin vector: se buscará por palabras.',
       tarjeta: Tarjeta(
         tipo: TiposTarjeta.notas,
         titulo: 'Nota guardada',
@@ -415,6 +421,28 @@ class _BuscarNotas extends Herramienta {
   @override
   Future<ResultadoHerramienta> ejecutar(Map<String, dynamic> args, ContextoHerramienta ctx) async {
     final consulta = args.texto('consulta') ?? '';
+    if (consulta.isNotEmpty) {
+      final semantica = await buscarPorVector(s.db, s.dio, ctx.ajustes, consulta);
+      if (semantica != null && semantica.isNotEmpty) {
+        final lista = [
+          for (final n in semantica)
+            {'id': n.id, 'titulo': n.titulo, 'contenido': n.contenido, 'similitud': n.puntos.toStringAsFixed(2)},
+        ];
+        return ResultadoHerramienta(
+          voz: 'Encontré ${semantica.length} ${semantica.length == 1 ? 'nota' : 'notas'} por similitud del texto.',
+          tarjeta: Tarjeta(
+            tipo: TiposTarjeta.notas,
+            titulo: 'Notas por significado',
+            datos: {
+              'notas': lista,
+              'consulta': consulta,
+              'aviso': 'La similitud usa vectores de Gemini. No lee otras aplicaciones.',
+            },
+          ),
+          datos: {'cantidad': semantica.length, 'modo': 'vectores'},
+        );
+      }
+    }
     final filas = consulta.isEmpty ? await s.db.ultimasNotas() : await s.db.buscarNotas(consulta);
     if (filas.isEmpty) {
       return ResultadoHerramienta(
@@ -1593,9 +1621,22 @@ class _Notificaciones extends Herramienta {
           datos: {'cantidad': 0},
         );
       }
+      final acciones = <AccionTarjeta>[
+        AccionTarjeta.herramienta('Resumir el texto visible', 'resumen_notificaciones', const {}),
+      ];
+      for (final aviso in lista.take(4)) {
+        if (aviso['puedeResponder'] == true && aviso['clave'] != null) {
+          acciones.add(AccionTarjeta.pantalla('Responder a ${aviso['app'] ?? 'la app'}', 'responder:${aviso['clave']}'));
+        }
+      }
       return ResultadoHerramienta(
-        voz: 'Tiene ${lista.length} notificaciones activas.',
-        tarjeta: Tarjeta(tipo: TiposTarjeta.notificaciones, titulo: 'Notificaciones', datos: {'notificaciones': lista}),
+        voz: 'Tiene ${lista.length} notificaciones activas. El resumen usa solo el texto visible, no el chat completo.',
+        tarjeta: Tarjeta(
+          tipo: TiposTarjeta.notificaciones,
+          titulo: 'Notificaciones',
+          datos: {'notificaciones': lista},
+          acciones: acciones,
+        ),
         datos: {'cantidad': lista.length},
       );
     } on NativoException catch (e) {

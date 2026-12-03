@@ -1,5 +1,7 @@
 package com.aura.asistente
 
+import android.content.Intent
+import android.content.pm.PackageManager
 import io.flutter.embedding.android.FlutterFragmentActivity
 import io.flutter.embedding.engine.FlutterEngine
 import io.flutter.plugin.common.MethodChannel
@@ -17,6 +19,26 @@ class MainActivity : FlutterFragmentActivity() {
         puente = nuevoPuente
         MethodChannel(flutterEngine.dartExecutor.binaryMessenger, CANAL)
             .setMethodCallHandler(nuevoPuente)
+    }
+
+    override fun onNewIntent(intent: Intent) {
+        super.onNewIntent(intent)
+        setIntent(intent)
+    }
+
+    override fun onRequestPermissionsResult(
+        requestCode: Int,
+        permissions: Array<out String>,
+        grantResults: IntArray,
+    ) {
+        super.onRequestPermissionsResult(requestCode, permissions, grantResults)
+        if (requestCode == PuenteFase2.CODIGO_PERMISO) {
+            val concedido = grantResults.isNotEmpty() && grantResults[0] == PackageManager.PERMISSION_GRANTED
+            PuenteFase2.permisoPendiente.let {
+                PuenteFase2.permisoPendiente = null
+                it?.success(concedido)
+            }
+        }
     }
 
     override fun onDestroy() {

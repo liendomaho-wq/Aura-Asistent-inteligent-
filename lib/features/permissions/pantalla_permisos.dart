@@ -69,7 +69,7 @@ class _ItemPermiso {
 const _items = [
   _ItemPermiso('accesibilidad', 'accesibilidad', 'Accesibilidad', 'Permite bloquear la pantalla, abrir el panel de notificaciones y volver atrás. No lee el contenido de otras apps.', true),
   _ItemPermiso('acceso_notificaciones', 'acceso_notificaciones', 'Acceso a notificaciones', 'Permite leer las notificaciones activas para resumirlas. No se guardan en disco.', true),
-  _ItemPermiso('superposicion', 'superposicion', 'Dibujar encima', 'Android lo ofrece. Aura 1.0 no muestra un botón flotante; ese modo queda para una versión posterior.', false),
+  _ItemPermiso('superposicion', 'superposicion', 'Dibujar encima', 'Si lo concede y activa «Oye Aura», aparece un botón flotante. Sin el permiso, la escucha puede seguir con la notificación, pero el botón no se muestra.', false),
   _ItemPermiso('acceso_uso', 'acceso_uso', 'Acceso de uso', 'Permite ver qué apps estuvieron en primer plano hoy. Sin este permiso esa cifra no aparece.', false),
   _ItemPermiso('alarmas_exactas', 'alarmas_exactas', 'Alarmas exactas', 'Sin este permiso los recordatorios se programan de forma aproximada y se lo digo.', false),
   _ItemPermiso('no_molestar', 'no_molestar', 'No molestar', 'Permite cambiar el modo no molestar cuando usted lo pide.', false),

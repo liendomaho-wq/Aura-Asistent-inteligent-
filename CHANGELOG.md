@@ -1,5 +1,20 @@
 # Registro de cambios
 
+## 1.1.0 — 3 de diciembre de 2026
+
+Voz avanzada, comunicación y productividad. Cada función muestra una tarjeta y, si la voz está activa, se lee.
+
+- «Oye Aura» con Vosk en el teléfono y una gramática corta. El modelo español se descarga la primera vez (unos 40 MB) y no va dentro del repositorio. No se usa Porcupine.
+- Modo seguimiento por turnos. «Gracias Aura», «eso es todo», «silencio» o «deja de escuchar» lo detienen.
+- Servicio en primer plano con notificación visible, botón flotante si se concedió dibujar encima, y botón del auricular mientras la sesión de medios de Aura está activa.
+- Guía para dejar a Aura como asistente digital. Si Android no la lista, la pantalla lo dice.
+- Respuesta a notificaciones que traen un campo de respuesta, con confirmación. El resumen agrupa el texto visible, no el chat.
+- Borradores de Gmail. Aura no envía correo. Hace falta el proyecto de Google Cloud del dueño.
+- Filtro de llamadas con las reglas que usted guarda, contactos (ya en 1.0) y registro de llamadas.
+- Notas por significado con vectores de Gemini y, si no hay clave o el vector falla, búsqueda por palabras.
+- Tareas, Pomodoro de 25 y 5 minutos, hábitos, resumen al pedirlo y aviso diario a las 8 que no incluye la lista de tareas.
+- Lectura de PDF con capa de texto, acta a partir de una grabación transcrita, carpeta privada de archivos, control de la música que publique una sesión, grabación con transcripción y compartir hacia y desde Aura.
+
 ## 1.0.0 — 3 de diciembre de 2026
 
 Primera versión usable de Aura Asistente Inteligente, pensada para un Tecno POVA 5 con Android 14.

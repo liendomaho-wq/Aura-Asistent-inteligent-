@@ -95,4 +95,45 @@ class AuraNativo {
   /// Reproduce audio PCM 16-bit mono (voz de Gemini). [base64] es el audio en crudo.
   Future<bool> reproducirPcm(String base64, int frecuencia) =>
       _invocar<bool>('reproducirPcm', {'base64': base64, 'frecuencia': frecuencia});
+
+  Future<List<Map<String, dynamic>>> registroLlamadas() => _lista('registroLlamadas');
+
+  Future<Map<String, dynamic>> reglasLlamada() => _mapa('reglasLlamada');
+
+  Future<bool> guardarReglasLlamada({required bool desconocidos, required List<String> numeros}) =>
+      _invocar<bool>('guardarReglasLlamada', {'desconocidos': desconocidos, 'numeros': numeros});
+
+  /// `ya_concedido` si el rol está activo, `dialogo_abierto` si Android mostró el diálogo.
+  Future<String> pedirRolLlamadas() => _invocar<String>('pedirRolLlamadas');
+
+  Future<bool> responderNotificacion(String clave, String texto) =>
+      _invocar<bool>('responderNotificacion', {'clave': clave, 'texto': texto});
+
+  Future<Map<String, dynamic>> musica(String accion) => _mapa('musica', {'accion': accion});
+
+  Future<Map<String, dynamic>> iniciarEscucha() => _mapa('iniciarEscucha');
+
+  Future<bool> detenerEscucha() => _invocar<bool>('detenerEscucha');
+
+  Future<Map<String, dynamic>> estadoEscucha() => _mapa('estadoEscucha');
+
+  Future<String> abrirAsistente() => _invocar<String>('abrirAsistente');
+
+  Future<bool> esAsistente() => _invocar<bool>('esAsistente');
+
+  Future<Map<String, dynamic>?> compartidoPendiente() async {
+    try {
+      final r = await _canal.invokeMethod<Map<Object?, Object?>>('compartidoPendiente');
+      if (r == null) return null;
+      return Map<String, dynamic>.from(r);
+    } on PlatformException catch (e) {
+      throw NativoException(e.code, e.message ?? e.code);
+    } on MissingPluginException {
+      return null;
+    }
+  }
+
+  Future<bool> pedirEscuchar() => _invocar<bool>('pedirEscuchar');
+
+  Future<bool> pedirPermiso(String permiso) => _invocar<bool>('pedirPermiso', {'permiso': permiso});
 }

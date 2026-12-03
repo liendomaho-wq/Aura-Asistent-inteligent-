@@ -117,7 +117,7 @@ class PuenteNativo(private val actividad: Activity) : MethodChannel.MethodCallHa
                         call.argument<Int>("frecuencia") ?: 24000,
                     )
                 )
-                else -> result.notImplemented()
+                else -> if (!PuenteFase2(actividad).manejar(call, result)) result.notImplemented()
             }
         } catch (e: SecurityException) {
             result.error("SIN_PERMISO", e.message ?: "Permiso denegado por Android", null)

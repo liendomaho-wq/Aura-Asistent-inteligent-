@@ -23,6 +23,7 @@ class _PantallaAjustesState extends ConsumerState<PantallaAjustes> {
   late final TextEditingController _modeloOllama;
   late final TextEditingController _modeloTts;
   late final TextEditingController _prompt;
+  late final TextEditingController _clienteGoogle;
   List<Map<String, String>> _voces = const [];
   double? _velocidad;
   double? _tono;
@@ -39,6 +40,7 @@ class _PantallaAjustesState extends ConsumerState<PantallaAjustes> {
     _modeloOllama = TextEditingController(text: a.modeloOllama);
     _modeloTts = TextEditingController(text: a.modeloTts);
     _prompt = TextEditingController(text: a.promptPersonalizado ?? '');
+    _clienteGoogle = TextEditingController(text: a.clienteGoogle);
     _cargarVoces();
   }
 
@@ -61,6 +63,7 @@ class _PantallaAjustesState extends ConsumerState<PantallaAjustes> {
     _modeloOllama.dispose();
     _modeloTts.dispose();
     _prompt.dispose();
+    _clienteGoogle.dispose();
     super.dispose();
   }
 
@@ -162,6 +165,14 @@ class _PantallaAjustesState extends ConsumerState<PantallaAjustes> {
             value: a.memoriaActiva,
             onChanged: (v) => ref.read(ajustesProvider.notifier).actualizar(a.copyWith(memoriaActiva: v)),
           ),
+          TextField(
+            controller: _clienteGoogle,
+            decoration: const InputDecoration(
+              labelText: 'Cliente de Google (opcional)',
+              helperText: 'Identificador público del cliente web, si Cloud se lo pide. No es una clave secreta. Sin el registro de Android, Gmail no inicia sesión.',
+            ),
+          ),
+          const SizedBox(height: 12),
           TextField(controller: _prompt, minLines: 3, maxLines: 6, decoration: const InputDecoration(labelText: 'Personalidad (vacío = la de Aura)')),
           const SizedBox(height: 16),
           FilledButton(onPressed: _guardarTextos, child: const Text('Guardar')),
@@ -191,6 +202,7 @@ class _PantallaAjustesState extends ConsumerState<PantallaAjustes> {
           modeloTts: _modeloTts.text.trim().isEmpty ? a.modeloTts : _modeloTts.text.trim(),
           promptPersonalizado: _prompt.text.trim().isEmpty ? null : _prompt.text.trim(),
           borrarPrompt: _prompt.text.trim().isEmpty,
+          clienteGoogle: _clienteGoogle.text.trim(),
         ));
     _gemini.clear();
     _openrouter.clear();

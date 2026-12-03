@@ -1,15 +1,15 @@
-# Limitaciones de la versión 1.0
+# Limitaciones de la versión 1.1
 
 Esto es lo que Aura no hace, o hace solo en parte, y por qué. No hay funciones simuladas: si un dato no existe, la pantalla lo dice.
 
 ## Teléfono y Android
 
 - El objetivo es Android 14. `minSdk` es 26 (Android 8.0) y `targetSdk` es 34. `compileSdk` es 37 porque `permission_handler` y `androidx.core` 1.19 no compilan con un SDK menor. Compilar contra un SDK más nuevo no cambia el comportamiento en Android 14.
-- No hay servicio en primer plano. La voz funciona mientras la app está abierta. Los recordatorios usan el programador de alarmas y notificaciones, no un servicio permanente.
+- Desde la 1.1 hay un servicio en primer plano, solo cuando usted activa «Oye Aura». La notificación dice que Aura está atenta. Si Android cierra el proceso, la frase deja de oírse hasta que vuelva a activarla. El reconocimiento de la orden, después de la frase, sigue usando el motor de voz del teléfono y no puede compartir el micrófono con Vosk: Aura pausa uno para usar el otro.
 - No se pide `QUERY_ALL_PACKAGES`. Aura solo ve las apps que tienen un icono de inicio.
 - La accesibilidad no lee el contenido de otras apps (`canRetrieveWindowContent` es false). Sirve para acciones globales: bloquear, notificaciones, ajustes rápidos, recientes, inicio, atrás y captura. En Android 14 una app instalada fuera de Play Store no puede activarla hasta que usted permita los ajustes restringidos.
 - El acceso a notificaciones tampoco se puede activar sin ese paso. Aura lee las notificaciones activas para resumirlas y no las guarda en disco. Si el servicio no está conectado, lo dice.
-- El permiso de dibujar encima se explica y se puede abrir. La versión 1.0 no muestra un botón flotante. Eso queda para una versión posterior.
+- El botón flotante solo aparece si concedió dibujar encima y activó «Oye Aura». Sin el permiso, la escucha puede seguir con la notificación, pero el botón no se dibuja.
 - El administrador del dispositivo solo puede bloquear la pantalla. No borra datos ni impone otras políticas.
 - El modo no molestar solo cambia si Android concede `ACCESS_NOTIFICATION_POLICY`.
 - Sin el permiso de escribir ajustes del sistema, el brillo cambia únicamente dentro de Aura, no en todo el teléfono.
@@ -19,7 +19,12 @@ Esto es lo que Aura no hace, o hace solo en parte, y por qué. No hay funciones 
 
 ## Voz
 
-- El reconocimiento usa el motor de voz de Android. Si no está instalado, hay que escribir.
+- «Oye Aura» usa Vosk con el modelo `vosk-model-small-es-0.42`, descargado de `https://alphacephei.com/vosk/models/vosk-model-small-es-0.42.zip`. Sin red la primera vez, no hay palabra de activación. La gramática incluye «oye aura», «hola aura» y `[unk]`. No es un reconocedor de cualquier frase en segundo plano.
+- Porcupine no se usa: pide una clave de pago.
+- La conversación simultánea con Gemini (los dos hablan a la vez) no está. El seguimiento es por turnos: Aura escucha, responde y vuelve a escuchar.
+- El botón del auricular llega a Aura solo mientras su notificación de escucha es la sesión de medios activa. Si otra aplicación tiene la música, el botón es de esa aplicación.
+- Como asistente predeterminado, Aura abre la app y escucha. El `RecognitionService` que Android exige no transcribe: responde con un error. En algunos teléfonos una app instalada fuera de Play Store no aparece en la lista y no se puede forzar.
+- El reconocimiento de la orden usa el motor de voz de Android. Si no está instalado, hay que escribir.
 - Se prefiere una voz española que el motor marque como femenina. Si el teléfono no informa el género, se usa la primera voz en español, o `es-ES`, y se dice.
 - El susurro nocturno (22:00 a 07:00, configurable) baja volumen y velocidad de la voz del teléfono. La voz de Gemini, si se activa, no aplica ese susurro: si falla, se vuelve a la voz del teléfono y se avisa.
 - El identificador del modelo de voz de Gemini es configurable porque Google cambia los nombres. El valor inicial es `gemini-2.5-flash-preview-tts`. Si ese modelo ya no existe, cámbielo en Ajustes.
@@ -40,10 +45,25 @@ Esto es lo que Aura no hace, o hace solo en parte, y por qué. No hay funciones 
 - El clima es Open-Meteo, con la ubicación aproximada (solo `ACCESS_COARSE_LOCATION`) o con la ciudad que usted diga. Si niega la ubicación, pida «clima en Maracaibo».
 - La búsqueda cita Wikipedia en español y, si no hay artículo, la respuesta instantánea de DuckDuckGo. No es una búsqueda web completa.
 - El diagnóstico de red mide latencia HTTP (no un ping ICMP) y una sola descarga corta de 200 KB. No es un test de velocidad de laboratorio. La IP es la local de la interfaz, no la IP pública.
-- La traducción y el OCR son de ML Kit, en el teléfono. El primer uso de un idioma descarga el modelo. El APK release pesa unos 157 MB por esas bibliotecas. Idiomas de traducción: español, inglés, portugués, francés, italiano y alemán.
+- La traducción y el OCR son de ML Kit, en el teléfono. El primer uso de un idioma descarga el modelo. El APK release de la 1.1 pesa unos 208 MB: ML Kit, el lector de PDF y Vosk. El modelo de «Oye Aura» no va dentro del APK; se descarga aparte. Idiomas de traducción: español, inglés, portugués, francés, italiano y alemán.
 - El calendario y los contactos se leen con los contratos de Android (`CalendarContract` y `ContactsContract`). No se usan `device_calendar` ni `flutter_contacts`: el primero no compila con las versiones actuales de `timezone` y el segundo cambió su API de forma incompatible.
 - `sqlite3_flutter_libs` no se incluye: desde sqlite3 3 la base usa sus propios binarios.
 
+## Comunicación y productividad (1.1)
+
+- El resumen de chats es el texto visible de las notificaciones activas, agrupado por aplicación. No lee la base de datos de WhatsApp ni de ninguna otra app. La respuesta rápida solo sale si esa notificación trae un campo de respuesta de Android, y pide confirmación.
+- Gmail solo crea borradores (`users/me/drafts`, alcance `gmail.compose`). No hay envío. Sin el cliente OAuth de Android registrado por el dueño (paquete `com.aura.asistente` y la huella SHA-1 del certificado instalado), el inicio de sesión falla y la pantalla lo dice. El identificador de cliente web, si hace falta, se escribe en Ajustes; no va en el repositorio.
+- El filtro de llamadas aplica las reglas que usted guarda (números, y llamadas sin número si lo pide). No hay lista de spam. Guardar la regla pide confirmación. Hasta que Android conceda el rol de filtro, las reglas no rechazan llamadas. Si el teléfono no ofrece ese rol, se dice.
+- El registro de llamadas pide `READ_CALL_LOG`. Si lo niega, la lista no aparece.
+- Las notas por significado usan `gemini-embedding-001` con su clave. Si no hay clave, el modelo responde mal o no hay vectores, la búsqueda es por palabras y se dice. No se inventan vectores.
+- El Pomodoro corre mientras su pantalla está abierta. Al cambiar de fase avisa con una notificación. No sigue contando si cierra esa pantalla.
+- El resumen y el briefing son la misma tarjeta, armada al pedirla: tareas, hábitos de hoy, recordatorios y batería. El clima no entra ahí. El aviso de las 8, si lo pide, dice que abra Aura y no incluye la lista de tareas.
+- Un PDF sin capa de texto (un escaneo) no se resume. Use la lectura de imagen. El resumen de Gemini, si hay clave, usa solo el texto extraído y se corta si el archivo es muy largo.
+- El acta es la transcripción de Vosk más un encabezado. No identifica quién habla y no pide al modelo que invente acuerdos. Si el modelo de voz no está descargado, no hay transcripción.
+- El explorador muestra la carpeta privada de Aura, no todo el teléfono. No se pide `MANAGE_EXTERNAL_STORAGE`. Un PDF de Descargas entra por el selector o al compartirlo hacia Aura.
+- La música se controla si alguna app publica una sesión y Aura tiene el acceso a notificaciones. Si no hay sesión, se dice.
+- Compartir hacia Aura acepta texto, PDF y audio. El audio se guarda; la transcripción se hace al grabar o al pedirle un acta, no se finge al recibirlo.
+
 ## Lo que esta versión no incluye
 
-Las fases posteriores (voz siempre activa «Oye Aura», botón flotante, automatización, cámara avanzada, ciberseguridad, trabajo freelance) no están implementadas. La app está partida en funciones y herramientas para poder crecer en el mismo proyecto, pero esas funciones no existen todavía y no hay botones que finjan tenerlas.
+Automatización de la pantalla, cámara avanzada, ciberseguridad y trabajo freelance no están. La conversación de audio simultánea con Gemini tampoco. No hay botones que finjan tenerlas.

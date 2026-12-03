@@ -4,6 +4,8 @@ Asistente personal para el teléfono de Yovany Moreno. Habla en español, de ust
 
 La versión 1.0 cubre la conversación, la hora, la batería, la salud del equipo, el clima, las notas, los recordatorios, el calendario, el control del teléfono, las llamadas y los SMS con confirmación, la traducción, la lectura de texto y de códigos QR, la calculadora, la búsqueda con fuente, el dólar en Venezuela, los gastos, el diagnóstico de red y las notificaciones activas.
 
+La versión 1.1 añade «Oye Aura» (Vosk, sin clave de pago), el seguimiento por turnos, el botón flotante, el auricular, la guía de asistente predeterminado, la respuesta y el resumen de notificaciones, los borradores de Gmail, el filtro y el registro de llamadas, las notas por significado, las tareas, el Pomodoro, los hábitos, el resumen, los PDF con texto, las actas, los archivos privados de Aura, el control de la música, la grabación con transcripción y compartir hacia y desde Aura.
+
 ## Instalar el APK desde el teléfono
 
 1. En GitHub, abra la pestaña **Actions** de este repositorio.
@@ -75,6 +77,20 @@ Las claves se escriben en la app, en Ajustes o en la bienvenida. Se guardan en e
 - **Ollama.** Interruptor **Offline** en la pantalla principal. La URL inicial es `http://127.0.0.1:11434`. En el teléfono solo responde si Ollama está en marcha (Termux u otro equipo de su red). Modelos sugeridos: `qwen2.5:1.5b`, `gemma2:2b`, `llama3.2:3b`. Son lentos. Si no hay servidor, Aura lo dice y no inventa la respuesta.
 
 Cuando el texto sale del teléfono, la pantalla lo indica. La copia local de la conversación va cifrada.
+
+## Versión 1.1 en el teléfono
+
+- **Oye Aura.** El interruptor de la pantalla principal descarga la primera vez el modelo español (unos 40 MB) y muestra una notificación. Mientras esa notificación siga, Aura puede oír la frase. El botón flotante pide el permiso de dibujar encima.
+- **Seguimiento.** Diga «modo seguimiento». Aura escucha, responde y vuelve a escuchar. «Gracias Aura» lo detiene. No es una conversación simultánea con Gemini.
+- **Asistente predeterminado.** Menú → Asistente predeterminado. La ruta habitual es Ajustes → Aplicaciones → Apps predeterminadas → Asistente digital. Si el teléfono no lista una app instalada a mano, Aura no puede forzarlo.
+- **Gmail, solo borradores.** Aura nunca envía el mensaje. Para que el inicio de sesión funcione:
+  1. Entre en [Google Cloud Console](https://console.cloud.google.com) y cree un proyecto.
+  2. Active la API de Gmail.
+  3. En la pantalla de consentimiento, añada su cuenta como usuario de prueba y el alcance `https://www.googleapis.com/auth/gmail.compose`. No añada `gmail.send`.
+  4. Cree un cliente OAuth de tipo **Android** con el paquete `com.aura.asistente` y la huella SHA-1 del certificado con el que instaló el APK (la de depuración, si el APK de Actions no usó su almacén).
+  5. Si Google se lo pide, cree también un cliente de tipo **Web** y pegue ese identificador en Ajustes, campo «Cliente de Google».
+- **Filtro de llamadas.** Aura abre el diálogo del rol. Hasta que lo conceda, las reglas no rechazan llamadas. No hay una lista de spam: solo los números que usted guarde.
+- **PDF y actas.** El PDF tiene que tener texto seleccionable. La transcripción de una reunión necesita el mismo modelo de «Oye Aura» y no distingue voces.
 
 ## Compilar en un equipo, si algún día tiene uno
 
