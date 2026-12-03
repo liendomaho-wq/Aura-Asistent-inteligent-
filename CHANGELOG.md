@@ -1,5 +1,14 @@
 # Registro de cambios
 
+## 1.3.0 — 3 de diciembre de 2026
+
+Cámara, ubicación aproximada y postura de seguridad. Nada de esto es un antivirus ni una publicación en redes.
+
+- Lista de cámaras con cara, flash y distancias focales. Sin descripción inventada de la imagen.
+- Foto con confirmación. Se queda en el teléfono y se informan el tamaño y la resolución.
+- Ubicación aproximada, lugares guardados en la base local, distancia en línea recta y enlace al mapa. Sin seguimiento en segundo plano.
+- Postura de seguridad con bloqueo, cifrado, depuración, parche, biometría, VPN, DNS privado y tipo de Wi-Fi cuando Android lo entrega. El puntaje omite lo que falta. No lee Play Protect.
+
 ## 1.2.0 — 3 de diciembre de 2026
 
 Salud del sistema, accesibilidad y automatización local.

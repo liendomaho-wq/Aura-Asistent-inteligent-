@@ -10,6 +10,7 @@ import '../cards/vista_tarjeta.dart';
 import '../fase2/pantallas_fase2.dart';
 import '../fase3/logica_fase3.dart';
 import '../fase3/pantalla_rutinas.dart';
+import '../fase4/pantalla_lugares.dart';
 import '../finance/pantalla_gastos.dart';
 import '../notes/pantalla_notas.dart';
 import '../permissions/pantalla_permisos.dart';
@@ -192,6 +193,9 @@ class _PantallaAuraState extends ConsumerState<PantallaAura> with WidgetsBinding
       case 'rutinas':
         await Navigator.push(context, MaterialPageRoute(builder: (_) => const PantallaRutinas()));
         return null;
+      case 'lugares':
+        await Navigator.push(context, MaterialPageRoute(builder: (_) => const PantallaLugares()));
+        return null;
       case 'pdf':
         return elegirPdf();
       default:
@@ -269,7 +273,7 @@ class _PantallaAuraState extends ConsumerState<PantallaAura> with WidgetsBinding
             children: [
               const ListTile(
                 title: Text('Aura Asistente Inteligente', style: TextStyle(color: AuraColors.dorado)),
-                subtitle: Text('Versión 1.2'),
+                subtitle: Text('Versión 1.3'),
               ),
               ListTile(leading: const Icon(Icons.note_alt_outlined), title: const Text('Notas'), onTap: () => _abrir('notas')),
               ListTile(leading: const Icon(Icons.alarm_outlined), title: const Text('Recordatorios'), onTap: () => _abrir('recordatorios')),
@@ -279,6 +283,7 @@ class _PantallaAuraState extends ConsumerState<PantallaAura> with WidgetsBinding
               ListTile(leading: const Icon(Icons.document_scanner_outlined), title: const Text('Leer texto'), onTap: () => _abrir('ocr')),
               ListTile(leading: const Icon(Icons.qr_code_scanner), title: const Text('Código QR'), onTap: () => _abrir('qr')),
               ListTile(leading: const Icon(Icons.account_tree_outlined), title: const Text('Rutinas'), onTap: () => _abrir('rutinas')),
+              ListTile(leading: const Icon(Icons.place_outlined), title: const Text('Lugares'), onTap: () => _abrir('lugares')),
               ListTile(leading: const Icon(Icons.record_voice_over_outlined), title: const Text('Asistente predeterminado'), onTap: () => _abrir('asistente')),
               ListTile(leading: const Icon(Icons.admin_panel_settings_outlined), title: const Text('Permisos especiales'), onTap: () => _abrir('permisos')),
               ListTile(leading: const Icon(Icons.tune), title: const Text('Ajustes'), onTap: () => _abrir('ajustes')),

@@ -1,4 +1,4 @@
-# Limitaciones de la versión 1.1
+# Limitaciones de la versión 1.3
 
 Esto es lo que Aura no hace, o hace solo en parte, y por qué. No hay funciones simuladas: si un dato no existe, la pantalla lo dice.
 
@@ -45,7 +45,7 @@ Esto es lo que Aura no hace, o hace solo en parte, y por qué. No hay funciones 
 - El clima es Open-Meteo, con la ubicación aproximada (solo `ACCESS_COARSE_LOCATION`) o con la ciudad que usted diga. Si niega la ubicación, pida «clima en Maracaibo».
 - La búsqueda cita Wikipedia en español y, si no hay artículo, la respuesta instantánea de DuckDuckGo. No es una búsqueda web completa.
 - El diagnóstico de red mide latencia HTTP (no un ping ICMP) y una sola descarga corta de 200 KB. No es un test de velocidad de laboratorio. La IP es la local de la interfaz, no la IP pública.
-- La traducción y el OCR son de ML Kit, en el teléfono. El primer uso de un idioma descarga el modelo. El APK release de la 1.2 pesa unos 208 MB: ML Kit, el lector de PDF y Vosk. El modelo de «Oye Aura» no va dentro del APK; se descarga aparte. Idiomas de traducción: español, inglés, portugués, francés, italiano y alemán.
+- La traducción y el OCR son de ML Kit, en el teléfono. El primer uso de un idioma descarga el modelo. El APK release de la 1.3 pesa unos 208 MB: ML Kit, el lector de PDF y Vosk. El modelo de «Oye Aura» no va dentro del APK; se descarga aparte. Idiomas de traducción: español, inglés, portugués, francés, italiano y alemán.
 - El calendario y los contactos se leen con los contratos de Android (`CalendarContract` y `ContactsContract`). No se usan `device_calendar` ni `flutter_contacts`: el primero no compila con las versiones actuales de `timezone` y el segundo cambió su API de forma incompatible.
 - `sqlite3_flutter_libs` no se incluye: desde sqlite3 3 la base usa sus propios binarios.
 
@@ -72,6 +72,12 @@ Esto es lo que Aura no hace, o hace solo en parte, y por qué. No hay funciones 
 - Una rutina solo abre ajustes o apps, cambia volumen o linterna, activa no molestar o lanza una acción global. No envía SMS, no llama, no comparte y no publica. Si un paso falla, los siguientes no se fingen. El aviso por batería baja ocurre al abrir Aura, no como un vigilante permanente, y pide confirmación.
 - No hay conexión con Instagram, X, Facebook ni TikTok. La hoja de compartir solo se abre si usted pulsa el botón.
 
+## Cámara, ubicación y seguridad (1.3)
+
+- La lista de cámaras sale de `CameraManager`. No hay detección de objetos, de rostros ni una descripción de la escena. La foto informa bytes y resolución; no se sube. El texto de una imagen sigue siendo el OCR de ML Kit, en el teléfono, por «lee esto».
+- La ubicación es aproximada (`ACCESS_COARSE_LOCATION`, precisión baja). La tarjeta muestra los metros que reporta el teléfono. No hay `ACCESS_BACKGROUND_LOCATION` ni un rastreo continuo. Borrar un lugar pide confirmación. La distancia es línea recta (haversine), no calles ni tráfico. «Abrir en el mapa» entrega un enlace `geo:` a la app de mapas que usted elija; Aura no publica el punto.
+- El puntaje de seguridad solo usa bloqueo, cifrado, depuración USB, opciones de desarrollador y antigüedad del parche, y deja fuera el factor que Android no informó. No cambia el puntaje de salud 0-100. No es un antivirus. Play Protect no se puede leer con una API pública, y Aura lo dice. El nombre de la red Wi-Fi no se muestra. El tipo de seguridad del Wi-Fi solo aparece en Android 12 o superior y solo si el sistema lo entrega; si falta el permiso, se dice que no se pudo leer. La VPN es la de la red activa, no un historial. El DNS privado se lee del ajuste del sistema; el botón abre la red inalámbrica, que es donde está ese ajuste.
+
 ## Lo que esta versión no incluye
 
-Cámara avanzada, ciberseguridad y trabajo freelance no están. La conversación de audio simultánea con Gemini tampoco. No hay botones que finjan tenerlas.
+Trabajo freelance, contenido, aprendizaje e integraciones no están. La conversación de audio simultánea con Gemini tampoco. No hay botones que finjan tenerlas.

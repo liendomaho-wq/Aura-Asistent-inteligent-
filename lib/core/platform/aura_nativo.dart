@@ -145,6 +145,12 @@ class AuraNativo {
 
   Future<Map<String, dynamic>> leerVentana() => _mapa('leerVentana');
 
+  Future<List<Map<String, dynamic>>> camaras() => _lista('camaras');
+
+  Future<Map<String, dynamic>> seguridadEquipo() => _mapa('seguridadEquipo');
+
+  Future<Map<String, dynamic>> redSegura() => _mapa('redSegura');
+
   Future<List<String>> sensores() async {
     final lista = await _invocar<List<Object?>>('sensores');
     return [for (final item in lista) item.toString()];
