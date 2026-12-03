@@ -20,7 +20,11 @@ import android.content.IntentFilter
 import android.content.pm.PackageManager
 import android.hardware.camera2.CameraCharacteristics
 import android.hardware.camera2.CameraManager
+import android.media.AudioAttributes
+import android.media.AudioFormat
 import android.media.AudioManager
+import android.media.AudioTrack
+import android.util.Base64
 import android.net.Uri
 import android.os.BatteryManager
 import android.os.Build
@@ -48,6 +52,7 @@ class PuenteNativo(private val actividad: Activity) : MethodChannel.MethodCallHa
     private val contexto: Context = actividad.applicationContext
     private val principal = Handler(Looper.getMainLooper())
     private var receptorSms: BroadcastReceiver? = null
+    private var pistaVoz: AudioTrack? = null
 
     override fun onMethodCall(call: MethodCall, result: MethodChannel.Result) {
         try {
@@ -106,6 +111,12 @@ class PuenteNativo(private val actividad: Activity) : MethodChannel.MethodCallHa
                     result,
                 )
                 "usoHoy" -> result.success(usoHoy())
+                "reproducirPcm" -> result.success(
+                    reproducirPcm(
+                        call.argument<String>("base64") ?: "",
+                        call.argument<Int>("frecuencia") ?: 24000,
+                    )
+                )
                 else -> result.notImplemented()
             }
         } catch (e: SecurityException) {
@@ -118,6 +129,8 @@ class PuenteNativo(private val actividad: Activity) : MethodChannel.MethodCallHa
     }
 
     fun liberar() {
+        pistaVoz?.release()
+        pistaVoz = null
         receptorSms?.let {
             try {
                 contexto.unregisterReceiver(it)
@@ -673,6 +686,41 @@ class PuenteNativo(private val actividad: Activity) : MethodChannel.MethodCallHa
                 }
                 mapOf("nombre" to nombre, "minutos" to (it.totalTimeInForeground / 60_000).toInt())
             }
+    }
+
+    /** Reproduce PCM 16-bit mono (lo que devuelve Gemini TTS). Falla si el audio no es válido. */
+    private fun reproducirPcm(base64: String, frecuencia: Int): Boolean {
+        if (base64.isBlank()) throw ErrorAura("AUDIO_VACIO", "No llegó audio para reproducir")
+        val datos = Base64.decode(base64, Base64.DEFAULT)
+        if (datos.size < 2) throw ErrorAura("AUDIO_VACIO", "El audio recibido está vacío")
+        val hz = frecuencia.coerceIn(8000, 48000)
+        val minimo = AudioTrack.getMinBufferSize(hz, AudioFormat.CHANNEL_OUT_MONO, AudioFormat.ENCODING_PCM_16BIT)
+        val pista = AudioTrack.Builder()
+            .setAudioAttributes(
+                AudioAttributes.Builder()
+                    .setUsage(AudioAttributes.USAGE_MEDIA)
+                    .setContentType(AudioAttributes.CONTENT_TYPE_SPEECH)
+                    .build(),
+            )
+            .setAudioFormat(
+                AudioFormat.Builder()
+                    .setEncoding(AudioFormat.ENCODING_PCM_16BIT)
+                    .setSampleRate(hz)
+                    .setChannelMask(AudioFormat.CHANNEL_OUT_MONO)
+                    .build(),
+            )
+            .setTransferMode(AudioTrack.MODE_STATIC)
+            .setBufferSizeInBytes(maxOf(minimo, datos.size))
+            .build()
+        val escritos = pista.write(datos, 0, datos.size)
+        if (escritos <= 0) {
+            pista.release()
+            throw ErrorAura("AUDIO_FALLO", "Android no pudo reproducir el audio")
+        }
+        pistaVoz?.release()
+        pistaVoz = pista
+        pista.play()
+        return true
     }
 
     private fun exigirPermiso(permiso: String) {

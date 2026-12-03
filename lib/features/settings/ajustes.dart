@@ -20,6 +20,8 @@ class AjustesAura {
     this.velocidadVoz = 0.5,
     this.tonoVoz = 1.0,
     this.vozActiva = true,
+    this.vozGemini = false,
+    this.modeloTts = 'gemini-2.5-flash-preview-tts',
     this.susurroNocturno = true,
     this.horaInicioSusurro = 22,
     this.horaFinSusurro = 7,
@@ -44,6 +46,10 @@ class AjustesAura {
   final double velocidadVoz;
   final double tonoVoz;
   final bool vozActiva;
+
+  /// Si es true y hay clave, se intenta la voz de Gemini y, si falla, la del teléfono.
+  final bool vozGemini;
+  final String modeloTts;
   final bool susurroNocturno;
   final int horaInicioSusurro;
   final int horaFinSusurro;
@@ -81,6 +87,8 @@ class AjustesAura {
     double? velocidadVoz,
     double? tonoVoz,
     bool? vozActiva,
+    bool? vozGemini,
+    String? modeloTts,
     bool? susurroNocturno,
     int? horaInicioSusurro,
     int? horaFinSusurro,
@@ -104,6 +112,8 @@ class AjustesAura {
       velocidadVoz: velocidadVoz ?? this.velocidadVoz,
       tonoVoz: tonoVoz ?? this.tonoVoz,
       vozActiva: vozActiva ?? this.vozActiva,
+      vozGemini: vozGemini ?? this.vozGemini,
+      modeloTts: modeloTts ?? this.modeloTts,
       susurroNocturno: susurroNocturno ?? this.susurroNocturno,
       horaInicioSusurro: horaInicioSusurro ?? this.horaInicioSusurro,
       horaFinSusurro: horaFinSusurro ?? this.horaFinSusurro,
@@ -151,6 +161,8 @@ class RepositorioAjustes {
       velocidadVoz: p.getDouble('voz_velocidad') ?? d.velocidadVoz,
       tonoVoz: p.getDouble('voz_tono') ?? d.tonoVoz,
       vozActiva: p.getBool('voz_activa') ?? true,
+      vozGemini: p.getBool('voz_gemini') ?? false,
+      modeloTts: p.getString('modelo_tts') ?? d.modeloTts,
       susurroNocturno: p.getBool('susurro') ?? true,
       horaInicioSusurro: p.getInt('susurro_inicio') ?? 22,
       horaFinSusurro: p.getInt('susurro_fin') ?? 7,
@@ -174,6 +186,8 @@ class RepositorioAjustes {
     await p.setDouble('voz_velocidad', a.velocidadVoz);
     await p.setDouble('voz_tono', a.tonoVoz);
     await p.setBool('voz_activa', a.vozActiva);
+    await p.setBool('voz_gemini', a.vozGemini);
+    await p.setString('modelo_tts', a.modeloTts);
     await p.setBool('susurro', a.susurroNocturno);
     await p.setInt('susurro_inicio', a.horaInicioSusurro);
     await p.setInt('susurro_fin', a.horaFinSusurro);

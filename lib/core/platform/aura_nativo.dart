@@ -91,4 +91,8 @@ class AuraNativo {
   Future<bool> enviarSms(String numero, String mensaje) =>
       _invocar<bool>('enviarSms', {'numero': numero, 'mensaje': mensaje});
   Future<List<Map<String, dynamic>>> usoHoy() => _lista('usoHoy');
+
+  /// Reproduce audio PCM 16-bit mono (voz de Gemini). [base64] es el audio en crudo.
+  Future<bool> reproducirPcm(String base64, int frecuencia) =>
+      _invocar<bool>('reproducirPcm', {'base64': base64, 'frecuencia': frecuencia});
 }
