@@ -8,6 +8,8 @@ La versión 1.1 añade «Oye Aura» (Vosk, sin clave de pago), el seguimiento po
 
 La versión 1.2 añade la salud extendida del sistema, el estado de accesibilidad, la lectura del texto visible con confirmación, las rutinas locales y el rechazo explícito a publicar en redes.
 
+La versión 1.3 añade la lista de cámaras, una foto que se queda en el teléfono, la ubicación aproximada con lugares guardados y la postura de seguridad que Android sí informa. No es un antivirus y no publica en redes.
+
 ## Instalar el APK desde el teléfono
 
 1. En GitHub, abra la pestaña **Actions** de este repositorio.
@@ -100,6 +102,13 @@ Cuando el texto sale del teléfono, la pantalla lo indica. La copia local de la 
 - **Pantalla.** «Lee la pantalla» pide confirmación. Si Accesibilidad se activó en la 1.1, desactívela y actívela otra vez.
 - **Rutinas.** Menú → Rutinas. Noche baja el volumen y pide no molestar. Ahorro apaga la linterna y abre el ahorro de batería. Nada se ejecuta solo.
 - **Redes.** Aura no publica. Si lo pide, se lo dice.
+
+## Versión 1.3
+
+- **Cámaras.** «Qué cámaras tengo» lista cara, flash y distancias focales. No describe lo que ven.
+- **Foto.** «Toma una foto» pide confirmación, abre la cámara y dice tamaño y resolución. La imagen no se envía. Para leer texto impreso siga usando «lee esto».
+- **Lugares.** «Dónde estoy» usa la ubicación aproximada y dice la precisión. «Guarda este lugar como casa» lo deja en el teléfono. «A cuánto estoy de casa» es línea recta, no una ruta. Menú → Lugares. No hay seguimiento en segundo plano.
+- **Seguridad.** «Seguridad del teléfono» junta bloqueo, cifrado, depuración USB, parche, biometría, VPN, DNS privado y el tipo de Wi-Fi si Android lo da. El puntaje omite lo que no se midió. No lee Play Protect y no busca malware. Los botones abren el ajuste correspondiente. El DNS privado está dentro de la red inalámbrica: Android no tiene una pantalla pública solo para eso.
 
 ## Compilar en un equipo, si algún día tiene uno
 

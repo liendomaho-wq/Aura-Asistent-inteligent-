@@ -3177,6 +3177,409 @@ class RutinasCompanion extends UpdateCompanion<Rutina> {
   }
 }
 
+class $LugaresTable extends Lugares with TableInfo<$LugaresTable, Lugar> {
+  @override
+  final GeneratedDatabase attachedDatabase;
+  final String? _alias;
+  $LugaresTable(this.attachedDatabase, [this._alias]);
+  static const VerificationMeta _idMeta = const VerificationMeta('id');
+  @override
+  late final GeneratedColumn<int> id = GeneratedColumn<int>(
+    'id',
+    aliasedName,
+    false,
+    hasAutoIncrement: true,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+    defaultConstraints: GeneratedColumn.constraintIsAlways(
+      'PRIMARY KEY AUTOINCREMENT',
+    ),
+  );
+  static const VerificationMeta _nombreMeta = const VerificationMeta('nombre');
+  @override
+  late final GeneratedColumn<String> nombre = GeneratedColumn<String>(
+    'nombre',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _latitudMeta = const VerificationMeta(
+    'latitud',
+  );
+  @override
+  late final GeneratedColumn<double> latitud = GeneratedColumn<double>(
+    'latitud',
+    aliasedName,
+    false,
+    type: DriftSqlType.double,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _longitudMeta = const VerificationMeta(
+    'longitud',
+  );
+  @override
+  late final GeneratedColumn<double> longitud = GeneratedColumn<double>(
+    'longitud',
+    aliasedName,
+    false,
+    type: DriftSqlType.double,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _precisionMetrosMeta = const VerificationMeta(
+    'precisionMetros',
+  );
+  @override
+  late final GeneratedColumn<double> precisionMetros = GeneratedColumn<double>(
+    'precision_metros',
+    aliasedName,
+    true,
+    type: DriftSqlType.double,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _creadaMeta = const VerificationMeta('creada');
+  @override
+  late final GeneratedColumn<DateTime> creada = GeneratedColumn<DateTime>(
+    'creada',
+    aliasedName,
+    false,
+    type: DriftSqlType.dateTime,
+    requiredDuringInsert: true,
+  );
+  @override
+  List<GeneratedColumn> get $columns => [
+    id,
+    nombre,
+    latitud,
+    longitud,
+    precisionMetros,
+    creada,
+  ];
+  @override
+  String get aliasedName => _alias ?? actualTableName;
+  @override
+  String get actualTableName => $name;
+  static const String $name = 'lugares';
+  @override
+  VerificationContext validateIntegrity(
+    Insertable<Lugar> instance, {
+    bool isInserting = false,
+  }) {
+    final context = VerificationContext();
+    final data = instance.toColumns(true);
+    if (data.containsKey('id')) {
+      context.handle(_idMeta, id.isAcceptableOrUnknown(data['id']!, _idMeta));
+    }
+    if (data.containsKey('nombre')) {
+      context.handle(
+        _nombreMeta,
+        nombre.isAcceptableOrUnknown(data['nombre']!, _nombreMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_nombreMeta);
+    }
+    if (data.containsKey('latitud')) {
+      context.handle(
+        _latitudMeta,
+        latitud.isAcceptableOrUnknown(data['latitud']!, _latitudMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_latitudMeta);
+    }
+    if (data.containsKey('longitud')) {
+      context.handle(
+        _longitudMeta,
+        longitud.isAcceptableOrUnknown(data['longitud']!, _longitudMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_longitudMeta);
+    }
+    if (data.containsKey('precision_metros')) {
+      context.handle(
+        _precisionMetrosMeta,
+        precisionMetros.isAcceptableOrUnknown(
+          data['precision_metros']!,
+          _precisionMetrosMeta,
+        ),
+      );
+    }
+    if (data.containsKey('creada')) {
+      context.handle(
+        _creadaMeta,
+        creada.isAcceptableOrUnknown(data['creada']!, _creadaMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_creadaMeta);
+    }
+    return context;
+  }
+
+  @override
+  Set<GeneratedColumn> get $primaryKey => {id};
+  @override
+  Lugar map(Map<String, dynamic> data, {String? tablePrefix}) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return Lugar(
+      id: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}id'],
+      )!,
+      nombre: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}nombre'],
+      )!,
+      latitud: attachedDatabase.typeMapping.read(
+        DriftSqlType.double,
+        data['${effectivePrefix}latitud'],
+      )!,
+      longitud: attachedDatabase.typeMapping.read(
+        DriftSqlType.double,
+        data['${effectivePrefix}longitud'],
+      )!,
+      precisionMetros: attachedDatabase.typeMapping.read(
+        DriftSqlType.double,
+        data['${effectivePrefix}precision_metros'],
+      ),
+      creada: attachedDatabase.typeMapping.read(
+        DriftSqlType.dateTime,
+        data['${effectivePrefix}creada'],
+      )!,
+    );
+  }
+
+  @override
+  $LugaresTable createAlias(String alias) {
+    return $LugaresTable(attachedDatabase, alias);
+  }
+}
+
+class Lugar extends DataClass implements Insertable<Lugar> {
+  final int id;
+  final String nombre;
+  final double latitud;
+  final double longitud;
+  final double? precisionMetros;
+  final DateTime creada;
+  const Lugar({
+    required this.id,
+    required this.nombre,
+    required this.latitud,
+    required this.longitud,
+    this.precisionMetros,
+    required this.creada,
+  });
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    map['id'] = Variable<int>(id);
+    map['nombre'] = Variable<String>(nombre);
+    map['latitud'] = Variable<double>(latitud);
+    map['longitud'] = Variable<double>(longitud);
+    if (!nullToAbsent || precisionMetros != null) {
+      map['precision_metros'] = Variable<double>(precisionMetros);
+    }
+    map['creada'] = Variable<DateTime>(creada);
+    return map;
+  }
+
+  LugaresCompanion toCompanion(bool nullToAbsent) {
+    return LugaresCompanion(
+      id: Value(id),
+      nombre: Value(nombre),
+      latitud: Value(latitud),
+      longitud: Value(longitud),
+      precisionMetros: precisionMetros == null && nullToAbsent
+          ? const Value.absent()
+          : Value(precisionMetros),
+      creada: Value(creada),
+    );
+  }
+
+  factory Lugar.fromJson(
+    Map<String, dynamic> json, {
+    ValueSerializer? serializer,
+  }) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return Lugar(
+      id: serializer.fromJson<int>(json['id']),
+      nombre: serializer.fromJson<String>(json['nombre']),
+      latitud: serializer.fromJson<double>(json['latitud']),
+      longitud: serializer.fromJson<double>(json['longitud']),
+      precisionMetros: serializer.fromJson<double?>(json['precisionMetros']),
+      creada: serializer.fromJson<DateTime>(json['creada']),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'id': serializer.toJson<int>(id),
+      'nombre': serializer.toJson<String>(nombre),
+      'latitud': serializer.toJson<double>(latitud),
+      'longitud': serializer.toJson<double>(longitud),
+      'precisionMetros': serializer.toJson<double?>(precisionMetros),
+      'creada': serializer.toJson<DateTime>(creada),
+    };
+  }
+
+  Lugar copyWith({
+    int? id,
+    String? nombre,
+    double? latitud,
+    double? longitud,
+    Value<double?> precisionMetros = const Value.absent(),
+    DateTime? creada,
+  }) => Lugar(
+    id: id ?? this.id,
+    nombre: nombre ?? this.nombre,
+    latitud: latitud ?? this.latitud,
+    longitud: longitud ?? this.longitud,
+    precisionMetros: precisionMetros.present
+        ? precisionMetros.value
+        : this.precisionMetros,
+    creada: creada ?? this.creada,
+  );
+  Lugar copyWithCompanion(LugaresCompanion data) {
+    return Lugar(
+      id: data.id.present ? data.id.value : this.id,
+      nombre: data.nombre.present ? data.nombre.value : this.nombre,
+      latitud: data.latitud.present ? data.latitud.value : this.latitud,
+      longitud: data.longitud.present ? data.longitud.value : this.longitud,
+      precisionMetros: data.precisionMetros.present
+          ? data.precisionMetros.value
+          : this.precisionMetros,
+      creada: data.creada.present ? data.creada.value : this.creada,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('Lugar(')
+          ..write('id: $id, ')
+          ..write('nombre: $nombre, ')
+          ..write('latitud: $latitud, ')
+          ..write('longitud: $longitud, ')
+          ..write('precisionMetros: $precisionMetros, ')
+          ..write('creada: $creada')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode =>
+      Object.hash(id, nombre, latitud, longitud, precisionMetros, creada);
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is Lugar &&
+          other.id == this.id &&
+          other.nombre == this.nombre &&
+          other.latitud == this.latitud &&
+          other.longitud == this.longitud &&
+          other.precisionMetros == this.precisionMetros &&
+          other.creada == this.creada);
+}
+
+class LugaresCompanion extends UpdateCompanion<Lugar> {
+  final Value<int> id;
+  final Value<String> nombre;
+  final Value<double> latitud;
+  final Value<double> longitud;
+  final Value<double?> precisionMetros;
+  final Value<DateTime> creada;
+  const LugaresCompanion({
+    this.id = const Value.absent(),
+    this.nombre = const Value.absent(),
+    this.latitud = const Value.absent(),
+    this.longitud = const Value.absent(),
+    this.precisionMetros = const Value.absent(),
+    this.creada = const Value.absent(),
+  });
+  LugaresCompanion.insert({
+    this.id = const Value.absent(),
+    required String nombre,
+    required double latitud,
+    required double longitud,
+    this.precisionMetros = const Value.absent(),
+    required DateTime creada,
+  }) : nombre = Value(nombre),
+       latitud = Value(latitud),
+       longitud = Value(longitud),
+       creada = Value(creada);
+  static Insertable<Lugar> custom({
+    Expression<int>? id,
+    Expression<String>? nombre,
+    Expression<double>? latitud,
+    Expression<double>? longitud,
+    Expression<double>? precisionMetros,
+    Expression<DateTime>? creada,
+  }) {
+    return RawValuesInsertable({
+      if (id != null) 'id': id,
+      if (nombre != null) 'nombre': nombre,
+      if (latitud != null) 'latitud': latitud,
+      if (longitud != null) 'longitud': longitud,
+      if (precisionMetros != null) 'precision_metros': precisionMetros,
+      if (creada != null) 'creada': creada,
+    });
+  }
+
+  LugaresCompanion copyWith({
+    Value<int>? id,
+    Value<String>? nombre,
+    Value<double>? latitud,
+    Value<double>? longitud,
+    Value<double?>? precisionMetros,
+    Value<DateTime>? creada,
+  }) {
+    return LugaresCompanion(
+      id: id ?? this.id,
+      nombre: nombre ?? this.nombre,
+      latitud: latitud ?? this.latitud,
+      longitud: longitud ?? this.longitud,
+      precisionMetros: precisionMetros ?? this.precisionMetros,
+      creada: creada ?? this.creada,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (id.present) {
+      map['id'] = Variable<int>(id.value);
+    }
+    if (nombre.present) {
+      map['nombre'] = Variable<String>(nombre.value);
+    }
+    if (latitud.present) {
+      map['latitud'] = Variable<double>(latitud.value);
+    }
+    if (longitud.present) {
+      map['longitud'] = Variable<double>(longitud.value);
+    }
+    if (precisionMetros.present) {
+      map['precision_metros'] = Variable<double>(precisionMetros.value);
+    }
+    if (creada.present) {
+      map['creada'] = Variable<DateTime>(creada.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('LugaresCompanion(')
+          ..write('id: $id, ')
+          ..write('nombre: $nombre, ')
+          ..write('latitud: $latitud, ')
+          ..write('longitud: $longitud, ')
+          ..write('precisionMetros: $precisionMetros, ')
+          ..write('creada: $creada')
+          ..write(')'))
+        .toString();
+  }
+}
+
 abstract class _$BaseDatos extends GeneratedDatabase {
   _$BaseDatos(QueryExecutor e) : super(e);
   $BaseDatosManager get managers => $BaseDatosManager(this);
@@ -3189,6 +3592,7 @@ abstract class _$BaseDatos extends GeneratedDatabase {
   late final $MarcasHabitoTable marcasHabito = $MarcasHabitoTable(this);
   late final $ActasTable actas = $ActasTable(this);
   late final $RutinasTable rutinas = $RutinasTable(this);
+  late final $LugaresTable lugares = $LugaresTable(this);
   @override
   Iterable<TableInfo<Table, Object?>> get allTables =>
       allSchemaEntities.whereType<TableInfo<Table, Object?>>();
@@ -3203,6 +3607,7 @@ abstract class _$BaseDatos extends GeneratedDatabase {
     marcasHabito,
     actas,
     rutinas,
+    lugares,
   ];
 }
 
@@ -4972,6 +5377,222 @@ typedef $$RutinasTableProcessedTableManager =
       Rutina,
       PrefetchHooks Function()
     >;
+typedef $$LugaresTableCreateCompanionBuilder = LugaresCompanion Function({
+  Value<int> id,
+  required String nombre,
+  required double latitud,
+  required double longitud,
+  Value<double?> precisionMetros,
+  required DateTime creada,
+});
+typedef $$LugaresTableUpdateCompanionBuilder = LugaresCompanion Function({
+  Value<int> id,
+  Value<String> nombre,
+  Value<double> latitud,
+  Value<double> longitud,
+  Value<double?> precisionMetros,
+  Value<DateTime> creada,
+});
+
+class $$LugaresTableFilterComposer
+    extends Composer<_$BaseDatos, $LugaresTable> {
+  $$LugaresTableFilterComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnFilters<int> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get nombre => $composableBuilder(
+    column: $table.nombre,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<double> get latitud => $composableBuilder(
+    column: $table.latitud,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<double> get longitud => $composableBuilder(
+    column: $table.longitud,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<double> get precisionMetros => $composableBuilder(
+    column: $table.precisionMetros,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<DateTime> get creada => $composableBuilder(
+    column: $table.creada,
+    builder: (column) => ColumnFilters(column),
+  );
+}
+
+class $$LugaresTableOrderingComposer
+    extends Composer<_$BaseDatos, $LugaresTable> {
+  $$LugaresTableOrderingComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnOrderings<int> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get nombre => $composableBuilder(
+    column: $table.nombre,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<double> get latitud => $composableBuilder(
+    column: $table.latitud,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<double> get longitud => $composableBuilder(
+    column: $table.longitud,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<double> get precisionMetros => $composableBuilder(
+    column: $table.precisionMetros,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<DateTime> get creada => $composableBuilder(
+    column: $table.creada,
+    builder: (column) => ColumnOrderings(column),
+  );
+}
+
+class $$LugaresTableAnnotationComposer
+    extends Composer<_$BaseDatos, $LugaresTable> {
+  $$LugaresTableAnnotationComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  GeneratedColumn<int> get id =>
+      $composableBuilder(column: $table.id, builder: (column) => column);
+
+  GeneratedColumn<String> get nombre =>
+      $composableBuilder(column: $table.nombre, builder: (column) => column);
+
+  GeneratedColumn<double> get latitud =>
+      $composableBuilder(column: $table.latitud, builder: (column) => column);
+
+  GeneratedColumn<double> get longitud =>
+      $composableBuilder(column: $table.longitud, builder: (column) => column);
+
+  GeneratedColumn<double> get precisionMetros => $composableBuilder(
+    column: $table.precisionMetros,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<DateTime> get creada =>
+      $composableBuilder(column: $table.creada, builder: (column) => column);
+}
+
+class $$LugaresTableTableManager
+    extends
+        RootTableManager<
+          _$BaseDatos,
+          $LugaresTable,
+          Lugar,
+          $$LugaresTableFilterComposer,
+          $$LugaresTableOrderingComposer,
+          $$LugaresTableAnnotationComposer,
+          $$LugaresTableCreateCompanionBuilder,
+          $$LugaresTableUpdateCompanionBuilder,
+          (Lugar, BaseReferences<_$BaseDatos, $LugaresTable, Lugar>),
+          Lugar,
+          PrefetchHooks Function()
+        > {
+  $$LugaresTableTableManager(_$BaseDatos db, $LugaresTable table)
+    : super(
+        TableManagerState(
+          db: db,
+          table: table,
+          createFilteringComposer: () =>
+              $$LugaresTableFilterComposer($db: db, $table: table),
+          createOrderingComposer: () =>
+              $$LugaresTableOrderingComposer($db: db, $table: table),
+          createComputedFieldComposer: () =>
+              $$LugaresTableAnnotationComposer($db: db, $table: table),
+          updateCompanionCallback:
+              ({
+                Value<int> id = const Value.absent(),
+                Value<String> nombre = const Value.absent(),
+                Value<double> latitud = const Value.absent(),
+                Value<double> longitud = const Value.absent(),
+                Value<double?> precisionMetros = const Value.absent(),
+                Value<DateTime> creada = const Value.absent(),
+              }) => LugaresCompanion(
+                id: id,
+                nombre: nombre,
+                latitud: latitud,
+                longitud: longitud,
+                precisionMetros: precisionMetros,
+                creada: creada,
+              ),
+          createCompanionCallback:
+              ({
+                Value<int> id = const Value.absent(),
+                required String nombre,
+                required double latitud,
+                required double longitud,
+                Value<double?> precisionMetros = const Value.absent(),
+                required DateTime creada,
+              }) => LugaresCompanion.insert(
+                id: id,
+                nombre: nombre,
+                latitud: latitud,
+                longitud: longitud,
+                precisionMetros: precisionMetros,
+                creada: creada,
+              ),
+          withReferenceMapper: (p0) => p0
+              .map(
+                (e) => (
+                  e.readTable<$LugaresTable, Lugar>(table),
+                  BaseReferences<_$BaseDatos, $LugaresTable, Lugar>(
+                    db,
+                    table,
+                    e,
+                  ),
+                ),
+              )
+              .toList(),
+          prefetchHooksCallback: null,
+        ),
+      );
+}
+
+typedef $$LugaresTableProcessedTableManager =
+    ProcessedTableManager<
+      _$BaseDatos,
+      $LugaresTable,
+      Lugar,
+      $$LugaresTableFilterComposer,
+      $$LugaresTableOrderingComposer,
+      $$LugaresTableAnnotationComposer,
+      $$LugaresTableCreateCompanionBuilder,
+      $$LugaresTableUpdateCompanionBuilder,
+      (Lugar, BaseReferences<_$BaseDatos, $LugaresTable, Lugar>),
+      Lugar,
+      PrefetchHooks Function()
+    >;
 
 class $BaseDatosManager {
   final _$BaseDatos _db;
@@ -4994,4 +5615,6 @@ class $BaseDatosManager {
       $$ActasTableTableManager(_db, _db.actas);
   $$RutinasTableTableManager get rutinas =>
       $$RutinasTableTableManager(_db, _db.rutinas);
+  $$LugaresTableTableManager get lugares =>
+      $$LugaresTableTableManager(_db, _db.lugares);
 }

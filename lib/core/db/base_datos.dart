@@ -91,6 +91,17 @@ class Rutinas extends Table {
   DateTimeColumn get creada => dateTime()();
 }
 
+/// Lugar guardado por el usuario. Las coordenadas no salen del teléfono.
+@DataClassName('Lugar')
+class Lugares extends Table {
+  IntColumn get id => integer().autoIncrement()();
+  TextColumn get nombre => text()();
+  RealColumn get latitud => real()();
+  RealColumn get longitud => real()();
+  RealColumn get precisionMetros => real().nullable()();
+  DateTimeColumn get creada => dateTime()();
+}
+
 class Mensajes extends Table {
   IntColumn get id => integer().autoIncrement()();
   TextColumn get rol => text()(); // usuario | asistente
@@ -98,7 +109,7 @@ class Mensajes extends Table {
   DateTimeColumn get fecha => dateTime()();
 }
 
-@DriftDatabase(tables: [Notas, Recordatorios, Gastos, Mensajes, Tareas, Habitos, MarcasHabito, Actas, Rutinas])
+@DriftDatabase(tables: [Notas, Recordatorios, Gastos, Mensajes, Tareas, Habitos, MarcasHabito, Actas, Rutinas, Lugares])
 class BaseDatos extends _$BaseDatos {
   BaseDatos([QueryExecutor? ejecutor]) : super(ejecutor ?? _abrir());
 
@@ -106,7 +117,7 @@ class BaseDatos extends _$BaseDatos {
   BaseDatos.memoria() : super(NativeDatabase.memory());
 
   @override
-  int get schemaVersion => 3;
+  int get schemaVersion => 4;
 
   @override
   MigrationStrategy get migration => MigrationStrategy(
@@ -120,6 +131,9 @@ class BaseDatos extends _$BaseDatos {
           }
           if (from < 3) {
             await m.createTable(rutinas);
+          }
+          if (from < 4) {
+            await m.createTable(lugares);
           }
         },
       );
@@ -224,6 +238,20 @@ class BaseDatos extends _$BaseDatos {
   Future<List<Rutina>> listarRutinas() => (select(rutinas)..orderBy([(r) => OrderingTerm.asc(r.nombre)])).get();
 
   Future<void> borrarRutina(int id) => (delete(rutinas)..where((r) => r.id.equals(id))).go();
+
+  // ------------------------------------------------------------------ Lugares
+  Future<int> guardarLugar(String nombre, double latitud, double longitud, double? precision) =>
+      into(lugares).insert(LugaresCompanion.insert(
+        nombre: nombre,
+        latitud: latitud,
+        longitud: longitud,
+        precisionMetros: Value(precision),
+        creada: DateTime.now(),
+      ));
+
+  Future<List<Lugar>> listarLugares() => (select(lugares)..orderBy([(l) => OrderingTerm.asc(l.nombre)])).get();
+
+  Future<void> borrarLugar(int id) => (delete(lugares)..where((l) => l.id.equals(id))).go();
 
   // ---------------------------------------------------------- Recordatorios
   Future<int> crearRecordatorio(String texto, DateTime fecha, bool exacto) =>

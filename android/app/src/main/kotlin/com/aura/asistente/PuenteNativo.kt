@@ -120,6 +120,7 @@ class PuenteNativo(private val actividad: Activity) : MethodChannel.MethodCallHa
                 else -> when {
                     PuenteFase2(actividad).manejar(call, result) -> {}
                     PuenteFase3(actividad).manejar(call, result) -> {}
+                    PuenteFase4(actividad).manejar(call, result) -> {}
                     else -> result.notImplemented()
                 }
             }
@@ -311,6 +312,9 @@ class PuenteNativo(private val actividad: Activity) : MethodChannel.MethodCallHa
             "modo_avion" -> Intent(Settings.ACTION_AIRPLANE_MODE_SETTINGS)
             "fecha_hora" -> Intent(Settings.ACTION_DATE_SETTINGS)
             "seguridad" -> Intent(Settings.ACTION_SECURITY_SETTINGS)
+            "vpn" -> Intent(Settings.ACTION_VPN_SETTINGS)
+            "opciones_desarrollador" -> Intent(Settings.ACTION_APPLICATION_DEVELOPMENT_SETTINGS)
+            "inalambrico" -> Intent(Settings.ACTION_WIRELESS_SETTINGS)
             "idioma" -> Intent(Settings.ACTION_LOCALE_SETTINGS)
             "notificaciones" -> Intent(Settings.ACTION_APP_NOTIFICATION_SETTINGS)
                 .putExtra(Settings.EXTRA_APP_PACKAGE, contexto.packageName)

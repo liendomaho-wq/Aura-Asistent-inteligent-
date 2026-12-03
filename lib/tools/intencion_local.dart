@@ -175,6 +175,35 @@ IntencionLocal? detectarIntencion(String frase, {DateTime? ahora}) {
     }
     return const IntencionLocal('accesibilidad');
   }
+  if (RegExp(r'\b(toma una foto|tomar una foto|haz una foto|saca una foto|abre la camara)\b').hasMatch(normal)) {
+    return const IntencionLocal('foto');
+  }
+  if (RegExp(r'\bcamaras?\b').hasMatch(normal) && !normal.startsWith('abre')) {
+    return const IntencionLocal('camaras');
+  }
+  if (!normal.startsWith('abre') && !normal.startsWith('abrir') &&
+      RegExp(r'\b(donde estoy|mi ubicacion|ubicacion actual)\b').hasMatch(normal)) {
+    return const IntencionLocal('ubicacion');
+  }
+  final guardarLugar = RegExp(r'guarda(?:r)? este lugar como (.+)$').firstMatch(normal);
+  if (guardarLugar != null && guardarLugar.group(1)!.trim().isNotEmpty) {
+    return IntencionLocal('guardar_lugar', {'nombre': guardarLugar.group(1)!.trim()});
+  }
+  if (normal.contains('lugares guardados') || normal.contains('mis lugares')) {
+    return const IntencionLocal('listar_lugares');
+  }
+  final distancia = RegExp(r'(?:a cuanto estoy de|distancia a|distancia hasta) (.+)$').firstMatch(normal);
+  if (distancia != null && distancia.group(1)!.trim().isNotEmpty) {
+    return IntencionLocal('distancia', {'nombre': distancia.group(1)!.trim()});
+  }
+  if ((normal.contains('borra') || normal.contains('elimina')) && normal.contains('lugar')) {
+    final nombre = normal.replaceFirst(RegExp(r'^.*?\blugar\b'), '').trim();
+    if (nombre.isNotEmpty) return IntencionLocal('borrar_lugar', {'nombre': nombre});
+  }
+  if (RegExp(r'\b(seguridad del telefono|postura de seguridad|hay vpn|dns privado|depuracion usb)\b').hasMatch(normal) ||
+      (normal.contains('seguro') && normal.contains('telefono'))) {
+    return const IntencionLocal('seguridad_equipo');
+  }
   if (RegExp(r'\b(anota|apunta|nueva nota|crea una nota)\b').hasMatch(normal)) {
     final contenido = frase
         .replaceFirst(
@@ -265,6 +294,10 @@ IntencionLocal? detectarIntencion(String frase, {DateTime? ahora}) {
     'ajustes de sonido': 'sonido',
     'ajustes de bateria': 'bateria',
     'ahorro de bateria': 'ahorro_bateria',
+    'seguridad': 'seguridad',
+    'vpn': 'vpn',
+    'opciones de desarrollador': 'opciones_desarrollador',
+    'red inalambrica': 'inalambrico',
   };
   if (normal.startsWith('abre ') || normal.startsWith('abrir ')) {
     final destino = normal.replaceFirst(RegExp(r'^abr\w*\s+'), '');
