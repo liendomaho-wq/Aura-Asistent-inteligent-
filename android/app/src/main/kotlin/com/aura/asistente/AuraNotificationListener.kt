@@ -1,6 +1,9 @@
 package com.aura.asistente
 
 import android.app.Notification
+import android.app.RemoteInput
+import android.content.Intent
+import android.os.Bundle
 import android.service.notification.NotificationListenerService
 import android.service.notification.StatusBarNotification
 
@@ -51,14 +54,38 @@ class AuraNotificationListener : NotificationListenerService() {
                 } catch (e: Exception) {
                     sbn.packageName
                 }
+                val puedeResponder = sbn.notification.actions?.any { accion ->
+                    accion.remoteInputs?.isNotEmpty() == true
+                } == true
                 mapOf(
                     "app" to nombreApp,
                     "paquete" to sbn.packageName,
                     "titulo" to titulo,
                     "texto" to texto,
                     "hora" to sbn.postTime,
+                    "clave" to sbn.key,
+                    "puedeResponder" to puedeResponder,
                 )
             }
+    }
+
+    /**
+     * Envía una respuesta solo si la notificación trae una acción con RemoteInput.
+     * No inventa un chat: si la app no ofrece responder, se dice.
+     */
+    fun responder(clave: String, texto: String) {
+        val sbn = activeNotifications?.firstOrNull { it.key == clave }
+            ?: throw ErrorAura("NO_ENCONTRADA", "Esa notificación ya no está activa.")
+        val accion = sbn.notification.actions?.firstOrNull { it.remoteInputs?.isNotEmpty() == true }
+            ?: throw ErrorAura("SIN_RESPUESTA", "Esta notificación no ofrece un campo de respuesta.")
+        val entradas = accion.remoteInputs ?: throw ErrorAura("SIN_RESPUESTA", "Esta notificación no ofrece un campo de respuesta.")
+        val resultados = Bundle()
+        for (entrada in entradas) {
+            resultados.putCharSequence(entrada.resultKey, texto)
+        }
+        val intento = Intent()
+        RemoteInput.addResultsToIntent(entradas, intento, resultados)
+        accion.actionIntent.send(this, 0, intento)
     }
 
     companion object {

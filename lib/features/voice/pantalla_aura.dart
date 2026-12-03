@@ -7,6 +7,7 @@ import '../../core/proveedores.dart';
 import '../../core/theme.dart';
 import '../cards/tarjeta.dart';
 import '../cards/vista_tarjeta.dart';
+import '../fase2/pantallas_fase2.dart';
 import '../finance/pantalla_gastos.dart';
 import '../notes/pantalla_notas.dart';
 import '../permissions/pantalla_permisos.dart';
@@ -17,6 +18,7 @@ import '../settings/pantalla_ajustes.dart';
 import '../vision/pantalla_vision.dart';
 import 'estado_aura.dart';
 import 'nucleo_particulas.dart';
+import '../../tools/herramientas_fase2.dart';
 
 class PantallaAura extends ConsumerStatefulWidget {
   const PantallaAura({super.key});
@@ -25,15 +27,91 @@ class PantallaAura extends ConsumerStatefulWidget {
   ConsumerState<PantallaAura> createState() => _PantallaAuraState();
 }
 
-class _PantallaAuraState extends ConsumerState<PantallaAura> {
+class _PantallaAuraState extends ConsumerState<PantallaAura> with WidgetsBindingObserver {
   final _campo = TextEditingController();
   final _foco = FocusNode();
+  bool _oyendo = false;
+  bool _preparandoOye = false;
+
+  @override
+  void initState() {
+    super.initState();
+    WidgetsBinding.instance.addObserver(this);
+    WidgetsBinding.instance.addPostFrameCallback((_) => _alVolver());
+  }
 
   @override
   void dispose() {
+    WidgetsBinding.instance.removeObserver(this);
     _campo.dispose();
     _foco.dispose();
     super.dispose();
+  }
+
+  @override
+  void didChangeAppLifecycleState(AppLifecycleState estado) {
+    if (estado == AppLifecycleState.resumed) _alVolver();
+  }
+
+  Future<void> _alVolver() async {
+    if (!mounted) return;
+    final nativo = ref.read(nativoProvider);
+    try {
+      if (await nativo.pedirEscuchar()) {
+        await ref.read(estadoProvider.notifier).escucharAhora(confirmar: _confirmar, navegar: _navegar);
+      }
+      final compartido = await nativo.compartidoPendiente();
+      if (compartido == null || !mounted) return;
+      final texto = compartido['texto'] ?? '';
+      final ruta = compartido['ruta'] ?? '';
+      final cuerpo = [
+        if (texto.isNotEmpty) texto,
+        if (ruta.isNotEmpty) 'Archivo guardado en la carpeta privada de Aura:\n$ruta',
+      ].join('\n\n');
+      await ref.read(estadoProvider.notifier).mostrar(
+            Tarjeta(tipo: 'texto', titulo: 'Compartido con Aura', datos: {'texto': cuerpo.isEmpty ? 'No llegó contenido.' : cuerpo}),
+            texto.isNotEmpty ? 'Recibí un texto compartido.' : 'Guardé el archivo compartido. No es todo el teléfono, es la copia de Aura.',
+          );
+    } catch (e) {
+      if (mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text('No pude leer lo compartido: $e')));
+      }
+    }
+  }
+
+  Future<void> _alternarOye(bool activo) async {
+    final activacion = ref.read(activacionProvider);
+    final nativo = ref.read(nativoProvider);
+    if (!activo) {
+      await activacion.cerrar();
+      await nativo.detenerEscucha();
+      if (mounted) setState(() => _oyendo = false);
+      return;
+    }
+    setState(() => _preparandoOye = true);
+    final fallo = await activacion.preparar();
+    if (fallo != null) {
+      if (mounted) {
+        setState(() => _preparandoOye = false);
+        ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(fallo)));
+      }
+      return;
+    }
+    final estado = await nativo.iniciarEscucha();
+    await activacion.empezar(() {
+      ref.read(estadoProvider.notifier).escucharAhora(confirmar: _confirmar, navegar: _navegar);
+    });
+    if (!mounted) return;
+    setState(() {
+      _preparandoOye = false;
+      _oyendo = true;
+    });
+    final encima = estado['superposicion'] == true;
+    ScaffoldMessenger.of(context).showSnackBar(SnackBar(
+      content: Text(encima
+          ? 'Escucho «Oye Aura» mientras la notificación siga activa. El botón flotante está visible.'
+          : 'Escucho «Oye Aura» mientras la notificación siga activa. Sin permiso de dibujar encima no hay botón flotante.'),
+    ));
   }
 
   Future<bool> _confirmar(String titulo, String detalle) {
@@ -70,9 +148,44 @@ class _PantallaAuraState extends ConsumerState<PantallaAura> {
       case 'ajustes':
         await Navigator.push(context, MaterialPageRoute(builder: (_) => const PantallaAjustes()));
         return null;
+      case 'pomodoro':
+        await Navigator.push(context, MaterialPageRoute(builder: (_) => const PantallaPomodoro()));
+        return null;
+      case 'grabar':
+        return Navigator.push<String>(context, MaterialPageRoute(builder: (_) => const PantallaGrabacion()));
+      case 'asistente':
+        await Navigator.push(context, MaterialPageRoute(builder: (_) => const PantallaAsistente()));
+        return null;
+      case 'pdf':
+        return elegirPdf();
       default:
+        if (ruta.startsWith('responder:')) {
+          final clave = ruta.substring('responder:'.length);
+          final texto = await _pedirTexto();
+          if (texto == null || texto.trim().isEmpty) return null;
+          await ref.read(estadoProvider.notifier).pulsarAccion(
+                AccionTarjeta.herramienta('Responder', 'responder_notificacion', {'clave': clave, 'texto': texto.trim()}),
+                confirmar: _confirmar,
+                navegar: _navegar,
+              );
+        }
         return null;
     }
+  }
+
+  Future<String?> _pedirTexto() {
+    final campo = TextEditingController();
+    return showDialog<String>(
+      context: context,
+      builder: (contexto) => AlertDialog(
+        title: const Text('Respuesta'),
+        content: TextField(controller: campo, decoration: const InputDecoration(hintText: 'Texto que se enviará')),
+        actions: [
+          TextButton(onPressed: () => Navigator.pop(contexto), child: const Text('Cancelar')),
+          FilledButton(onPressed: () => Navigator.pop(contexto, campo.text), child: const Text('Usar este texto')),
+        ],
+      ),
+    );
   }
 
   Future<void> _accion(AccionTarjeta accion) async {
@@ -120,13 +233,16 @@ class _PantallaAuraState extends ConsumerState<PantallaAura> {
             children: [
               const ListTile(
                 title: Text('Aura Asistente Inteligente', style: TextStyle(color: AuraColors.dorado)),
-                subtitle: Text('Versión 1.0'),
+                subtitle: Text('Versión 1.1'),
               ),
               ListTile(leading: const Icon(Icons.note_alt_outlined), title: const Text('Notas'), onTap: () => _abrir('notas')),
               ListTile(leading: const Icon(Icons.alarm_outlined), title: const Text('Recordatorios'), onTap: () => _abrir('recordatorios')),
+              ListTile(leading: const Icon(Icons.timer_outlined), title: const Text('Pomodoro'), onTap: () => _abrir('pomodoro')),
+              ListTile(leading: const Icon(Icons.mic_outlined), title: const Text('Grabar y transcribir'), onTap: () => _abrir('grabar')),
               ListTile(leading: const Icon(Icons.payments_outlined), title: const Text('Gastos'), onTap: () => _abrir('gastos')),
               ListTile(leading: const Icon(Icons.document_scanner_outlined), title: const Text('Leer texto'), onTap: () => _abrir('ocr')),
               ListTile(leading: const Icon(Icons.qr_code_scanner), title: const Text('Código QR'), onTap: () => _abrir('qr')),
+              ListTile(leading: const Icon(Icons.record_voice_over_outlined), title: const Text('Asistente predeterminado'), onTap: () => _abrir('asistente')),
               ListTile(leading: const Icon(Icons.admin_panel_settings_outlined), title: const Text('Permisos especiales'), onTap: () => _abrir('permisos')),
               ListTile(leading: const Icon(Icons.tune), title: const Text('Ajustes'), onTap: () => _abrir('ajustes')),
             ],
@@ -151,6 +267,11 @@ class _PantallaAuraState extends ConsumerState<PantallaAura> {
                       ajustes.nombreUsuario,
                       style: const TextStyle(fontSize: 18, fontWeight: FontWeight.w500),
                     ),
+                  ),
+                  const Text('Oye Aura', style: TextStyle(fontSize: 12, color: AuraColors.textoSuave)),
+                  Switch(
+                    value: _oyendo,
+                    onChanged: _preparandoOye ? null : _alternarOye,
                   ),
                   const Text('Offline', style: TextStyle(fontSize: 12, color: AuraColors.textoSuave)),
                   Switch(
@@ -233,6 +354,12 @@ class _PantallaAuraState extends ConsumerState<PantallaAura> {
 
   Future<void> _abrir(String ruta) async {
     Navigator.pop(context);
-    await _navegar(ruta);
+    final resultado = await _navegar(ruta);
+    if (ruta == 'grabar' && resultado != null && resultado.trim().isNotEmpty) {
+      await ref.read(estadoProvider.notifier).mostrar(
+            Tarjeta(tipo: 'acta', titulo: 'Transcripción', datos: {'texto': resultado}),
+            resultado.length > 180 ? '${resultado.substring(0, 180)}…' : resultado,
+          );
+    }
   }
 }

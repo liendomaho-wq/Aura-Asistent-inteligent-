@@ -85,6 +85,70 @@ IntencionLocal? detectarIntencion(String frase, {DateTime? ahora}) {
     final n = RegExp(r'(\d{1,3})').firstMatch(normal);
     return IntencionLocal('brillo', {if (n != null) 'porcentaje': int.parse(n.group(1)!)});
   }
+  if (RegExp(r'\b(tarea|tareas|pendiente)\b').hasMatch(normal)) {
+    if (RegExp(r'\b(hecha|completa|terminada|lista)\b').hasMatch(normal)) {
+      final titulo = frase.replaceFirst(RegExp(r'^.*?\b(tarea|pendiente)\b', caseSensitive: false), '').trim();
+      return IntencionLocal('completar_tarea', {'titulo': titulo});
+    }
+    if (RegExp(r'\b(mis tareas|que tareas|qué tareas|lista)\b').hasMatch(normal) && !normal.contains('anota')) {
+      return const IntencionLocal('listar_tareas');
+    }
+    final titulo = frase
+        .replaceFirst(RegExp(r'^.*?\b(tarea|anota|apunta)\b[:\s]*', caseSensitive: false), '')
+        .trim();
+    if (titulo.isEmpty) return const IntencionLocal('listar_tareas');
+    return IntencionLocal('crear_tarea', {'titulo': titulo});
+  }
+  if (RegExp(r'\bhabito\b').hasMatch(normal)) {
+    if (RegExp(r'\b(mis habitos|lista)\b').hasMatch(normal)) return const IntencionLocal('listar_habitos');
+    if (RegExp(r'\b(marca|cumpl|hice)\b').hasMatch(normal)) {
+      final nombre = frase.replaceFirst(RegExp(r'^.*?\bhabito\b', caseSensitive: false), '').trim();
+      return IntencionLocal('marcar_habito', {'nombre': nombre});
+    }
+    final nombre = frase.replaceFirst(RegExp(r'^.*?\bhabito\b', caseSensitive: false), '').trim();
+    if (nombre.isEmpty) return const IntencionLocal('listar_habitos');
+    return IntencionLocal('crear_habito', {'nombre': nombre});
+  }
+  if (normal.contains('pomodoro')) return const IntencionLocal('pomodoro');
+  if (RegExp(r'\b(briefing|resumen del dia|resumen matutino|buenos dias)\b').hasMatch(normal)) {
+    return IntencionLocal('briefing', {'avisar': normal.contains('cada manana') || normal.contains('cada dia')});
+  }
+  if (normal.contains('pdf')) return const IntencionLocal('leer_pdf');
+  if (RegExp(r'\b(acta|reunion)\b').hasMatch(normal)) return const IntencionLocal('acta_reunion');
+  if (RegExp(r'\b(mis archivos|explorador)\b').hasMatch(normal)) return const IntencionLocal('archivos');
+  if (RegExp(r'\b(musica|cancion)\b').hasMatch(normal)) {
+    final accion = normal.contains('pausa')
+        ? 'pausa'
+        : normal.contains('siguiente')
+            ? 'siguiente'
+            : normal.contains('anterior')
+                ? 'anterior'
+                : RegExp(r'\b(pon|reanuda|reproduce)\b').hasMatch(normal)
+                    ? 'reproducir'
+                    : 'estado';
+    return IntencionLocal('musica', {'accion': accion});
+  }
+  if (RegExp(r'\b(llamadas recientes|registro de llamadas)\b').hasMatch(normal)) {
+    return const IntencionLocal('registro_llamadas');
+  }
+  if (RegExp(r'\b(filtro de llamadas|silencia el numero|silencia las desconocidas)\b').hasMatch(normal)) {
+    return IntencionLocal('filtro_llamadas', {
+      if (normal.contains('desconoc')) 'desconocidos': true,
+    });
+  }
+  if (RegExp(r'\b(modo seguimiento|sigue escuchando)\b').hasMatch(normal)) {
+    return const IntencionLocal('seguimiento', {'activo': true});
+  }
+  if (RegExp(r'\b(oye aura|asistente predeterminado|boton flotante)\b').hasMatch(normal)) {
+    return const IntencionLocal('guia_voz');
+  }
+  if (RegExp(r'\b(indexar notas|vectores de las notas)\b').hasMatch(normal)) {
+    return const IntencionLocal('indexar_notas');
+  }
+  if (normal.startsWith('comparte ') || normal.startsWith('compartir ')) {
+    final texto = frase.replaceFirst(RegExp(r'^.*?\b(comparte|compartir)\b', caseSensitive: false), '').trim();
+    if (texto.isNotEmpty) return IntencionLocal('compartir', {'texto': texto});
+  }
   if (RegExp(r'\b(anota|apunta|nueva nota|crea una nota)\b').hasMatch(normal)) {
     final contenido = frase
         .replaceFirst(

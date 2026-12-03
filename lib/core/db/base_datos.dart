@@ -15,6 +15,9 @@ class Notas extends Table {
   TextColumn get contenido => text()();
   DateTimeColumn get creada => dateTime()();
   DateTimeColumn get actualizada => dateTime()();
+
+  /// Vector de Gemini en JSON, si se pudo calcular. Null = solo búsqueda por palabras.
+  TextColumn get embedding => text().nullable()();
 }
 
 /// Recordatorios programados con notificaciones locales.
@@ -40,6 +43,44 @@ class Gastos extends Table {
 
 /// Memoria de conversación. El contenido va cifrado con AES-GCM
 /// (la clave vive en flutter_secure_storage / Android Keystore).
+/// Tareas locales. No se sincronizan con ningún servicio.
+class Tareas extends Table {
+  IntColumn get id => integer().autoIncrement()();
+  TextColumn get titulo => text()();
+  BoolColumn get hecha => boolean().withDefault(const Constant(false))();
+  DateTimeColumn get creada => dateTime()();
+  DateTimeColumn get vence => dateTime().nullable()();
+}
+
+/// Hábito que el usuario marca cada día.
+class Habitos extends Table {
+  IntColumn get id => integer().autoIncrement()();
+  TextColumn get nombre => text()();
+  DateTimeColumn get creado => dateTime()();
+}
+
+/// Un día en que el hábito se cumplió. El día es YYYY-MM-DD en hora local.
+class MarcasHabito extends Table {
+  IntColumn get id => integer().autoIncrement()();
+  IntColumn get habito => integer()();
+  TextColumn get dia => text()();
+
+  @override
+  List<Set<Column<Object>>> get uniqueKeys => [
+        {habito, dia},
+      ];
+}
+
+/// Transcripción y acta. El acta no añade hechos que no estén en la transcripción.
+class Actas extends Table {
+  IntColumn get id => integer().autoIncrement()();
+  TextColumn get titulo => text()();
+  TextColumn get transcripcion => text()();
+  TextColumn get acta => text()();
+  TextColumn get rutaAudio => text().nullable()();
+  DateTimeColumn get creada => dateTime()();
+}
+
 class Mensajes extends Table {
   IntColumn get id => integer().autoIncrement()();
   TextColumn get rol => text()(); // usuario | asistente
@@ -47,7 +88,7 @@ class Mensajes extends Table {
   DateTimeColumn get fecha => dateTime()();
 }
 
-@DriftDatabase(tables: [Notas, Recordatorios, Gastos, Mensajes])
+@DriftDatabase(tables: [Notas, Recordatorios, Gastos, Mensajes, Tareas, Habitos, MarcasHabito, Actas])
 class BaseDatos extends _$BaseDatos {
   BaseDatos([QueryExecutor? ejecutor]) : super(ejecutor ?? _abrir());
 
@@ -55,7 +96,20 @@ class BaseDatos extends _$BaseDatos {
   BaseDatos.memoria() : super(NativeDatabase.memory());
 
   @override
-  int get schemaVersion => 1;
+  int get schemaVersion => 2;
+
+  @override
+  MigrationStrategy get migration => MigrationStrategy(
+        onUpgrade: (m, from, to) async {
+          if (from < 2) {
+            await m.addColumn(notas, notas.embedding);
+            await m.createTable(tareas);
+            await m.createTable(habitos);
+            await m.createTable(marcasHabito);
+            await m.createTable(actas);
+          }
+        },
+      );
 
   // ------------------------------------------------------------------ Notas
   Future<int> crearNota(String titulo, String contenido) {
@@ -83,6 +137,68 @@ class BaseDatos extends _$BaseDatos {
       .get();
 
   Future<int> borrarNota(int id) => (delete(notas)..where((n) => n.id.equals(id))).go();
+
+  Future<void> guardarEmbedding(int id, String json) =>
+      (update(notas)..where((n) => n.id.equals(id))).write(NotasCompanion(embedding: Value(json)));
+
+  Future<List<Nota>> notasParaSemantica({int limite = 200}) => (select(notas)
+        ..where((n) => n.embedding.isNotNull())
+        ..orderBy([(n) => OrderingTerm.desc(n.actualizada)])
+        ..limit(limite))
+      .get();
+
+  Future<List<Nota>> notasSinVector({int limite = 30}) => (select(notas)
+        ..where((n) => n.embedding.isNull())
+        ..limit(limite))
+      .get();
+
+  // ------------------------------------------------------------------- Tareas
+  Future<int> crearTarea(String titulo, DateTime? vence) => into(tareas).insert(TareasCompanion.insert(
+        titulo: titulo,
+        creada: DateTime.now(),
+        vence: Value(vence),
+      ));
+
+  Future<List<Tarea>> tareasAbiertas() => (select(tareas)
+        ..where((t) => t.hecha.equals(false))
+        ..orderBy([(t) => OrderingTerm.asc(t.creada)]))
+      .get();
+
+  Future<void> completarTarea(int id, bool hecha) =>
+      (update(tareas)..where((t) => t.id.equals(id))).write(TareasCompanion(hecha: Value(hecha)));
+
+  Future<int> borrarTarea(int id) => (delete(tareas)..where((t) => t.id.equals(id))).go();
+
+  // ------------------------------------------------------------------ Hábitos
+  Future<int> crearHabito(String nombre) => into(habitos).insert(HabitosCompanion.insert(
+        nombre: nombre,
+        creado: DateTime.now(),
+      ));
+
+  Future<List<Habito>> listarHabitos() => (select(habitos)..orderBy([(h) => OrderingTerm.asc(h.nombre)])).get();
+
+  Future<void> marcarHabito(int habito, String dia) => into(marcasHabito).insert(
+        MarcasHabitoCompanion.insert(habito: habito, dia: dia),
+        mode: InsertMode.insertOrIgnore,
+      );
+
+  Future<List<MarcasHabitoData>> marcasDe(int habito) =>
+      (select(marcasHabito)..where((m) => m.habito.equals(habito))).get();
+
+  // -------------------------------------------------------------------- Actas
+  Future<int> guardarActa(String titulo, String transcripcion, String acta, String? ruta) =>
+      into(actas).insert(ActasCompanion.insert(
+        titulo: titulo,
+        transcripcion: transcripcion,
+        acta: acta,
+        rutaAudio: Value(ruta),
+        creada: DateTime.now(),
+      ));
+
+  Future<List<Acta>> ultimasActas({int limite = 10}) => (select(actas)
+        ..orderBy([(a) => OrderingTerm.desc(a.creada)])
+        ..limit(limite))
+      .get();
 
   // ---------------------------------------------------------- Recordatorios
   Future<int> crearRecordatorio(String texto, DateTime fecha, bool exacto) =>
