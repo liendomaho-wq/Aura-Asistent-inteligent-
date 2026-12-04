@@ -151,6 +151,22 @@ class AuraNativo {
 
   Future<Map<String, dynamic>> redSegura() => _mapa('redSegura');
 
+  Future<Map<String, dynamic>> puente(String metodo, [Map<String, Object?>? args]) => _mapa(metodo, args);
+
+  Future<List<Map<String, dynamic>>> puenteLista(String metodo, [Map<String, Object?>? args]) => _lista(metodo, args);
+
+  Future<Map<String, dynamic>?> puenteOpcional(String metodo) async {
+    try {
+      final r = await _canal.invokeMethod<Map<Object?, Object?>>(metodo);
+      if (r == null) return null;
+      return Map<String, dynamic>.from(r);
+    } on PlatformException catch (e) {
+      throw NativoException(e.code, e.message ?? e.code);
+    } on MissingPluginException {
+      return null;
+    }
+  }
+
   Future<List<String>> sensores() async {
     final lista = await _invocar<List<Object?>>('sensores');
     return [for (final item in lista) item.toString()];

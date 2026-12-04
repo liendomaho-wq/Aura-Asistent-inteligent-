@@ -1,5 +1,6 @@
 import 'dart:io';
 
+import 'package:geolocator/geolocator.dart';
 import 'package:file_picker/file_picker.dart';
 import 'package:flutter_local_notifications/flutter_local_notifications.dart';
 import 'package:path_provider/path_provider.dart';
@@ -270,11 +271,46 @@ class _Briefing extends Herramienta {
     } on NativoException {
       bateria = 'no pude leer la batería';
     }
+    String evento = 'No consulté el calendario.';
+    try {
+      final ahora = DateTime.now();
+      final lista = await s.nativo.eventos(ahora, ahora.add(const Duration(days: 2)));
+      if (lista.isEmpty) {
+        evento = 'No hay eventos en las próximas 48 horas.';
+      } else {
+        final primero = lista.first;
+        evento = 'Próximo evento: ${primero['titulo'] ?? 'sin título'}.';
+      }
+    } on NativoException catch (e) {
+      evento = e.mensaje;
+    }
+    String clima = 'No consulté el clima.';
+    try {
+      final pos = await Geolocator.getCurrentPosition(
+        locationSettings: const LocationSettings(accuracy: LocationAccuracy.low, timeLimit: Duration(seconds: 8)),
+      );
+      final respuesta = await s.dio.get<dynamic>(
+        'https://api.open-meteo.com/v1/forecast',
+        queryParameters: {
+          'latitude': pos.latitude,
+          'longitude': pos.longitude,
+          'current': 'temperature_2m',
+        },
+      );
+      final actual = respuesta.data is Map ? (respuesta.data as Map)['current'] : null;
+      final grados = actual is Map ? actual['temperature_2m'] : null;
+      clima = grados is num
+          ? 'Temperatura actual ${grados.toStringAsFixed(0)} grados, según Open-Meteo y una posición aproximada.'
+          : 'Open-Meteo no devolvió la temperatura. No invento el clima.';
+    } catch (_) {
+      clima = 'No consulté el clima: no hubo posición o el servicio no respondió.';
+    }
     final texto = 'Tareas pendientes: ${tareas.isEmpty ? 'ninguna' : tareas.map((t) => t.titulo).join(', ')}.\n'
         'Hábitos sin marcar hoy: ${sinMarcar.isEmpty ? 'ninguno' : sinMarcar.join(', ')}.\n'
         'Recordatorios próximos: ${avisos.isEmpty ? 'ninguno' : avisos.take(3).map((r) => r.texto).join(', ')}.\n'
         '${bateria[0].toUpperCase()}${bateria.substring(1)}.\n'
-        'El clima no entra aquí salvo que lo pida aparte.';
+        '$evento\n'
+        '$clima';
     var avisoProgramado = '';
     if (args.booleano('avisar') == true) {
       avisoProgramado = await _programarAvisoDiario(s);

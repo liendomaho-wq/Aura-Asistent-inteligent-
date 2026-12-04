@@ -1,8 +1,23 @@
 # Registro de cambios
 
+## 1.5.0 — 4 de diciembre de 2026
+
+Lo que Android permite de las funciones que faltaban. No es el cierre del catálogo.
+
+- SMS recientes y lectura al llegar, solo con permiso y con el interruptor. No se guardan.
+- Colgar pide a Android y dice si lo rechaza. Crear contacto, mailto y WhatsApp abren la otra app o guardan el contacto; no envían solos.
+- Gmail puede listar asuntos no leídos si el proyecto tiene `gmail.readonly`. No los marca como leídos ni envía.
+- PDF de texto, presupuesto local y ZIP de la carpeta privada. No es factura fiscal.
+- NFC, fondo de pantalla, pantalla encendida mientras Aura sigue abierta, desinstalación por la pantalla del sistema, widget y atajo del panel rápido.
+- Bóveda y TOTP cifrados, contraseña local, Pwned Passwords por prefijo de hash, Safe Browsing y VirusTotal por hash si usted pone la clave.
+- SOS por SMS a contactos que usted guardó, con la ubicación aproximada y una sola confirmación.
+- Brújula, presión, pasos desde el arranque, sonómetro sin calibrar y una observación corta de caída con la app abierta.
+- Claves de YouTube, Telegram, GitHub, Home Assistant y webhook solo en el teléfono. Cada escritura pide confirmación.
+- La 1.4 no cerraba el encargo. El texto que lo decía quedó corregido.
+
 ## 1.4.0 — 3 de diciembre de 2026
 
-Cierre del encargo: trabajo local, borradores, estudio y exportación. Sin publicación en redes y sin plataformas externas.
+Trabajo local, borradores, estudio y exportación. Sin publicación en redes y sin plataformas externas.
 
 - Clientes y trabajos con el monto que usted anota. Cobrar solo cambia el estado y pide confirmación.
 - Horas por marca de inicio y de fin. El tiempo es esa diferencia.

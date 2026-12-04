@@ -1,6 +1,29 @@
-# Limitaciones de la versión 1.4
+# Limitaciones de la versión 1.5
 
 Esto es lo que Aura no hace, o hace solo en parte, y por qué. No hay funciones simuladas: si un dato no existe, la pantalla lo dice.
+
+## Lo que la 1.5 no puede hacer
+
+- Conversación de audio simultánea con Gemini. El micrófono lo usan Vosk o el reconocimiento del teléfono. No hay un canal duplex.
+- Whisper no va en el APK. La transcripción offline sigue siendo Vosk.
+- Android no dice qué otra app usa el micrófono o la cámara.
+- No hay ubicación en segundo plano ni geovalla con Aura cerrada. Un SMS de ubicación es un envío único, con confirmación.
+- No hay Health Connect. Los pasos, si el sensor existe, son el contador desde el último arranque.
+- No hay ping ICMP. La red mide HTTP, varias muestras y la señal Wi-Fi si Android la da, sin el nombre de la red.
+- No se pide ver todas las apps del sistema. El permiso de cámara o SMS se lista solo en apps con icono.
+- El contraste alto se lee. Escribirlo exigiría un permiso que una app normal no tiene.
+- No se apaga el teléfono, no se lee Play Protect, no se abre la base de WhatsApp, no hay API de Workana, no hay factura fiscal ni pasarela de pago.
+- No se publica en redes. Un borrador puede ir a la hoja de compartir si usted confirma.
+- No hay emisor de infrarrojo, medidor de sonido de laboratorio, ni recorte de documentos. El sonómetro es una amplitud corta y lo dice.
+- No se describe la galería entera ni hay una capa de traducción sobre la cámara en vivo. Una foto se lee y se traduce si usted la toma.
+- No se sube un respaldo a Drive en silencio. El archivo cifrado se comparte y usted elige dónde guardarlo. En otro teléfono no se abre: la clave es de este.
+- No hay MQTT. Home Assistant, si usted pone URL y token, usa su API REST.
+- Colgar suele fallar si Aura no es el marcador predeterminado. Se dice el motivo.
+- Los ciclos de batería solo aparecen si Android 14 los entrega. Si no, no se estiman.
+- Los días hasta llenar el almacenamiento salen de dos mediciones reales. Con una sola, no hay fecha.
+- El historial de uso solo tiene los días en que usted pidió guardarlo.
+- El aviso de las 8 no incluye la lista de tareas. El Pomodoro avisa al terminar la fase; el reloj de la pantalla se detiene si la cierra.
+- VirusTotal, Safe Browsing, YouTube, Telegram, GitHub, el webhook y Home Assistant no hacen nada hasta que usted escribe la clave o la URL en Ajustes.
 
 ## Teléfono y Android
 

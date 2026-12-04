@@ -12,6 +12,7 @@ import '../fase3/logica_fase3.dart';
 import '../fase3/pantalla_rutinas.dart';
 import '../fase4/pantalla_lugares.dart';
 import '../fase5/pantalla_fase5.dart';
+import '../v15/pantalla_v15.dart';
 import '../finance/pantalla_gastos.dart';
 import '../notes/pantalla_notas.dart';
 import '../permissions/pantalla_permisos.dart';
@@ -37,6 +38,7 @@ class _PantallaAuraState extends ConsumerState<PantallaAura> with WidgetsBinding
   bool _oyendo = false;
   bool _preparandoOye = false;
   DateTime? _ultimoAvisoBateria;
+  String? _ultimoRecorte;
 
   @override
   void initState() {
@@ -66,6 +68,8 @@ class _PantallaAuraState extends ConsumerState<PantallaAura> with WidgetsBinding
         await ref.read(estadoProvider.notifier).escucharAhora(confirmar: _confirmar, navegar: _navegar);
       }
       await _avisarBateria();
+      await _portapapeles();
+      await _textoSeleccionado();
       final compartido = await nativo.compartidoPendiente();
       if (compartido == null || !mounted) return;
       final texto = compartido['texto'] ?? '';
@@ -118,6 +122,30 @@ class _PantallaAuraState extends ConsumerState<PantallaAura> with WidgetsBinding
           ? 'Escucho «Oye Aura» mientras la notificación siga activa. El botón flotante está visible.'
           : 'Escucho «Oye Aura» mientras la notificación siga activa. Sin permiso de dibujar encima no hay botón flotante.'),
     ));
+  }
+
+  Future<void> _portapapeles() async {
+    try {
+      final data = await Clipboard.getData(Clipboard.kTextPlain);
+      final texto = data?.text?.trim() ?? '';
+      if (texto.isEmpty || texto == _ultimoRecorte || texto.length > 2000) return;
+      _ultimoRecorte = texto;
+      await ref.read(baseDatosProvider).guardarRecorte(texto);
+    } catch (_) {
+      // Android a veces no deja leer el portapapeles. No invento un historial.
+    }
+  }
+
+  Future<void> _textoSeleccionado() async {
+    try {
+      final dato = await ref.read(nativoProvider).puenteOpcional('textoSeleccionado');
+      final texto = dato?['texto']?.toString() ?? '';
+      if (texto.isEmpty || !mounted) return;
+      await ref.read(estadoProvider.notifier).mostrar(
+            Tarjeta(tipo: 'texto', titulo: 'Texto seleccionado', datos: {'texto': texto}),
+            'Recibí el texto que seleccionó. No lo publiqué.',
+          );
+    } catch (_) {}
   }
 
   Future<void> _avisarBateria() async {
@@ -206,6 +234,12 @@ class _PantallaAuraState extends ConsumerState<PantallaAura> with WidgetsBinding
       case 'estudio':
         await Navigator.push(context, MaterialPageRoute(builder: (_) => const PantallaEstudio()));
         return null;
+      case 'qr_generar':
+        await Navigator.push(context, MaterialPageRoute(builder: (_) => const PantallaCodigoQr()));
+        return null;
+      case 'respirar':
+        await Navigator.push(context, MaterialPageRoute(builder: (_) => const PantallaRespirar()));
+        return null;
       case 'pdf':
         return elegirPdf();
       default:
@@ -283,7 +317,7 @@ class _PantallaAuraState extends ConsumerState<PantallaAura> with WidgetsBinding
             children: [
               const ListTile(
                 title: Text('Aura Asistente Inteligente', style: TextStyle(color: AuraColors.dorado)),
-                subtitle: Text('Versión 1.4'),
+                subtitle: Text('Versión 1.5'),
               ),
               ListTile(leading: const Icon(Icons.note_alt_outlined), title: const Text('Notas'), onTap: () => _abrir('notas')),
               ListTile(leading: const Icon(Icons.alarm_outlined), title: const Text('Recordatorios'), onTap: () => _abrir('recordatorios')),
