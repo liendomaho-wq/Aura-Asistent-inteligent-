@@ -478,7 +478,8 @@ class PuenteV15(private val actividad: Activity) {
         return contexto.filesDir.walkTopDown().filter { it.isFile && it.length() >= 1024 * 1024 }
             .sortedByDescending { it.length() }
             .take(15)
-            .map { mapOf("ruta" to it.absolutePath, "bytes" to it.length(), "nombre" to it.name) }
+            .map { mapOf<String, Any?>("ruta" to it.absolutePath, "bytes" to it.length(), "nombre" to it.name) }
+            .toList()
     }
 
     private fun borrarPrivado(ruta: String): Map<String, Any?> {
