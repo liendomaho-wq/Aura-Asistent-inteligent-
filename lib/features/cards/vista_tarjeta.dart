@@ -125,6 +125,8 @@ class _Bateria extends StatelessWidget {
             '${datos['cargando'] == true ? 'Cargando' : 'En batería'}'
             '${datos['fuente'] != null && datos['fuente'] != 'ninguna' ? ' · ${datos['fuente']}' : ''}\n'
             'Salud: ${datos['salud'] ?? 'no informada'}\n'
+            '${datos['voltaje'] is num ? 'Voltaje ${datos['voltaje']} mV\n' : ''}'
+            '${datos['ciclos'] is int ? 'Ciclos: ${datos['ciclos']}\n' : 'Ciclos: Android no los informó\n'}'
             '${temp is num ? 'Temperatura ${temp.toStringAsFixed(1)} °C' : 'Temperatura no disponible'}',
             style: const TextStyle(height: 1.4),
           ),

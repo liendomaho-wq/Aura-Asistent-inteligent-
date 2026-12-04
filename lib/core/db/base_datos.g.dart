@@ -5843,6 +5843,2486 @@ class EnlacesCompanion extends UpdateCompanion<EnlaceGuardado> {
   }
 }
 
+class $BovedaTable extends Boveda with TableInfo<$BovedaTable, SecretoBoveda> {
+  @override
+  final GeneratedDatabase attachedDatabase;
+  final String? _alias;
+  $BovedaTable(this.attachedDatabase, [this._alias]);
+  static const VerificationMeta _idMeta = const VerificationMeta('id');
+  @override
+  late final GeneratedColumn<int> id = GeneratedColumn<int>(
+    'id',
+    aliasedName,
+    false,
+    hasAutoIncrement: true,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+    defaultConstraints: GeneratedColumn.constraintIsAlways(
+      'PRIMARY KEY AUTOINCREMENT',
+    ),
+  );
+  static const VerificationMeta _nombreMeta = const VerificationMeta('nombre');
+  @override
+  late final GeneratedColumn<String> nombre = GeneratedColumn<String>(
+    'nombre',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _secretoCifradoMeta = const VerificationMeta(
+    'secretoCifrado',
+  );
+  @override
+  late final GeneratedColumn<String> secretoCifrado = GeneratedColumn<String>(
+    'secreto_cifrado',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _creadaMeta = const VerificationMeta('creada');
+  @override
+  late final GeneratedColumn<DateTime> creada = GeneratedColumn<DateTime>(
+    'creada',
+    aliasedName,
+    false,
+    type: DriftSqlType.dateTime,
+    requiredDuringInsert: true,
+  );
+  @override
+  List<GeneratedColumn> get $columns => [id, nombre, secretoCifrado, creada];
+  @override
+  String get aliasedName => _alias ?? actualTableName;
+  @override
+  String get actualTableName => $name;
+  static const String $name = 'boveda';
+  @override
+  VerificationContext validateIntegrity(
+    Insertable<SecretoBoveda> instance, {
+    bool isInserting = false,
+  }) {
+    final context = VerificationContext();
+    final data = instance.toColumns(true);
+    if (data.containsKey('id')) {
+      context.handle(_idMeta, id.isAcceptableOrUnknown(data['id']!, _idMeta));
+    }
+    if (data.containsKey('nombre')) {
+      context.handle(
+        _nombreMeta,
+        nombre.isAcceptableOrUnknown(data['nombre']!, _nombreMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_nombreMeta);
+    }
+    if (data.containsKey('secreto_cifrado')) {
+      context.handle(
+        _secretoCifradoMeta,
+        secretoCifrado.isAcceptableOrUnknown(
+          data['secreto_cifrado']!,
+          _secretoCifradoMeta,
+        ),
+      );
+    } else if (isInserting) {
+      context.missing(_secretoCifradoMeta);
+    }
+    if (data.containsKey('creada')) {
+      context.handle(
+        _creadaMeta,
+        creada.isAcceptableOrUnknown(data['creada']!, _creadaMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_creadaMeta);
+    }
+    return context;
+  }
+
+  @override
+  Set<GeneratedColumn> get $primaryKey => {id};
+  @override
+  SecretoBoveda map(Map<String, dynamic> data, {String? tablePrefix}) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return SecretoBoveda(
+      id: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}id'],
+      )!,
+      nombre: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}nombre'],
+      )!,
+      secretoCifrado: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}secreto_cifrado'],
+      )!,
+      creada: attachedDatabase.typeMapping.read(
+        DriftSqlType.dateTime,
+        data['${effectivePrefix}creada'],
+      )!,
+    );
+  }
+
+  @override
+  $BovedaTable createAlias(String alias) {
+    return $BovedaTable(attachedDatabase, alias);
+  }
+}
+
+class SecretoBoveda extends DataClass implements Insertable<SecretoBoveda> {
+  final int id;
+  final String nombre;
+  final String secretoCifrado;
+  final DateTime creada;
+  const SecretoBoveda({
+    required this.id,
+    required this.nombre,
+    required this.secretoCifrado,
+    required this.creada,
+  });
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    map['id'] = Variable<int>(id);
+    map['nombre'] = Variable<String>(nombre);
+    map['secreto_cifrado'] = Variable<String>(secretoCifrado);
+    map['creada'] = Variable<DateTime>(creada);
+    return map;
+  }
+
+  BovedaCompanion toCompanion(bool nullToAbsent) {
+    return BovedaCompanion(
+      id: Value(id),
+      nombre: Value(nombre),
+      secretoCifrado: Value(secretoCifrado),
+      creada: Value(creada),
+    );
+  }
+
+  factory SecretoBoveda.fromJson(
+    Map<String, dynamic> json, {
+    ValueSerializer? serializer,
+  }) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return SecretoBoveda(
+      id: serializer.fromJson<int>(json['id']),
+      nombre: serializer.fromJson<String>(json['nombre']),
+      secretoCifrado: serializer.fromJson<String>(json['secretoCifrado']),
+      creada: serializer.fromJson<DateTime>(json['creada']),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'id': serializer.toJson<int>(id),
+      'nombre': serializer.toJson<String>(nombre),
+      'secretoCifrado': serializer.toJson<String>(secretoCifrado),
+      'creada': serializer.toJson<DateTime>(creada),
+    };
+  }
+
+  SecretoBoveda copyWith({
+    int? id,
+    String? nombre,
+    String? secretoCifrado,
+    DateTime? creada,
+  }) => SecretoBoveda(
+    id: id ?? this.id,
+    nombre: nombre ?? this.nombre,
+    secretoCifrado: secretoCifrado ?? this.secretoCifrado,
+    creada: creada ?? this.creada,
+  );
+  SecretoBoveda copyWithCompanion(BovedaCompanion data) {
+    return SecretoBoveda(
+      id: data.id.present ? data.id.value : this.id,
+      nombre: data.nombre.present ? data.nombre.value : this.nombre,
+      secretoCifrado: data.secretoCifrado.present
+          ? data.secretoCifrado.value
+          : this.secretoCifrado,
+      creada: data.creada.present ? data.creada.value : this.creada,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('SecretoBoveda(')
+          ..write('id: $id, ')
+          ..write('nombre: $nombre, ')
+          ..write('secretoCifrado: $secretoCifrado, ')
+          ..write('creada: $creada')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode => Object.hash(id, nombre, secretoCifrado, creada);
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is SecretoBoveda &&
+          other.id == this.id &&
+          other.nombre == this.nombre &&
+          other.secretoCifrado == this.secretoCifrado &&
+          other.creada == this.creada);
+}
+
+class BovedaCompanion extends UpdateCompanion<SecretoBoveda> {
+  final Value<int> id;
+  final Value<String> nombre;
+  final Value<String> secretoCifrado;
+  final Value<DateTime> creada;
+  const BovedaCompanion({
+    this.id = const Value.absent(),
+    this.nombre = const Value.absent(),
+    this.secretoCifrado = const Value.absent(),
+    this.creada = const Value.absent(),
+  });
+  BovedaCompanion.insert({
+    this.id = const Value.absent(),
+    required String nombre,
+    required String secretoCifrado,
+    required DateTime creada,
+  }) : nombre = Value(nombre),
+       secretoCifrado = Value(secretoCifrado),
+       creada = Value(creada);
+  static Insertable<SecretoBoveda> custom({
+    Expression<int>? id,
+    Expression<String>? nombre,
+    Expression<String>? secretoCifrado,
+    Expression<DateTime>? creada,
+  }) {
+    return RawValuesInsertable({
+      if (id != null) 'id': id,
+      if (nombre != null) 'nombre': nombre,
+      if (secretoCifrado != null) 'secreto_cifrado': secretoCifrado,
+      if (creada != null) 'creada': creada,
+    });
+  }
+
+  BovedaCompanion copyWith({
+    Value<int>? id,
+    Value<String>? nombre,
+    Value<String>? secretoCifrado,
+    Value<DateTime>? creada,
+  }) {
+    return BovedaCompanion(
+      id: id ?? this.id,
+      nombre: nombre ?? this.nombre,
+      secretoCifrado: secretoCifrado ?? this.secretoCifrado,
+      creada: creada ?? this.creada,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (id.present) {
+      map['id'] = Variable<int>(id.value);
+    }
+    if (nombre.present) {
+      map['nombre'] = Variable<String>(nombre.value);
+    }
+    if (secretoCifrado.present) {
+      map['secreto_cifrado'] = Variable<String>(secretoCifrado.value);
+    }
+    if (creada.present) {
+      map['creada'] = Variable<DateTime>(creada.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('BovedaCompanion(')
+          ..write('id: $id, ')
+          ..write('nombre: $nombre, ')
+          ..write('secretoCifrado: $secretoCifrado, ')
+          ..write('creada: $creada')
+          ..write(')'))
+        .toString();
+  }
+}
+
+class $SemillasTotpTable extends SemillasTotp
+    with TableInfo<$SemillasTotpTable, SemillaTotp> {
+  @override
+  final GeneratedDatabase attachedDatabase;
+  final String? _alias;
+  $SemillasTotpTable(this.attachedDatabase, [this._alias]);
+  static const VerificationMeta _idMeta = const VerificationMeta('id');
+  @override
+  late final GeneratedColumn<int> id = GeneratedColumn<int>(
+    'id',
+    aliasedName,
+    false,
+    hasAutoIncrement: true,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+    defaultConstraints: GeneratedColumn.constraintIsAlways(
+      'PRIMARY KEY AUTOINCREMENT',
+    ),
+  );
+  static const VerificationMeta _nombreMeta = const VerificationMeta('nombre');
+  @override
+  late final GeneratedColumn<String> nombre = GeneratedColumn<String>(
+    'nombre',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _secretoCifradoMeta = const VerificationMeta(
+    'secretoCifrado',
+  );
+  @override
+  late final GeneratedColumn<String> secretoCifrado = GeneratedColumn<String>(
+    'secreto_cifrado',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _creadaMeta = const VerificationMeta('creada');
+  @override
+  late final GeneratedColumn<DateTime> creada = GeneratedColumn<DateTime>(
+    'creada',
+    aliasedName,
+    false,
+    type: DriftSqlType.dateTime,
+    requiredDuringInsert: true,
+  );
+  @override
+  List<GeneratedColumn> get $columns => [id, nombre, secretoCifrado, creada];
+  @override
+  String get aliasedName => _alias ?? actualTableName;
+  @override
+  String get actualTableName => $name;
+  static const String $name = 'semillas_totp';
+  @override
+  VerificationContext validateIntegrity(
+    Insertable<SemillaTotp> instance, {
+    bool isInserting = false,
+  }) {
+    final context = VerificationContext();
+    final data = instance.toColumns(true);
+    if (data.containsKey('id')) {
+      context.handle(_idMeta, id.isAcceptableOrUnknown(data['id']!, _idMeta));
+    }
+    if (data.containsKey('nombre')) {
+      context.handle(
+        _nombreMeta,
+        nombre.isAcceptableOrUnknown(data['nombre']!, _nombreMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_nombreMeta);
+    }
+    if (data.containsKey('secreto_cifrado')) {
+      context.handle(
+        _secretoCifradoMeta,
+        secretoCifrado.isAcceptableOrUnknown(
+          data['secreto_cifrado']!,
+          _secretoCifradoMeta,
+        ),
+      );
+    } else if (isInserting) {
+      context.missing(_secretoCifradoMeta);
+    }
+    if (data.containsKey('creada')) {
+      context.handle(
+        _creadaMeta,
+        creada.isAcceptableOrUnknown(data['creada']!, _creadaMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_creadaMeta);
+    }
+    return context;
+  }
+
+  @override
+  Set<GeneratedColumn> get $primaryKey => {id};
+  @override
+  SemillaTotp map(Map<String, dynamic> data, {String? tablePrefix}) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return SemillaTotp(
+      id: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}id'],
+      )!,
+      nombre: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}nombre'],
+      )!,
+      secretoCifrado: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}secreto_cifrado'],
+      )!,
+      creada: attachedDatabase.typeMapping.read(
+        DriftSqlType.dateTime,
+        data['${effectivePrefix}creada'],
+      )!,
+    );
+  }
+
+  @override
+  $SemillasTotpTable createAlias(String alias) {
+    return $SemillasTotpTable(attachedDatabase, alias);
+  }
+}
+
+class SemillaTotp extends DataClass implements Insertable<SemillaTotp> {
+  final int id;
+  final String nombre;
+  final String secretoCifrado;
+  final DateTime creada;
+  const SemillaTotp({
+    required this.id,
+    required this.nombre,
+    required this.secretoCifrado,
+    required this.creada,
+  });
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    map['id'] = Variable<int>(id);
+    map['nombre'] = Variable<String>(nombre);
+    map['secreto_cifrado'] = Variable<String>(secretoCifrado);
+    map['creada'] = Variable<DateTime>(creada);
+    return map;
+  }
+
+  SemillasTotpCompanion toCompanion(bool nullToAbsent) {
+    return SemillasTotpCompanion(
+      id: Value(id),
+      nombre: Value(nombre),
+      secretoCifrado: Value(secretoCifrado),
+      creada: Value(creada),
+    );
+  }
+
+  factory SemillaTotp.fromJson(
+    Map<String, dynamic> json, {
+    ValueSerializer? serializer,
+  }) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return SemillaTotp(
+      id: serializer.fromJson<int>(json['id']),
+      nombre: serializer.fromJson<String>(json['nombre']),
+      secretoCifrado: serializer.fromJson<String>(json['secretoCifrado']),
+      creada: serializer.fromJson<DateTime>(json['creada']),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'id': serializer.toJson<int>(id),
+      'nombre': serializer.toJson<String>(nombre),
+      'secretoCifrado': serializer.toJson<String>(secretoCifrado),
+      'creada': serializer.toJson<DateTime>(creada),
+    };
+  }
+
+  SemillaTotp copyWith({
+    int? id,
+    String? nombre,
+    String? secretoCifrado,
+    DateTime? creada,
+  }) => SemillaTotp(
+    id: id ?? this.id,
+    nombre: nombre ?? this.nombre,
+    secretoCifrado: secretoCifrado ?? this.secretoCifrado,
+    creada: creada ?? this.creada,
+  );
+  SemillaTotp copyWithCompanion(SemillasTotpCompanion data) {
+    return SemillaTotp(
+      id: data.id.present ? data.id.value : this.id,
+      nombre: data.nombre.present ? data.nombre.value : this.nombre,
+      secretoCifrado: data.secretoCifrado.present
+          ? data.secretoCifrado.value
+          : this.secretoCifrado,
+      creada: data.creada.present ? data.creada.value : this.creada,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('SemillaTotp(')
+          ..write('id: $id, ')
+          ..write('nombre: $nombre, ')
+          ..write('secretoCifrado: $secretoCifrado, ')
+          ..write('creada: $creada')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode => Object.hash(id, nombre, secretoCifrado, creada);
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is SemillaTotp &&
+          other.id == this.id &&
+          other.nombre == this.nombre &&
+          other.secretoCifrado == this.secretoCifrado &&
+          other.creada == this.creada);
+}
+
+class SemillasTotpCompanion extends UpdateCompanion<SemillaTotp> {
+  final Value<int> id;
+  final Value<String> nombre;
+  final Value<String> secretoCifrado;
+  final Value<DateTime> creada;
+  const SemillasTotpCompanion({
+    this.id = const Value.absent(),
+    this.nombre = const Value.absent(),
+    this.secretoCifrado = const Value.absent(),
+    this.creada = const Value.absent(),
+  });
+  SemillasTotpCompanion.insert({
+    this.id = const Value.absent(),
+    required String nombre,
+    required String secretoCifrado,
+    required DateTime creada,
+  }) : nombre = Value(nombre),
+       secretoCifrado = Value(secretoCifrado),
+       creada = Value(creada);
+  static Insertable<SemillaTotp> custom({
+    Expression<int>? id,
+    Expression<String>? nombre,
+    Expression<String>? secretoCifrado,
+    Expression<DateTime>? creada,
+  }) {
+    return RawValuesInsertable({
+      if (id != null) 'id': id,
+      if (nombre != null) 'nombre': nombre,
+      if (secretoCifrado != null) 'secreto_cifrado': secretoCifrado,
+      if (creada != null) 'creada': creada,
+    });
+  }
+
+  SemillasTotpCompanion copyWith({
+    Value<int>? id,
+    Value<String>? nombre,
+    Value<String>? secretoCifrado,
+    Value<DateTime>? creada,
+  }) {
+    return SemillasTotpCompanion(
+      id: id ?? this.id,
+      nombre: nombre ?? this.nombre,
+      secretoCifrado: secretoCifrado ?? this.secretoCifrado,
+      creada: creada ?? this.creada,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (id.present) {
+      map['id'] = Variable<int>(id.value);
+    }
+    if (nombre.present) {
+      map['nombre'] = Variable<String>(nombre.value);
+    }
+    if (secretoCifrado.present) {
+      map['secreto_cifrado'] = Variable<String>(secretoCifrado.value);
+    }
+    if (creada.present) {
+      map['creada'] = Variable<DateTime>(creada.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('SemillasTotpCompanion(')
+          ..write('id: $id, ')
+          ..write('nombre: $nombre, ')
+          ..write('secretoCifrado: $secretoCifrado, ')
+          ..write('creada: $creada')
+          ..write(')'))
+        .toString();
+  }
+}
+
+class $AnimosTable extends Animos with TableInfo<$AnimosTable, Animo> {
+  @override
+  final GeneratedDatabase attachedDatabase;
+  final String? _alias;
+  $AnimosTable(this.attachedDatabase, [this._alias]);
+  static const VerificationMeta _idMeta = const VerificationMeta('id');
+  @override
+  late final GeneratedColumn<int> id = GeneratedColumn<int>(
+    'id',
+    aliasedName,
+    false,
+    hasAutoIncrement: true,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+    defaultConstraints: GeneratedColumn.constraintIsAlways(
+      'PRIMARY KEY AUTOINCREMENT',
+    ),
+  );
+  static const VerificationMeta _valorMeta = const VerificationMeta('valor');
+  @override
+  late final GeneratedColumn<int> valor = GeneratedColumn<int>(
+    'valor',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _notaMeta = const VerificationMeta('nota');
+  @override
+  late final GeneratedColumn<String> nota = GeneratedColumn<String>(
+    'nota',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _fechaMeta = const VerificationMeta('fecha');
+  @override
+  late final GeneratedColumn<DateTime> fecha = GeneratedColumn<DateTime>(
+    'fecha',
+    aliasedName,
+    false,
+    type: DriftSqlType.dateTime,
+    requiredDuringInsert: true,
+  );
+  @override
+  List<GeneratedColumn> get $columns => [id, valor, nota, fecha];
+  @override
+  String get aliasedName => _alias ?? actualTableName;
+  @override
+  String get actualTableName => $name;
+  static const String $name = 'animos';
+  @override
+  VerificationContext validateIntegrity(
+    Insertable<Animo> instance, {
+    bool isInserting = false,
+  }) {
+    final context = VerificationContext();
+    final data = instance.toColumns(true);
+    if (data.containsKey('id')) {
+      context.handle(_idMeta, id.isAcceptableOrUnknown(data['id']!, _idMeta));
+    }
+    if (data.containsKey('valor')) {
+      context.handle(
+        _valorMeta,
+        valor.isAcceptableOrUnknown(data['valor']!, _valorMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_valorMeta);
+    }
+    if (data.containsKey('nota')) {
+      context.handle(
+        _notaMeta,
+        nota.isAcceptableOrUnknown(data['nota']!, _notaMeta),
+      );
+    }
+    if (data.containsKey('fecha')) {
+      context.handle(
+        _fechaMeta,
+        fecha.isAcceptableOrUnknown(data['fecha']!, _fechaMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_fechaMeta);
+    }
+    return context;
+  }
+
+  @override
+  Set<GeneratedColumn> get $primaryKey => {id};
+  @override
+  Animo map(Map<String, dynamic> data, {String? tablePrefix}) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return Animo(
+      id: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}id'],
+      )!,
+      valor: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}valor'],
+      )!,
+      nota: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}nota'],
+      ),
+      fecha: attachedDatabase.typeMapping.read(
+        DriftSqlType.dateTime,
+        data['${effectivePrefix}fecha'],
+      )!,
+    );
+  }
+
+  @override
+  $AnimosTable createAlias(String alias) {
+    return $AnimosTable(attachedDatabase, alias);
+  }
+}
+
+class Animo extends DataClass implements Insertable<Animo> {
+  final int id;
+  final int valor;
+  final String? nota;
+  final DateTime fecha;
+  const Animo({
+    required this.id,
+    required this.valor,
+    this.nota,
+    required this.fecha,
+  });
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    map['id'] = Variable<int>(id);
+    map['valor'] = Variable<int>(valor);
+    if (!nullToAbsent || nota != null) {
+      map['nota'] = Variable<String>(nota);
+    }
+    map['fecha'] = Variable<DateTime>(fecha);
+    return map;
+  }
+
+  AnimosCompanion toCompanion(bool nullToAbsent) {
+    return AnimosCompanion(
+      id: Value(id),
+      valor: Value(valor),
+      nota: nota == null && nullToAbsent ? const Value.absent() : Value(nota),
+      fecha: Value(fecha),
+    );
+  }
+
+  factory Animo.fromJson(
+    Map<String, dynamic> json, {
+    ValueSerializer? serializer,
+  }) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return Animo(
+      id: serializer.fromJson<int>(json['id']),
+      valor: serializer.fromJson<int>(json['valor']),
+      nota: serializer.fromJson<String?>(json['nota']),
+      fecha: serializer.fromJson<DateTime>(json['fecha']),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'id': serializer.toJson<int>(id),
+      'valor': serializer.toJson<int>(valor),
+      'nota': serializer.toJson<String?>(nota),
+      'fecha': serializer.toJson<DateTime>(fecha),
+    };
+  }
+
+  Animo copyWith({
+    int? id,
+    int? valor,
+    Value<String?> nota = const Value.absent(),
+    DateTime? fecha,
+  }) => Animo(
+    id: id ?? this.id,
+    valor: valor ?? this.valor,
+    nota: nota.present ? nota.value : this.nota,
+    fecha: fecha ?? this.fecha,
+  );
+  Animo copyWithCompanion(AnimosCompanion data) {
+    return Animo(
+      id: data.id.present ? data.id.value : this.id,
+      valor: data.valor.present ? data.valor.value : this.valor,
+      nota: data.nota.present ? data.nota.value : this.nota,
+      fecha: data.fecha.present ? data.fecha.value : this.fecha,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('Animo(')
+          ..write('id: $id, ')
+          ..write('valor: $valor, ')
+          ..write('nota: $nota, ')
+          ..write('fecha: $fecha')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode => Object.hash(id, valor, nota, fecha);
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is Animo &&
+          other.id == this.id &&
+          other.valor == this.valor &&
+          other.nota == this.nota &&
+          other.fecha == this.fecha);
+}
+
+class AnimosCompanion extends UpdateCompanion<Animo> {
+  final Value<int> id;
+  final Value<int> valor;
+  final Value<String?> nota;
+  final Value<DateTime> fecha;
+  const AnimosCompanion({
+    this.id = const Value.absent(),
+    this.valor = const Value.absent(),
+    this.nota = const Value.absent(),
+    this.fecha = const Value.absent(),
+  });
+  AnimosCompanion.insert({
+    this.id = const Value.absent(),
+    required int valor,
+    this.nota = const Value.absent(),
+    required DateTime fecha,
+  }) : valor = Value(valor),
+       fecha = Value(fecha);
+  static Insertable<Animo> custom({
+    Expression<int>? id,
+    Expression<int>? valor,
+    Expression<String>? nota,
+    Expression<DateTime>? fecha,
+  }) {
+    return RawValuesInsertable({
+      if (id != null) 'id': id,
+      if (valor != null) 'valor': valor,
+      if (nota != null) 'nota': nota,
+      if (fecha != null) 'fecha': fecha,
+    });
+  }
+
+  AnimosCompanion copyWith({
+    Value<int>? id,
+    Value<int>? valor,
+    Value<String?>? nota,
+    Value<DateTime>? fecha,
+  }) {
+    return AnimosCompanion(
+      id: id ?? this.id,
+      valor: valor ?? this.valor,
+      nota: nota ?? this.nota,
+      fecha: fecha ?? this.fecha,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (id.present) {
+      map['id'] = Variable<int>(id.value);
+    }
+    if (valor.present) {
+      map['valor'] = Variable<int>(valor.value);
+    }
+    if (nota.present) {
+      map['nota'] = Variable<String>(nota.value);
+    }
+    if (fecha.present) {
+      map['fecha'] = Variable<DateTime>(fecha.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('AnimosCompanion(')
+          ..write('id: $id, ')
+          ..write('valor: $valor, ')
+          ..write('nota: $nota, ')
+          ..write('fecha: $fecha')
+          ..write(')'))
+        .toString();
+  }
+}
+
+class $EditorialTable extends Editorial
+    with TableInfo<$EditorialTable, PiezaEditorial> {
+  @override
+  final GeneratedDatabase attachedDatabase;
+  final String? _alias;
+  $EditorialTable(this.attachedDatabase, [this._alias]);
+  static const VerificationMeta _idMeta = const VerificationMeta('id');
+  @override
+  late final GeneratedColumn<int> id = GeneratedColumn<int>(
+    'id',
+    aliasedName,
+    false,
+    hasAutoIncrement: true,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+    defaultConstraints: GeneratedColumn.constraintIsAlways(
+      'PRIMARY KEY AUTOINCREMENT',
+    ),
+  );
+  static const VerificationMeta _tituloMeta = const VerificationMeta('titulo');
+  @override
+  late final GeneratedColumn<String> titulo = GeneratedColumn<String>(
+    'titulo',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _guionMeta = const VerificationMeta('guion');
+  @override
+  late final GeneratedColumn<String> guion = GeneratedColumn<String>(
+    'guion',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _fechaMeta = const VerificationMeta('fecha');
+  @override
+  late final GeneratedColumn<DateTime> fecha = GeneratedColumn<DateTime>(
+    'fecha',
+    aliasedName,
+    false,
+    type: DriftSqlType.dateTime,
+    requiredDuringInsert: true,
+  );
+  @override
+  List<GeneratedColumn> get $columns => [id, titulo, guion, fecha];
+  @override
+  String get aliasedName => _alias ?? actualTableName;
+  @override
+  String get actualTableName => $name;
+  static const String $name = 'editorial';
+  @override
+  VerificationContext validateIntegrity(
+    Insertable<PiezaEditorial> instance, {
+    bool isInserting = false,
+  }) {
+    final context = VerificationContext();
+    final data = instance.toColumns(true);
+    if (data.containsKey('id')) {
+      context.handle(_idMeta, id.isAcceptableOrUnknown(data['id']!, _idMeta));
+    }
+    if (data.containsKey('titulo')) {
+      context.handle(
+        _tituloMeta,
+        titulo.isAcceptableOrUnknown(data['titulo']!, _tituloMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_tituloMeta);
+    }
+    if (data.containsKey('guion')) {
+      context.handle(
+        _guionMeta,
+        guion.isAcceptableOrUnknown(data['guion']!, _guionMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_guionMeta);
+    }
+    if (data.containsKey('fecha')) {
+      context.handle(
+        _fechaMeta,
+        fecha.isAcceptableOrUnknown(data['fecha']!, _fechaMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_fechaMeta);
+    }
+    return context;
+  }
+
+  @override
+  Set<GeneratedColumn> get $primaryKey => {id};
+  @override
+  PiezaEditorial map(Map<String, dynamic> data, {String? tablePrefix}) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return PiezaEditorial(
+      id: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}id'],
+      )!,
+      titulo: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}titulo'],
+      )!,
+      guion: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}guion'],
+      )!,
+      fecha: attachedDatabase.typeMapping.read(
+        DriftSqlType.dateTime,
+        data['${effectivePrefix}fecha'],
+      )!,
+    );
+  }
+
+  @override
+  $EditorialTable createAlias(String alias) {
+    return $EditorialTable(attachedDatabase, alias);
+  }
+}
+
+class PiezaEditorial extends DataClass implements Insertable<PiezaEditorial> {
+  final int id;
+  final String titulo;
+  final String guion;
+  final DateTime fecha;
+  const PiezaEditorial({
+    required this.id,
+    required this.titulo,
+    required this.guion,
+    required this.fecha,
+  });
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    map['id'] = Variable<int>(id);
+    map['titulo'] = Variable<String>(titulo);
+    map['guion'] = Variable<String>(guion);
+    map['fecha'] = Variable<DateTime>(fecha);
+    return map;
+  }
+
+  EditorialCompanion toCompanion(bool nullToAbsent) {
+    return EditorialCompanion(
+      id: Value(id),
+      titulo: Value(titulo),
+      guion: Value(guion),
+      fecha: Value(fecha),
+    );
+  }
+
+  factory PiezaEditorial.fromJson(
+    Map<String, dynamic> json, {
+    ValueSerializer? serializer,
+  }) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return PiezaEditorial(
+      id: serializer.fromJson<int>(json['id']),
+      titulo: serializer.fromJson<String>(json['titulo']),
+      guion: serializer.fromJson<String>(json['guion']),
+      fecha: serializer.fromJson<DateTime>(json['fecha']),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'id': serializer.toJson<int>(id),
+      'titulo': serializer.toJson<String>(titulo),
+      'guion': serializer.toJson<String>(guion),
+      'fecha': serializer.toJson<DateTime>(fecha),
+    };
+  }
+
+  PiezaEditorial copyWith({
+    int? id,
+    String? titulo,
+    String? guion,
+    DateTime? fecha,
+  }) => PiezaEditorial(
+    id: id ?? this.id,
+    titulo: titulo ?? this.titulo,
+    guion: guion ?? this.guion,
+    fecha: fecha ?? this.fecha,
+  );
+  PiezaEditorial copyWithCompanion(EditorialCompanion data) {
+    return PiezaEditorial(
+      id: data.id.present ? data.id.value : this.id,
+      titulo: data.titulo.present ? data.titulo.value : this.titulo,
+      guion: data.guion.present ? data.guion.value : this.guion,
+      fecha: data.fecha.present ? data.fecha.value : this.fecha,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('PiezaEditorial(')
+          ..write('id: $id, ')
+          ..write('titulo: $titulo, ')
+          ..write('guion: $guion, ')
+          ..write('fecha: $fecha')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode => Object.hash(id, titulo, guion, fecha);
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is PiezaEditorial &&
+          other.id == this.id &&
+          other.titulo == this.titulo &&
+          other.guion == this.guion &&
+          other.fecha == this.fecha);
+}
+
+class EditorialCompanion extends UpdateCompanion<PiezaEditorial> {
+  final Value<int> id;
+  final Value<String> titulo;
+  final Value<String> guion;
+  final Value<DateTime> fecha;
+  const EditorialCompanion({
+    this.id = const Value.absent(),
+    this.titulo = const Value.absent(),
+    this.guion = const Value.absent(),
+    this.fecha = const Value.absent(),
+  });
+  EditorialCompanion.insert({
+    this.id = const Value.absent(),
+    required String titulo,
+    required String guion,
+    required DateTime fecha,
+  }) : titulo = Value(titulo),
+       guion = Value(guion),
+       fecha = Value(fecha);
+  static Insertable<PiezaEditorial> custom({
+    Expression<int>? id,
+    Expression<String>? titulo,
+    Expression<String>? guion,
+    Expression<DateTime>? fecha,
+  }) {
+    return RawValuesInsertable({
+      if (id != null) 'id': id,
+      if (titulo != null) 'titulo': titulo,
+      if (guion != null) 'guion': guion,
+      if (fecha != null) 'fecha': fecha,
+    });
+  }
+
+  EditorialCompanion copyWith({
+    Value<int>? id,
+    Value<String>? titulo,
+    Value<String>? guion,
+    Value<DateTime>? fecha,
+  }) {
+    return EditorialCompanion(
+      id: id ?? this.id,
+      titulo: titulo ?? this.titulo,
+      guion: guion ?? this.guion,
+      fecha: fecha ?? this.fecha,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (id.present) {
+      map['id'] = Variable<int>(id.value);
+    }
+    if (titulo.present) {
+      map['titulo'] = Variable<String>(titulo.value);
+    }
+    if (guion.present) {
+      map['guion'] = Variable<String>(guion.value);
+    }
+    if (fecha.present) {
+      map['fecha'] = Variable<DateTime>(fecha.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('EditorialCompanion(')
+          ..write('id: $id, ')
+          ..write('titulo: $titulo, ')
+          ..write('guion: $guion, ')
+          ..write('fecha: $fecha')
+          ..write(')'))
+        .toString();
+  }
+}
+
+class $EmergenciasTable extends Emergencias
+    with TableInfo<$EmergenciasTable, ContactoEmergencia> {
+  @override
+  final GeneratedDatabase attachedDatabase;
+  final String? _alias;
+  $EmergenciasTable(this.attachedDatabase, [this._alias]);
+  static const VerificationMeta _idMeta = const VerificationMeta('id');
+  @override
+  late final GeneratedColumn<int> id = GeneratedColumn<int>(
+    'id',
+    aliasedName,
+    false,
+    hasAutoIncrement: true,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+    defaultConstraints: GeneratedColumn.constraintIsAlways(
+      'PRIMARY KEY AUTOINCREMENT',
+    ),
+  );
+  static const VerificationMeta _nombreMeta = const VerificationMeta('nombre');
+  @override
+  late final GeneratedColumn<String> nombre = GeneratedColumn<String>(
+    'nombre',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _telefonoMeta = const VerificationMeta(
+    'telefono',
+  );
+  @override
+  late final GeneratedColumn<String> telefono = GeneratedColumn<String>(
+    'telefono',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  @override
+  List<GeneratedColumn> get $columns => [id, nombre, telefono];
+  @override
+  String get aliasedName => _alias ?? actualTableName;
+  @override
+  String get actualTableName => $name;
+  static const String $name = 'emergencias';
+  @override
+  VerificationContext validateIntegrity(
+    Insertable<ContactoEmergencia> instance, {
+    bool isInserting = false,
+  }) {
+    final context = VerificationContext();
+    final data = instance.toColumns(true);
+    if (data.containsKey('id')) {
+      context.handle(_idMeta, id.isAcceptableOrUnknown(data['id']!, _idMeta));
+    }
+    if (data.containsKey('nombre')) {
+      context.handle(
+        _nombreMeta,
+        nombre.isAcceptableOrUnknown(data['nombre']!, _nombreMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_nombreMeta);
+    }
+    if (data.containsKey('telefono')) {
+      context.handle(
+        _telefonoMeta,
+        telefono.isAcceptableOrUnknown(data['telefono']!, _telefonoMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_telefonoMeta);
+    }
+    return context;
+  }
+
+  @override
+  Set<GeneratedColumn> get $primaryKey => {id};
+  @override
+  ContactoEmergencia map(Map<String, dynamic> data, {String? tablePrefix}) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return ContactoEmergencia(
+      id: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}id'],
+      )!,
+      nombre: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}nombre'],
+      )!,
+      telefono: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}telefono'],
+      )!,
+    );
+  }
+
+  @override
+  $EmergenciasTable createAlias(String alias) {
+    return $EmergenciasTable(attachedDatabase, alias);
+  }
+}
+
+class ContactoEmergencia extends DataClass
+    implements Insertable<ContactoEmergencia> {
+  final int id;
+  final String nombre;
+  final String telefono;
+  const ContactoEmergencia({
+    required this.id,
+    required this.nombre,
+    required this.telefono,
+  });
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    map['id'] = Variable<int>(id);
+    map['nombre'] = Variable<String>(nombre);
+    map['telefono'] = Variable<String>(telefono);
+    return map;
+  }
+
+  EmergenciasCompanion toCompanion(bool nullToAbsent) {
+    return EmergenciasCompanion(
+      id: Value(id),
+      nombre: Value(nombre),
+      telefono: Value(telefono),
+    );
+  }
+
+  factory ContactoEmergencia.fromJson(
+    Map<String, dynamic> json, {
+    ValueSerializer? serializer,
+  }) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return ContactoEmergencia(
+      id: serializer.fromJson<int>(json['id']),
+      nombre: serializer.fromJson<String>(json['nombre']),
+      telefono: serializer.fromJson<String>(json['telefono']),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'id': serializer.toJson<int>(id),
+      'nombre': serializer.toJson<String>(nombre),
+      'telefono': serializer.toJson<String>(telefono),
+    };
+  }
+
+  ContactoEmergencia copyWith({int? id, String? nombre, String? telefono}) =>
+      ContactoEmergencia(
+        id: id ?? this.id,
+        nombre: nombre ?? this.nombre,
+        telefono: telefono ?? this.telefono,
+      );
+  ContactoEmergencia copyWithCompanion(EmergenciasCompanion data) {
+    return ContactoEmergencia(
+      id: data.id.present ? data.id.value : this.id,
+      nombre: data.nombre.present ? data.nombre.value : this.nombre,
+      telefono: data.telefono.present ? data.telefono.value : this.telefono,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('ContactoEmergencia(')
+          ..write('id: $id, ')
+          ..write('nombre: $nombre, ')
+          ..write('telefono: $telefono')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode => Object.hash(id, nombre, telefono);
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is ContactoEmergencia &&
+          other.id == this.id &&
+          other.nombre == this.nombre &&
+          other.telefono == this.telefono);
+}
+
+class EmergenciasCompanion extends UpdateCompanion<ContactoEmergencia> {
+  final Value<int> id;
+  final Value<String> nombre;
+  final Value<String> telefono;
+  const EmergenciasCompanion({
+    this.id = const Value.absent(),
+    this.nombre = const Value.absent(),
+    this.telefono = const Value.absent(),
+  });
+  EmergenciasCompanion.insert({
+    this.id = const Value.absent(),
+    required String nombre,
+    required String telefono,
+  }) : nombre = Value(nombre),
+       telefono = Value(telefono);
+  static Insertable<ContactoEmergencia> custom({
+    Expression<int>? id,
+    Expression<String>? nombre,
+    Expression<String>? telefono,
+  }) {
+    return RawValuesInsertable({
+      if (id != null) 'id': id,
+      if (nombre != null) 'nombre': nombre,
+      if (telefono != null) 'telefono': telefono,
+    });
+  }
+
+  EmergenciasCompanion copyWith({
+    Value<int>? id,
+    Value<String>? nombre,
+    Value<String>? telefono,
+  }) {
+    return EmergenciasCompanion(
+      id: id ?? this.id,
+      nombre: nombre ?? this.nombre,
+      telefono: telefono ?? this.telefono,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (id.present) {
+      map['id'] = Variable<int>(id.value);
+    }
+    if (nombre.present) {
+      map['nombre'] = Variable<String>(nombre.value);
+    }
+    if (telefono.present) {
+      map['telefono'] = Variable<String>(telefono.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('EmergenciasCompanion(')
+          ..write('id: $id, ')
+          ..write('nombre: $nombre, ')
+          ..write('telefono: $telefono')
+          ..write(')'))
+        .toString();
+  }
+}
+
+class $PortapapelesTable extends Portapapeles
+    with TableInfo<$PortapapelesTable, RecortePortapapeles> {
+  @override
+  final GeneratedDatabase attachedDatabase;
+  final String? _alias;
+  $PortapapelesTable(this.attachedDatabase, [this._alias]);
+  static const VerificationMeta _idMeta = const VerificationMeta('id');
+  @override
+  late final GeneratedColumn<int> id = GeneratedColumn<int>(
+    'id',
+    aliasedName,
+    false,
+    hasAutoIncrement: true,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+    defaultConstraints: GeneratedColumn.constraintIsAlways(
+      'PRIMARY KEY AUTOINCREMENT',
+    ),
+  );
+  static const VerificationMeta _textoMeta = const VerificationMeta('texto');
+  @override
+  late final GeneratedColumn<String> texto = GeneratedColumn<String>(
+    'texto',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _fechaMeta = const VerificationMeta('fecha');
+  @override
+  late final GeneratedColumn<DateTime> fecha = GeneratedColumn<DateTime>(
+    'fecha',
+    aliasedName,
+    false,
+    type: DriftSqlType.dateTime,
+    requiredDuringInsert: true,
+  );
+  @override
+  List<GeneratedColumn> get $columns => [id, texto, fecha];
+  @override
+  String get aliasedName => _alias ?? actualTableName;
+  @override
+  String get actualTableName => $name;
+  static const String $name = 'portapapeles';
+  @override
+  VerificationContext validateIntegrity(
+    Insertable<RecortePortapapeles> instance, {
+    bool isInserting = false,
+  }) {
+    final context = VerificationContext();
+    final data = instance.toColumns(true);
+    if (data.containsKey('id')) {
+      context.handle(_idMeta, id.isAcceptableOrUnknown(data['id']!, _idMeta));
+    }
+    if (data.containsKey('texto')) {
+      context.handle(
+        _textoMeta,
+        texto.isAcceptableOrUnknown(data['texto']!, _textoMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_textoMeta);
+    }
+    if (data.containsKey('fecha')) {
+      context.handle(
+        _fechaMeta,
+        fecha.isAcceptableOrUnknown(data['fecha']!, _fechaMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_fechaMeta);
+    }
+    return context;
+  }
+
+  @override
+  Set<GeneratedColumn> get $primaryKey => {id};
+  @override
+  RecortePortapapeles map(Map<String, dynamic> data, {String? tablePrefix}) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return RecortePortapapeles(
+      id: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}id'],
+      )!,
+      texto: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}texto'],
+      )!,
+      fecha: attachedDatabase.typeMapping.read(
+        DriftSqlType.dateTime,
+        data['${effectivePrefix}fecha'],
+      )!,
+    );
+  }
+
+  @override
+  $PortapapelesTable createAlias(String alias) {
+    return $PortapapelesTable(attachedDatabase, alias);
+  }
+}
+
+class RecortePortapapeles extends DataClass
+    implements Insertable<RecortePortapapeles> {
+  final int id;
+  final String texto;
+  final DateTime fecha;
+  const RecortePortapapeles({
+    required this.id,
+    required this.texto,
+    required this.fecha,
+  });
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    map['id'] = Variable<int>(id);
+    map['texto'] = Variable<String>(texto);
+    map['fecha'] = Variable<DateTime>(fecha);
+    return map;
+  }
+
+  PortapapelesCompanion toCompanion(bool nullToAbsent) {
+    return PortapapelesCompanion(
+      id: Value(id),
+      texto: Value(texto),
+      fecha: Value(fecha),
+    );
+  }
+
+  factory RecortePortapapeles.fromJson(
+    Map<String, dynamic> json, {
+    ValueSerializer? serializer,
+  }) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return RecortePortapapeles(
+      id: serializer.fromJson<int>(json['id']),
+      texto: serializer.fromJson<String>(json['texto']),
+      fecha: serializer.fromJson<DateTime>(json['fecha']),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'id': serializer.toJson<int>(id),
+      'texto': serializer.toJson<String>(texto),
+      'fecha': serializer.toJson<DateTime>(fecha),
+    };
+  }
+
+  RecortePortapapeles copyWith({int? id, String? texto, DateTime? fecha}) =>
+      RecortePortapapeles(
+        id: id ?? this.id,
+        texto: texto ?? this.texto,
+        fecha: fecha ?? this.fecha,
+      );
+  RecortePortapapeles copyWithCompanion(PortapapelesCompanion data) {
+    return RecortePortapapeles(
+      id: data.id.present ? data.id.value : this.id,
+      texto: data.texto.present ? data.texto.value : this.texto,
+      fecha: data.fecha.present ? data.fecha.value : this.fecha,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('RecortePortapapeles(')
+          ..write('id: $id, ')
+          ..write('texto: $texto, ')
+          ..write('fecha: $fecha')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode => Object.hash(id, texto, fecha);
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is RecortePortapapeles &&
+          other.id == this.id &&
+          other.texto == this.texto &&
+          other.fecha == this.fecha);
+}
+
+class PortapapelesCompanion extends UpdateCompanion<RecortePortapapeles> {
+  final Value<int> id;
+  final Value<String> texto;
+  final Value<DateTime> fecha;
+  const PortapapelesCompanion({
+    this.id = const Value.absent(),
+    this.texto = const Value.absent(),
+    this.fecha = const Value.absent(),
+  });
+  PortapapelesCompanion.insert({
+    this.id = const Value.absent(),
+    required String texto,
+    required DateTime fecha,
+  }) : texto = Value(texto),
+       fecha = Value(fecha);
+  static Insertable<RecortePortapapeles> custom({
+    Expression<int>? id,
+    Expression<String>? texto,
+    Expression<DateTime>? fecha,
+  }) {
+    return RawValuesInsertable({
+      if (id != null) 'id': id,
+      if (texto != null) 'texto': texto,
+      if (fecha != null) 'fecha': fecha,
+    });
+  }
+
+  PortapapelesCompanion copyWith({
+    Value<int>? id,
+    Value<String>? texto,
+    Value<DateTime>? fecha,
+  }) {
+    return PortapapelesCompanion(
+      id: id ?? this.id,
+      texto: texto ?? this.texto,
+      fecha: fecha ?? this.fecha,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (id.present) {
+      map['id'] = Variable<int>(id.value);
+    }
+    if (texto.present) {
+      map['texto'] = Variable<String>(texto.value);
+    }
+    if (fecha.present) {
+      map['fecha'] = Variable<DateTime>(fecha.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('PortapapelesCompanion(')
+          ..write('id: $id, ')
+          ..write('texto: $texto, ')
+          ..write('fecha: $fecha')
+          ..write(')'))
+        .toString();
+  }
+}
+
+class $UsosDiariosTable extends UsosDiarios
+    with TableInfo<$UsosDiariosTable, UsoGuardado> {
+  @override
+  final GeneratedDatabase attachedDatabase;
+  final String? _alias;
+  $UsosDiariosTable(this.attachedDatabase, [this._alias]);
+  static const VerificationMeta _idMeta = const VerificationMeta('id');
+  @override
+  late final GeneratedColumn<int> id = GeneratedColumn<int>(
+    'id',
+    aliasedName,
+    false,
+    hasAutoIncrement: true,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+    defaultConstraints: GeneratedColumn.constraintIsAlways(
+      'PRIMARY KEY AUTOINCREMENT',
+    ),
+  );
+  static const VerificationMeta _diaMeta = const VerificationMeta('dia');
+  @override
+  late final GeneratedColumn<String> dia = GeneratedColumn<String>(
+    'dia',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _paqueteMeta = const VerificationMeta(
+    'paquete',
+  );
+  @override
+  late final GeneratedColumn<String> paquete = GeneratedColumn<String>(
+    'paquete',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _minutosMeta = const VerificationMeta(
+    'minutos',
+  );
+  @override
+  late final GeneratedColumn<int> minutos = GeneratedColumn<int>(
+    'minutos',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: true,
+  );
+  @override
+  List<GeneratedColumn> get $columns => [id, dia, paquete, minutos];
+  @override
+  String get aliasedName => _alias ?? actualTableName;
+  @override
+  String get actualTableName => $name;
+  static const String $name = 'usos_diarios';
+  @override
+  VerificationContext validateIntegrity(
+    Insertable<UsoGuardado> instance, {
+    bool isInserting = false,
+  }) {
+    final context = VerificationContext();
+    final data = instance.toColumns(true);
+    if (data.containsKey('id')) {
+      context.handle(_idMeta, id.isAcceptableOrUnknown(data['id']!, _idMeta));
+    }
+    if (data.containsKey('dia')) {
+      context.handle(
+        _diaMeta,
+        dia.isAcceptableOrUnknown(data['dia']!, _diaMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_diaMeta);
+    }
+    if (data.containsKey('paquete')) {
+      context.handle(
+        _paqueteMeta,
+        paquete.isAcceptableOrUnknown(data['paquete']!, _paqueteMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_paqueteMeta);
+    }
+    if (data.containsKey('minutos')) {
+      context.handle(
+        _minutosMeta,
+        minutos.isAcceptableOrUnknown(data['minutos']!, _minutosMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_minutosMeta);
+    }
+    return context;
+  }
+
+  @override
+  Set<GeneratedColumn> get $primaryKey => {id};
+  @override
+  UsoGuardado map(Map<String, dynamic> data, {String? tablePrefix}) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return UsoGuardado(
+      id: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}id'],
+      )!,
+      dia: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}dia'],
+      )!,
+      paquete: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}paquete'],
+      )!,
+      minutos: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}minutos'],
+      )!,
+    );
+  }
+
+  @override
+  $UsosDiariosTable createAlias(String alias) {
+    return $UsosDiariosTable(attachedDatabase, alias);
+  }
+}
+
+class UsoGuardado extends DataClass implements Insertable<UsoGuardado> {
+  final int id;
+  final String dia;
+  final String paquete;
+  final int minutos;
+  const UsoGuardado({
+    required this.id,
+    required this.dia,
+    required this.paquete,
+    required this.minutos,
+  });
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    map['id'] = Variable<int>(id);
+    map['dia'] = Variable<String>(dia);
+    map['paquete'] = Variable<String>(paquete);
+    map['minutos'] = Variable<int>(minutos);
+    return map;
+  }
+
+  UsosDiariosCompanion toCompanion(bool nullToAbsent) {
+    return UsosDiariosCompanion(
+      id: Value(id),
+      dia: Value(dia),
+      paquete: Value(paquete),
+      minutos: Value(minutos),
+    );
+  }
+
+  factory UsoGuardado.fromJson(
+    Map<String, dynamic> json, {
+    ValueSerializer? serializer,
+  }) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return UsoGuardado(
+      id: serializer.fromJson<int>(json['id']),
+      dia: serializer.fromJson<String>(json['dia']),
+      paquete: serializer.fromJson<String>(json['paquete']),
+      minutos: serializer.fromJson<int>(json['minutos']),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'id': serializer.toJson<int>(id),
+      'dia': serializer.toJson<String>(dia),
+      'paquete': serializer.toJson<String>(paquete),
+      'minutos': serializer.toJson<int>(minutos),
+    };
+  }
+
+  UsoGuardado copyWith({int? id, String? dia, String? paquete, int? minutos}) =>
+      UsoGuardado(
+        id: id ?? this.id,
+        dia: dia ?? this.dia,
+        paquete: paquete ?? this.paquete,
+        minutos: minutos ?? this.minutos,
+      );
+  UsoGuardado copyWithCompanion(UsosDiariosCompanion data) {
+    return UsoGuardado(
+      id: data.id.present ? data.id.value : this.id,
+      dia: data.dia.present ? data.dia.value : this.dia,
+      paquete: data.paquete.present ? data.paquete.value : this.paquete,
+      minutos: data.minutos.present ? data.minutos.value : this.minutos,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('UsoGuardado(')
+          ..write('id: $id, ')
+          ..write('dia: $dia, ')
+          ..write('paquete: $paquete, ')
+          ..write('minutos: $minutos')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode => Object.hash(id, dia, paquete, minutos);
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is UsoGuardado &&
+          other.id == this.id &&
+          other.dia == this.dia &&
+          other.paquete == this.paquete &&
+          other.minutos == this.minutos);
+}
+
+class UsosDiariosCompanion extends UpdateCompanion<UsoGuardado> {
+  final Value<int> id;
+  final Value<String> dia;
+  final Value<String> paquete;
+  final Value<int> minutos;
+  const UsosDiariosCompanion({
+    this.id = const Value.absent(),
+    this.dia = const Value.absent(),
+    this.paquete = const Value.absent(),
+    this.minutos = const Value.absent(),
+  });
+  UsosDiariosCompanion.insert({
+    this.id = const Value.absent(),
+    required String dia,
+    required String paquete,
+    required int minutos,
+  }) : dia = Value(dia),
+       paquete = Value(paquete),
+       minutos = Value(minutos);
+  static Insertable<UsoGuardado> custom({
+    Expression<int>? id,
+    Expression<String>? dia,
+    Expression<String>? paquete,
+    Expression<int>? minutos,
+  }) {
+    return RawValuesInsertable({
+      if (id != null) 'id': id,
+      if (dia != null) 'dia': dia,
+      if (paquete != null) 'paquete': paquete,
+      if (minutos != null) 'minutos': minutos,
+    });
+  }
+
+  UsosDiariosCompanion copyWith({
+    Value<int>? id,
+    Value<String>? dia,
+    Value<String>? paquete,
+    Value<int>? minutos,
+  }) {
+    return UsosDiariosCompanion(
+      id: id ?? this.id,
+      dia: dia ?? this.dia,
+      paquete: paquete ?? this.paquete,
+      minutos: minutos ?? this.minutos,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (id.present) {
+      map['id'] = Variable<int>(id.value);
+    }
+    if (dia.present) {
+      map['dia'] = Variable<String>(dia.value);
+    }
+    if (paquete.present) {
+      map['paquete'] = Variable<String>(paquete.value);
+    }
+    if (minutos.present) {
+      map['minutos'] = Variable<int>(minutos.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('UsosDiariosCompanion(')
+          ..write('id: $id, ')
+          ..write('dia: $dia, ')
+          ..write('paquete: $paquete, ')
+          ..write('minutos: $minutos')
+          ..write(')'))
+        .toString();
+  }
+}
+
+class $AtajosTable extends Atajos with TableInfo<$AtajosTable, AtajoApp> {
+  @override
+  final GeneratedDatabase attachedDatabase;
+  final String? _alias;
+  $AtajosTable(this.attachedDatabase, [this._alias]);
+  static const VerificationMeta _idMeta = const VerificationMeta('id');
+  @override
+  late final GeneratedColumn<int> id = GeneratedColumn<int>(
+    'id',
+    aliasedName,
+    false,
+    hasAutoIncrement: true,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+    defaultConstraints: GeneratedColumn.constraintIsAlways(
+      'PRIMARY KEY AUTOINCREMENT',
+    ),
+  );
+  static const VerificationMeta _nombreMeta = const VerificationMeta('nombre');
+  @override
+  late final GeneratedColumn<String> nombre = GeneratedColumn<String>(
+    'nombre',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _destinoMeta = const VerificationMeta(
+    'destino',
+  );
+  @override
+  late final GeneratedColumn<String> destino = GeneratedColumn<String>(
+    'destino',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  @override
+  List<GeneratedColumn> get $columns => [id, nombre, destino];
+  @override
+  String get aliasedName => _alias ?? actualTableName;
+  @override
+  String get actualTableName => $name;
+  static const String $name = 'atajos';
+  @override
+  VerificationContext validateIntegrity(
+    Insertable<AtajoApp> instance, {
+    bool isInserting = false,
+  }) {
+    final context = VerificationContext();
+    final data = instance.toColumns(true);
+    if (data.containsKey('id')) {
+      context.handle(_idMeta, id.isAcceptableOrUnknown(data['id']!, _idMeta));
+    }
+    if (data.containsKey('nombre')) {
+      context.handle(
+        _nombreMeta,
+        nombre.isAcceptableOrUnknown(data['nombre']!, _nombreMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_nombreMeta);
+    }
+    if (data.containsKey('destino')) {
+      context.handle(
+        _destinoMeta,
+        destino.isAcceptableOrUnknown(data['destino']!, _destinoMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_destinoMeta);
+    }
+    return context;
+  }
+
+  @override
+  Set<GeneratedColumn> get $primaryKey => {id};
+  @override
+  AtajoApp map(Map<String, dynamic> data, {String? tablePrefix}) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return AtajoApp(
+      id: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}id'],
+      )!,
+      nombre: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}nombre'],
+      )!,
+      destino: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}destino'],
+      )!,
+    );
+  }
+
+  @override
+  $AtajosTable createAlias(String alias) {
+    return $AtajosTable(attachedDatabase, alias);
+  }
+}
+
+class AtajoApp extends DataClass implements Insertable<AtajoApp> {
+  final int id;
+  final String nombre;
+  final String destino;
+  const AtajoApp({
+    required this.id,
+    required this.nombre,
+    required this.destino,
+  });
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    map['id'] = Variable<int>(id);
+    map['nombre'] = Variable<String>(nombre);
+    map['destino'] = Variable<String>(destino);
+    return map;
+  }
+
+  AtajosCompanion toCompanion(bool nullToAbsent) {
+    return AtajosCompanion(
+      id: Value(id),
+      nombre: Value(nombre),
+      destino: Value(destino),
+    );
+  }
+
+  factory AtajoApp.fromJson(
+    Map<String, dynamic> json, {
+    ValueSerializer? serializer,
+  }) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return AtajoApp(
+      id: serializer.fromJson<int>(json['id']),
+      nombre: serializer.fromJson<String>(json['nombre']),
+      destino: serializer.fromJson<String>(json['destino']),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'id': serializer.toJson<int>(id),
+      'nombre': serializer.toJson<String>(nombre),
+      'destino': serializer.toJson<String>(destino),
+    };
+  }
+
+  AtajoApp copyWith({int? id, String? nombre, String? destino}) => AtajoApp(
+    id: id ?? this.id,
+    nombre: nombre ?? this.nombre,
+    destino: destino ?? this.destino,
+  );
+  AtajoApp copyWithCompanion(AtajosCompanion data) {
+    return AtajoApp(
+      id: data.id.present ? data.id.value : this.id,
+      nombre: data.nombre.present ? data.nombre.value : this.nombre,
+      destino: data.destino.present ? data.destino.value : this.destino,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('AtajoApp(')
+          ..write('id: $id, ')
+          ..write('nombre: $nombre, ')
+          ..write('destino: $destino')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode => Object.hash(id, nombre, destino);
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is AtajoApp &&
+          other.id == this.id &&
+          other.nombre == this.nombre &&
+          other.destino == this.destino);
+}
+
+class AtajosCompanion extends UpdateCompanion<AtajoApp> {
+  final Value<int> id;
+  final Value<String> nombre;
+  final Value<String> destino;
+  const AtajosCompanion({
+    this.id = const Value.absent(),
+    this.nombre = const Value.absent(),
+    this.destino = const Value.absent(),
+  });
+  AtajosCompanion.insert({
+    this.id = const Value.absent(),
+    required String nombre,
+    required String destino,
+  }) : nombre = Value(nombre),
+       destino = Value(destino);
+  static Insertable<AtajoApp> custom({
+    Expression<int>? id,
+    Expression<String>? nombre,
+    Expression<String>? destino,
+  }) {
+    return RawValuesInsertable({
+      if (id != null) 'id': id,
+      if (nombre != null) 'nombre': nombre,
+      if (destino != null) 'destino': destino,
+    });
+  }
+
+  AtajosCompanion copyWith({
+    Value<int>? id,
+    Value<String>? nombre,
+    Value<String>? destino,
+  }) {
+    return AtajosCompanion(
+      id: id ?? this.id,
+      nombre: nombre ?? this.nombre,
+      destino: destino ?? this.destino,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (id.present) {
+      map['id'] = Variable<int>(id.value);
+    }
+    if (nombre.present) {
+      map['nombre'] = Variable<String>(nombre.value);
+    }
+    if (destino.present) {
+      map['destino'] = Variable<String>(destino.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('AtajosCompanion(')
+          ..write('id: $id, ')
+          ..write('nombre: $nombre, ')
+          ..write('destino: $destino')
+          ..write(')'))
+        .toString();
+  }
+}
+
+class $MedicionesAlmacenTable extends MedicionesAlmacen
+    with TableInfo<$MedicionesAlmacenTable, MedicionAlmacen> {
+  @override
+  final GeneratedDatabase attachedDatabase;
+  final String? _alias;
+  $MedicionesAlmacenTable(this.attachedDatabase, [this._alias]);
+  static const VerificationMeta _idMeta = const VerificationMeta('id');
+  @override
+  late final GeneratedColumn<int> id = GeneratedColumn<int>(
+    'id',
+    aliasedName,
+    false,
+    hasAutoIncrement: true,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+    defaultConstraints: GeneratedColumn.constraintIsAlways(
+      'PRIMARY KEY AUTOINCREMENT',
+    ),
+  );
+  static const VerificationMeta _bytesLibresMeta = const VerificationMeta(
+    'bytesLibres',
+  );
+  @override
+  late final GeneratedColumn<int> bytesLibres = GeneratedColumn<int>(
+    'bytes_libres',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _fechaMeta = const VerificationMeta('fecha');
+  @override
+  late final GeneratedColumn<DateTime> fecha = GeneratedColumn<DateTime>(
+    'fecha',
+    aliasedName,
+    false,
+    type: DriftSqlType.dateTime,
+    requiredDuringInsert: true,
+  );
+  @override
+  List<GeneratedColumn> get $columns => [id, bytesLibres, fecha];
+  @override
+  String get aliasedName => _alias ?? actualTableName;
+  @override
+  String get actualTableName => $name;
+  static const String $name = 'mediciones_almacen';
+  @override
+  VerificationContext validateIntegrity(
+    Insertable<MedicionAlmacen> instance, {
+    bool isInserting = false,
+  }) {
+    final context = VerificationContext();
+    final data = instance.toColumns(true);
+    if (data.containsKey('id')) {
+      context.handle(_idMeta, id.isAcceptableOrUnknown(data['id']!, _idMeta));
+    }
+    if (data.containsKey('bytes_libres')) {
+      context.handle(
+        _bytesLibresMeta,
+        bytesLibres.isAcceptableOrUnknown(
+          data['bytes_libres']!,
+          _bytesLibresMeta,
+        ),
+      );
+    } else if (isInserting) {
+      context.missing(_bytesLibresMeta);
+    }
+    if (data.containsKey('fecha')) {
+      context.handle(
+        _fechaMeta,
+        fecha.isAcceptableOrUnknown(data['fecha']!, _fechaMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_fechaMeta);
+    }
+    return context;
+  }
+
+  @override
+  Set<GeneratedColumn> get $primaryKey => {id};
+  @override
+  MedicionAlmacen map(Map<String, dynamic> data, {String? tablePrefix}) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return MedicionAlmacen(
+      id: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}id'],
+      )!,
+      bytesLibres: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}bytes_libres'],
+      )!,
+      fecha: attachedDatabase.typeMapping.read(
+        DriftSqlType.dateTime,
+        data['${effectivePrefix}fecha'],
+      )!,
+    );
+  }
+
+  @override
+  $MedicionesAlmacenTable createAlias(String alias) {
+    return $MedicionesAlmacenTable(attachedDatabase, alias);
+  }
+}
+
+class MedicionAlmacen extends DataClass implements Insertable<MedicionAlmacen> {
+  final int id;
+  final int bytesLibres;
+  final DateTime fecha;
+  const MedicionAlmacen({
+    required this.id,
+    required this.bytesLibres,
+    required this.fecha,
+  });
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    map['id'] = Variable<int>(id);
+    map['bytes_libres'] = Variable<int>(bytesLibres);
+    map['fecha'] = Variable<DateTime>(fecha);
+    return map;
+  }
+
+  MedicionesAlmacenCompanion toCompanion(bool nullToAbsent) {
+    return MedicionesAlmacenCompanion(
+      id: Value(id),
+      bytesLibres: Value(bytesLibres),
+      fecha: Value(fecha),
+    );
+  }
+
+  factory MedicionAlmacen.fromJson(
+    Map<String, dynamic> json, {
+    ValueSerializer? serializer,
+  }) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return MedicionAlmacen(
+      id: serializer.fromJson<int>(json['id']),
+      bytesLibres: serializer.fromJson<int>(json['bytesLibres']),
+      fecha: serializer.fromJson<DateTime>(json['fecha']),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'id': serializer.toJson<int>(id),
+      'bytesLibres': serializer.toJson<int>(bytesLibres),
+      'fecha': serializer.toJson<DateTime>(fecha),
+    };
+  }
+
+  MedicionAlmacen copyWith({int? id, int? bytesLibres, DateTime? fecha}) =>
+      MedicionAlmacen(
+        id: id ?? this.id,
+        bytesLibres: bytesLibres ?? this.bytesLibres,
+        fecha: fecha ?? this.fecha,
+      );
+  MedicionAlmacen copyWithCompanion(MedicionesAlmacenCompanion data) {
+    return MedicionAlmacen(
+      id: data.id.present ? data.id.value : this.id,
+      bytesLibres: data.bytesLibres.present
+          ? data.bytesLibres.value
+          : this.bytesLibres,
+      fecha: data.fecha.present ? data.fecha.value : this.fecha,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('MedicionAlmacen(')
+          ..write('id: $id, ')
+          ..write('bytesLibres: $bytesLibres, ')
+          ..write('fecha: $fecha')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode => Object.hash(id, bytesLibres, fecha);
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is MedicionAlmacen &&
+          other.id == this.id &&
+          other.bytesLibres == this.bytesLibres &&
+          other.fecha == this.fecha);
+}
+
+class MedicionesAlmacenCompanion extends UpdateCompanion<MedicionAlmacen> {
+  final Value<int> id;
+  final Value<int> bytesLibres;
+  final Value<DateTime> fecha;
+  const MedicionesAlmacenCompanion({
+    this.id = const Value.absent(),
+    this.bytesLibres = const Value.absent(),
+    this.fecha = const Value.absent(),
+  });
+  MedicionesAlmacenCompanion.insert({
+    this.id = const Value.absent(),
+    required int bytesLibres,
+    required DateTime fecha,
+  }) : bytesLibres = Value(bytesLibres),
+       fecha = Value(fecha);
+  static Insertable<MedicionAlmacen> custom({
+    Expression<int>? id,
+    Expression<int>? bytesLibres,
+    Expression<DateTime>? fecha,
+  }) {
+    return RawValuesInsertable({
+      if (id != null) 'id': id,
+      if (bytesLibres != null) 'bytes_libres': bytesLibres,
+      if (fecha != null) 'fecha': fecha,
+    });
+  }
+
+  MedicionesAlmacenCompanion copyWith({
+    Value<int>? id,
+    Value<int>? bytesLibres,
+    Value<DateTime>? fecha,
+  }) {
+    return MedicionesAlmacenCompanion(
+      id: id ?? this.id,
+      bytesLibres: bytesLibres ?? this.bytesLibres,
+      fecha: fecha ?? this.fecha,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (id.present) {
+      map['id'] = Variable<int>(id.value);
+    }
+    if (bytesLibres.present) {
+      map['bytes_libres'] = Variable<int>(bytesLibres.value);
+    }
+    if (fecha.present) {
+      map['fecha'] = Variable<DateTime>(fecha.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('MedicionesAlmacenCompanion(')
+          ..write('id: $id, ')
+          ..write('bytesLibres: $bytesLibres, ')
+          ..write('fecha: $fecha')
+          ..write(')'))
+        .toString();
+  }
+}
+
 abstract class _$BaseDatos extends GeneratedDatabase {
   _$BaseDatos(QueryExecutor e) : super(e);
   $BaseDatosManager get managers => $BaseDatosManager(this);
@@ -5868,6 +8348,16 @@ abstract class _$BaseDatos extends GeneratedDatabase {
     this,
   );
   late final $EnlacesTable enlaces = $EnlacesTable(this);
+  late final $BovedaTable boveda = $BovedaTable(this);
+  late final $SemillasTotpTable semillasTotp = $SemillasTotpTable(this);
+  late final $AnimosTable animos = $AnimosTable(this);
+  late final $EditorialTable editorial = $EditorialTable(this);
+  late final $EmergenciasTable emergencias = $EmergenciasTable(this);
+  late final $PortapapelesTable portapapeles = $PortapapelesTable(this);
+  late final $UsosDiariosTable usosDiarios = $UsosDiariosTable(this);
+  late final $AtajosTable atajos = $AtajosTable(this);
+  late final $MedicionesAlmacenTable medicionesAlmacen =
+      $MedicionesAlmacenTable(this);
   @override
   Iterable<TableInfo<Table, Object?>> get allTables =>
       allSchemaEntities.whereType<TableInfo<Table, Object?>>();
@@ -5889,6 +8379,15 @@ abstract class _$BaseDatos extends GeneratedDatabase {
     borradoresTexto,
     tarjetasEstudio,
     enlaces,
+    boveda,
+    semillasTotp,
+    animos,
+    editorial,
+    emergencias,
+    portapapeles,
+    usosDiarios,
+    atajos,
+    medicionesAlmacen,
   ];
 }
 
@@ -9162,6 +11661,1563 @@ typedef $$EnlacesTableProcessedTableManager =
       EnlaceGuardado,
       PrefetchHooks Function()
     >;
+typedef $$BovedaTableCreateCompanionBuilder = BovedaCompanion Function({
+  Value<int> id,
+  required String nombre,
+  required String secretoCifrado,
+  required DateTime creada,
+});
+typedef $$BovedaTableUpdateCompanionBuilder = BovedaCompanion Function({
+  Value<int> id,
+  Value<String> nombre,
+  Value<String> secretoCifrado,
+  Value<DateTime> creada,
+});
+
+class $$BovedaTableFilterComposer extends Composer<_$BaseDatos, $BovedaTable> {
+  $$BovedaTableFilterComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnFilters<int> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get nombre => $composableBuilder(
+    column: $table.nombre,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get secretoCifrado => $composableBuilder(
+    column: $table.secretoCifrado,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<DateTime> get creada => $composableBuilder(
+    column: $table.creada,
+    builder: (column) => ColumnFilters(column),
+  );
+}
+
+class $$BovedaTableOrderingComposer
+    extends Composer<_$BaseDatos, $BovedaTable> {
+  $$BovedaTableOrderingComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnOrderings<int> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get nombre => $composableBuilder(
+    column: $table.nombre,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get secretoCifrado => $composableBuilder(
+    column: $table.secretoCifrado,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<DateTime> get creada => $composableBuilder(
+    column: $table.creada,
+    builder: (column) => ColumnOrderings(column),
+  );
+}
+
+class $$BovedaTableAnnotationComposer
+    extends Composer<_$BaseDatos, $BovedaTable> {
+  $$BovedaTableAnnotationComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  GeneratedColumn<int> get id =>
+      $composableBuilder(column: $table.id, builder: (column) => column);
+
+  GeneratedColumn<String> get nombre =>
+      $composableBuilder(column: $table.nombre, builder: (column) => column);
+
+  GeneratedColumn<String> get secretoCifrado => $composableBuilder(
+    column: $table.secretoCifrado,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<DateTime> get creada =>
+      $composableBuilder(column: $table.creada, builder: (column) => column);
+}
+
+class $$BovedaTableTableManager
+    extends
+        RootTableManager<
+          _$BaseDatos,
+          $BovedaTable,
+          SecretoBoveda,
+          $$BovedaTableFilterComposer,
+          $$BovedaTableOrderingComposer,
+          $$BovedaTableAnnotationComposer,
+          $$BovedaTableCreateCompanionBuilder,
+          $$BovedaTableUpdateCompanionBuilder,
+          (
+            SecretoBoveda,
+            BaseReferences<_$BaseDatos, $BovedaTable, SecretoBoveda>,
+          ),
+          SecretoBoveda,
+          PrefetchHooks Function()
+        > {
+  $$BovedaTableTableManager(_$BaseDatos db, $BovedaTable table)
+    : super(
+        TableManagerState(
+          db: db,
+          table: table,
+          createFilteringComposer: () =>
+              $$BovedaTableFilterComposer($db: db, $table: table),
+          createOrderingComposer: () =>
+              $$BovedaTableOrderingComposer($db: db, $table: table),
+          createComputedFieldComposer: () =>
+              $$BovedaTableAnnotationComposer($db: db, $table: table),
+          updateCompanionCallback:
+              ({
+                Value<int> id = const Value.absent(),
+                Value<String> nombre = const Value.absent(),
+                Value<String> secretoCifrado = const Value.absent(),
+                Value<DateTime> creada = const Value.absent(),
+              }) => BovedaCompanion(
+                id: id,
+                nombre: nombre,
+                secretoCifrado: secretoCifrado,
+                creada: creada,
+              ),
+          createCompanionCallback:
+              ({
+                Value<int> id = const Value.absent(),
+                required String nombre,
+                required String secretoCifrado,
+                required DateTime creada,
+              }) => BovedaCompanion.insert(
+                id: id,
+                nombre: nombre,
+                secretoCifrado: secretoCifrado,
+                creada: creada,
+              ),
+          withReferenceMapper: (p0) => p0
+              .map(
+                (e) => (
+                  e.readTable<$BovedaTable, SecretoBoveda>(table),
+                  BaseReferences<_$BaseDatos, $BovedaTable, SecretoBoveda>(
+                    db,
+                    table,
+                    e,
+                  ),
+                ),
+              )
+              .toList(),
+          prefetchHooksCallback: null,
+        ),
+      );
+}
+
+typedef $$BovedaTableProcessedTableManager =
+    ProcessedTableManager<
+      _$BaseDatos,
+      $BovedaTable,
+      SecretoBoveda,
+      $$BovedaTableFilterComposer,
+      $$BovedaTableOrderingComposer,
+      $$BovedaTableAnnotationComposer,
+      $$BovedaTableCreateCompanionBuilder,
+      $$BovedaTableUpdateCompanionBuilder,
+      (SecretoBoveda, BaseReferences<_$BaseDatos, $BovedaTable, SecretoBoveda>),
+      SecretoBoveda,
+      PrefetchHooks Function()
+    >;
+typedef $$SemillasTotpTableCreateCompanionBuilder =
+    SemillasTotpCompanion Function({
+      Value<int> id,
+      required String nombre,
+      required String secretoCifrado,
+      required DateTime creada,
+    });
+typedef $$SemillasTotpTableUpdateCompanionBuilder =
+    SemillasTotpCompanion Function({
+      Value<int> id,
+      Value<String> nombre,
+      Value<String> secretoCifrado,
+      Value<DateTime> creada,
+    });
+
+class $$SemillasTotpTableFilterComposer
+    extends Composer<_$BaseDatos, $SemillasTotpTable> {
+  $$SemillasTotpTableFilterComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnFilters<int> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get nombre => $composableBuilder(
+    column: $table.nombre,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get secretoCifrado => $composableBuilder(
+    column: $table.secretoCifrado,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<DateTime> get creada => $composableBuilder(
+    column: $table.creada,
+    builder: (column) => ColumnFilters(column),
+  );
+}
+
+class $$SemillasTotpTableOrderingComposer
+    extends Composer<_$BaseDatos, $SemillasTotpTable> {
+  $$SemillasTotpTableOrderingComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnOrderings<int> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get nombre => $composableBuilder(
+    column: $table.nombre,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get secretoCifrado => $composableBuilder(
+    column: $table.secretoCifrado,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<DateTime> get creada => $composableBuilder(
+    column: $table.creada,
+    builder: (column) => ColumnOrderings(column),
+  );
+}
+
+class $$SemillasTotpTableAnnotationComposer
+    extends Composer<_$BaseDatos, $SemillasTotpTable> {
+  $$SemillasTotpTableAnnotationComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  GeneratedColumn<int> get id =>
+      $composableBuilder(column: $table.id, builder: (column) => column);
+
+  GeneratedColumn<String> get nombre =>
+      $composableBuilder(column: $table.nombre, builder: (column) => column);
+
+  GeneratedColumn<String> get secretoCifrado => $composableBuilder(
+    column: $table.secretoCifrado,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<DateTime> get creada =>
+      $composableBuilder(column: $table.creada, builder: (column) => column);
+}
+
+class $$SemillasTotpTableTableManager
+    extends
+        RootTableManager<
+          _$BaseDatos,
+          $SemillasTotpTable,
+          SemillaTotp,
+          $$SemillasTotpTableFilterComposer,
+          $$SemillasTotpTableOrderingComposer,
+          $$SemillasTotpTableAnnotationComposer,
+          $$SemillasTotpTableCreateCompanionBuilder,
+          $$SemillasTotpTableUpdateCompanionBuilder,
+          (
+            SemillaTotp,
+            BaseReferences<_$BaseDatos, $SemillasTotpTable, SemillaTotp>,
+          ),
+          SemillaTotp,
+          PrefetchHooks Function()
+        > {
+  $$SemillasTotpTableTableManager(_$BaseDatos db, $SemillasTotpTable table)
+    : super(
+        TableManagerState(
+          db: db,
+          table: table,
+          createFilteringComposer: () =>
+              $$SemillasTotpTableFilterComposer($db: db, $table: table),
+          createOrderingComposer: () =>
+              $$SemillasTotpTableOrderingComposer($db: db, $table: table),
+          createComputedFieldComposer: () =>
+              $$SemillasTotpTableAnnotationComposer($db: db, $table: table),
+          updateCompanionCallback:
+              ({
+                Value<int> id = const Value.absent(),
+                Value<String> nombre = const Value.absent(),
+                Value<String> secretoCifrado = const Value.absent(),
+                Value<DateTime> creada = const Value.absent(),
+              }) => SemillasTotpCompanion(
+                id: id,
+                nombre: nombre,
+                secretoCifrado: secretoCifrado,
+                creada: creada,
+              ),
+          createCompanionCallback:
+              ({
+                Value<int> id = const Value.absent(),
+                required String nombre,
+                required String secretoCifrado,
+                required DateTime creada,
+              }) => SemillasTotpCompanion.insert(
+                id: id,
+                nombre: nombre,
+                secretoCifrado: secretoCifrado,
+                creada: creada,
+              ),
+          withReferenceMapper: (p0) => p0
+              .map(
+                (e) => (
+                  e.readTable<$SemillasTotpTable, SemillaTotp>(table),
+                  BaseReferences<_$BaseDatos, $SemillasTotpTable, SemillaTotp>(
+                    db,
+                    table,
+                    e,
+                  ),
+                ),
+              )
+              .toList(),
+          prefetchHooksCallback: null,
+        ),
+      );
+}
+
+typedef $$SemillasTotpTableProcessedTableManager =
+    ProcessedTableManager<
+      _$BaseDatos,
+      $SemillasTotpTable,
+      SemillaTotp,
+      $$SemillasTotpTableFilterComposer,
+      $$SemillasTotpTableOrderingComposer,
+      $$SemillasTotpTableAnnotationComposer,
+      $$SemillasTotpTableCreateCompanionBuilder,
+      $$SemillasTotpTableUpdateCompanionBuilder,
+      (
+        SemillaTotp,
+        BaseReferences<_$BaseDatos, $SemillasTotpTable, SemillaTotp>,
+      ),
+      SemillaTotp,
+      PrefetchHooks Function()
+    >;
+typedef $$AnimosTableCreateCompanionBuilder = AnimosCompanion Function({
+  Value<int> id,
+  required int valor,
+  Value<String?> nota,
+  required DateTime fecha,
+});
+typedef $$AnimosTableUpdateCompanionBuilder = AnimosCompanion Function({
+  Value<int> id,
+  Value<int> valor,
+  Value<String?> nota,
+  Value<DateTime> fecha,
+});
+
+class $$AnimosTableFilterComposer extends Composer<_$BaseDatos, $AnimosTable> {
+  $$AnimosTableFilterComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnFilters<int> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get valor => $composableBuilder(
+    column: $table.valor,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get nota => $composableBuilder(
+    column: $table.nota,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<DateTime> get fecha => $composableBuilder(
+    column: $table.fecha,
+    builder: (column) => ColumnFilters(column),
+  );
+}
+
+class $$AnimosTableOrderingComposer
+    extends Composer<_$BaseDatos, $AnimosTable> {
+  $$AnimosTableOrderingComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnOrderings<int> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get valor => $composableBuilder(
+    column: $table.valor,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get nota => $composableBuilder(
+    column: $table.nota,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<DateTime> get fecha => $composableBuilder(
+    column: $table.fecha,
+    builder: (column) => ColumnOrderings(column),
+  );
+}
+
+class $$AnimosTableAnnotationComposer
+    extends Composer<_$BaseDatos, $AnimosTable> {
+  $$AnimosTableAnnotationComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  GeneratedColumn<int> get id =>
+      $composableBuilder(column: $table.id, builder: (column) => column);
+
+  GeneratedColumn<int> get valor =>
+      $composableBuilder(column: $table.valor, builder: (column) => column);
+
+  GeneratedColumn<String> get nota =>
+      $composableBuilder(column: $table.nota, builder: (column) => column);
+
+  GeneratedColumn<DateTime> get fecha =>
+      $composableBuilder(column: $table.fecha, builder: (column) => column);
+}
+
+class $$AnimosTableTableManager
+    extends
+        RootTableManager<
+          _$BaseDatos,
+          $AnimosTable,
+          Animo,
+          $$AnimosTableFilterComposer,
+          $$AnimosTableOrderingComposer,
+          $$AnimosTableAnnotationComposer,
+          $$AnimosTableCreateCompanionBuilder,
+          $$AnimosTableUpdateCompanionBuilder,
+          (Animo, BaseReferences<_$BaseDatos, $AnimosTable, Animo>),
+          Animo,
+          PrefetchHooks Function()
+        > {
+  $$AnimosTableTableManager(_$BaseDatos db, $AnimosTable table)
+    : super(
+        TableManagerState(
+          db: db,
+          table: table,
+          createFilteringComposer: () =>
+              $$AnimosTableFilterComposer($db: db, $table: table),
+          createOrderingComposer: () =>
+              $$AnimosTableOrderingComposer($db: db, $table: table),
+          createComputedFieldComposer: () =>
+              $$AnimosTableAnnotationComposer($db: db, $table: table),
+          updateCompanionCallback: ({
+            Value<int> id = const Value.absent(),
+            Value<int> valor = const Value.absent(),
+            Value<String?> nota = const Value.absent(),
+            Value<DateTime> fecha = const Value.absent(),
+          }) => AnimosCompanion(id: id, valor: valor, nota: nota, fecha: fecha),
+          createCompanionCallback:
+              ({
+                Value<int> id = const Value.absent(),
+                required int valor,
+                Value<String?> nota = const Value.absent(),
+                required DateTime fecha,
+              }) => AnimosCompanion.insert(
+                id: id,
+                valor: valor,
+                nota: nota,
+                fecha: fecha,
+              ),
+          withReferenceMapper: (p0) => p0
+              .map(
+                (e) => (
+                  e.readTable<$AnimosTable, Animo>(table),
+                  BaseReferences<_$BaseDatos, $AnimosTable, Animo>(
+                    db,
+                    table,
+                    e,
+                  ),
+                ),
+              )
+              .toList(),
+          prefetchHooksCallback: null,
+        ),
+      );
+}
+
+typedef $$AnimosTableProcessedTableManager =
+    ProcessedTableManager<
+      _$BaseDatos,
+      $AnimosTable,
+      Animo,
+      $$AnimosTableFilterComposer,
+      $$AnimosTableOrderingComposer,
+      $$AnimosTableAnnotationComposer,
+      $$AnimosTableCreateCompanionBuilder,
+      $$AnimosTableUpdateCompanionBuilder,
+      (Animo, BaseReferences<_$BaseDatos, $AnimosTable, Animo>),
+      Animo,
+      PrefetchHooks Function()
+    >;
+typedef $$EditorialTableCreateCompanionBuilder = EditorialCompanion Function({
+  Value<int> id,
+  required String titulo,
+  required String guion,
+  required DateTime fecha,
+});
+typedef $$EditorialTableUpdateCompanionBuilder = EditorialCompanion Function({
+  Value<int> id,
+  Value<String> titulo,
+  Value<String> guion,
+  Value<DateTime> fecha,
+});
+
+class $$EditorialTableFilterComposer
+    extends Composer<_$BaseDatos, $EditorialTable> {
+  $$EditorialTableFilterComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnFilters<int> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get titulo => $composableBuilder(
+    column: $table.titulo,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get guion => $composableBuilder(
+    column: $table.guion,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<DateTime> get fecha => $composableBuilder(
+    column: $table.fecha,
+    builder: (column) => ColumnFilters(column),
+  );
+}
+
+class $$EditorialTableOrderingComposer
+    extends Composer<_$BaseDatos, $EditorialTable> {
+  $$EditorialTableOrderingComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnOrderings<int> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get titulo => $composableBuilder(
+    column: $table.titulo,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get guion => $composableBuilder(
+    column: $table.guion,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<DateTime> get fecha => $composableBuilder(
+    column: $table.fecha,
+    builder: (column) => ColumnOrderings(column),
+  );
+}
+
+class $$EditorialTableAnnotationComposer
+    extends Composer<_$BaseDatos, $EditorialTable> {
+  $$EditorialTableAnnotationComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  GeneratedColumn<int> get id =>
+      $composableBuilder(column: $table.id, builder: (column) => column);
+
+  GeneratedColumn<String> get titulo =>
+      $composableBuilder(column: $table.titulo, builder: (column) => column);
+
+  GeneratedColumn<String> get guion =>
+      $composableBuilder(column: $table.guion, builder: (column) => column);
+
+  GeneratedColumn<DateTime> get fecha =>
+      $composableBuilder(column: $table.fecha, builder: (column) => column);
+}
+
+class $$EditorialTableTableManager
+    extends
+        RootTableManager<
+          _$BaseDatos,
+          $EditorialTable,
+          PiezaEditorial,
+          $$EditorialTableFilterComposer,
+          $$EditorialTableOrderingComposer,
+          $$EditorialTableAnnotationComposer,
+          $$EditorialTableCreateCompanionBuilder,
+          $$EditorialTableUpdateCompanionBuilder,
+          (
+            PiezaEditorial,
+            BaseReferences<_$BaseDatos, $EditorialTable, PiezaEditorial>,
+          ),
+          PiezaEditorial,
+          PrefetchHooks Function()
+        > {
+  $$EditorialTableTableManager(_$BaseDatos db, $EditorialTable table)
+    : super(
+        TableManagerState(
+          db: db,
+          table: table,
+          createFilteringComposer: () =>
+              $$EditorialTableFilterComposer($db: db, $table: table),
+          createOrderingComposer: () =>
+              $$EditorialTableOrderingComposer($db: db, $table: table),
+          createComputedFieldComposer: () =>
+              $$EditorialTableAnnotationComposer($db: db, $table: table),
+          updateCompanionCallback:
+              ({
+                Value<int> id = const Value.absent(),
+                Value<String> titulo = const Value.absent(),
+                Value<String> guion = const Value.absent(),
+                Value<DateTime> fecha = const Value.absent(),
+              }) => EditorialCompanion(
+                id: id,
+                titulo: titulo,
+                guion: guion,
+                fecha: fecha,
+              ),
+          createCompanionCallback:
+              ({
+                Value<int> id = const Value.absent(),
+                required String titulo,
+                required String guion,
+                required DateTime fecha,
+              }) => EditorialCompanion.insert(
+                id: id,
+                titulo: titulo,
+                guion: guion,
+                fecha: fecha,
+              ),
+          withReferenceMapper: (p0) => p0
+              .map(
+                (e) => (
+                  e.readTable<$EditorialTable, PiezaEditorial>(table),
+                  BaseReferences<_$BaseDatos, $EditorialTable, PiezaEditorial>(
+                    db,
+                    table,
+                    e,
+                  ),
+                ),
+              )
+              .toList(),
+          prefetchHooksCallback: null,
+        ),
+      );
+}
+
+typedef $$EditorialTableProcessedTableManager =
+    ProcessedTableManager<
+      _$BaseDatos,
+      $EditorialTable,
+      PiezaEditorial,
+      $$EditorialTableFilterComposer,
+      $$EditorialTableOrderingComposer,
+      $$EditorialTableAnnotationComposer,
+      $$EditorialTableCreateCompanionBuilder,
+      $$EditorialTableUpdateCompanionBuilder,
+      (
+        PiezaEditorial,
+        BaseReferences<_$BaseDatos, $EditorialTable, PiezaEditorial>,
+      ),
+      PiezaEditorial,
+      PrefetchHooks Function()
+    >;
+typedef $$EmergenciasTableCreateCompanionBuilder =
+    EmergenciasCompanion Function({
+      Value<int> id,
+      required String nombre,
+      required String telefono,
+    });
+typedef $$EmergenciasTableUpdateCompanionBuilder =
+    EmergenciasCompanion Function({
+      Value<int> id,
+      Value<String> nombre,
+      Value<String> telefono,
+    });
+
+class $$EmergenciasTableFilterComposer
+    extends Composer<_$BaseDatos, $EmergenciasTable> {
+  $$EmergenciasTableFilterComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnFilters<int> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get nombre => $composableBuilder(
+    column: $table.nombre,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get telefono => $composableBuilder(
+    column: $table.telefono,
+    builder: (column) => ColumnFilters(column),
+  );
+}
+
+class $$EmergenciasTableOrderingComposer
+    extends Composer<_$BaseDatos, $EmergenciasTable> {
+  $$EmergenciasTableOrderingComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnOrderings<int> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get nombre => $composableBuilder(
+    column: $table.nombre,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get telefono => $composableBuilder(
+    column: $table.telefono,
+    builder: (column) => ColumnOrderings(column),
+  );
+}
+
+class $$EmergenciasTableAnnotationComposer
+    extends Composer<_$BaseDatos, $EmergenciasTable> {
+  $$EmergenciasTableAnnotationComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  GeneratedColumn<int> get id =>
+      $composableBuilder(column: $table.id, builder: (column) => column);
+
+  GeneratedColumn<String> get nombre =>
+      $composableBuilder(column: $table.nombre, builder: (column) => column);
+
+  GeneratedColumn<String> get telefono =>
+      $composableBuilder(column: $table.telefono, builder: (column) => column);
+}
+
+class $$EmergenciasTableTableManager
+    extends
+        RootTableManager<
+          _$BaseDatos,
+          $EmergenciasTable,
+          ContactoEmergencia,
+          $$EmergenciasTableFilterComposer,
+          $$EmergenciasTableOrderingComposer,
+          $$EmergenciasTableAnnotationComposer,
+          $$EmergenciasTableCreateCompanionBuilder,
+          $$EmergenciasTableUpdateCompanionBuilder,
+          (
+            ContactoEmergencia,
+            BaseReferences<_$BaseDatos, $EmergenciasTable, ContactoEmergencia>,
+          ),
+          ContactoEmergencia,
+          PrefetchHooks Function()
+        > {
+  $$EmergenciasTableTableManager(_$BaseDatos db, $EmergenciasTable table)
+    : super(
+        TableManagerState(
+          db: db,
+          table: table,
+          createFilteringComposer: () =>
+              $$EmergenciasTableFilterComposer($db: db, $table: table),
+          createOrderingComposer: () =>
+              $$EmergenciasTableOrderingComposer($db: db, $table: table),
+          createComputedFieldComposer: () =>
+              $$EmergenciasTableAnnotationComposer($db: db, $table: table),
+          updateCompanionCallback:
+              ({
+                Value<int> id = const Value.absent(),
+                Value<String> nombre = const Value.absent(),
+                Value<String> telefono = const Value.absent(),
+              }) => EmergenciasCompanion(
+                id: id,
+                nombre: nombre,
+                telefono: telefono,
+              ),
+          createCompanionCallback:
+              ({
+                Value<int> id = const Value.absent(),
+                required String nombre,
+                required String telefono,
+              }) => EmergenciasCompanion.insert(
+                id: id,
+                nombre: nombre,
+                telefono: telefono,
+              ),
+          withReferenceMapper: (p0) => p0
+              .map(
+                (e) => (
+                  e.readTable<$EmergenciasTable, ContactoEmergencia>(table),
+                  BaseReferences<
+                    _$BaseDatos,
+                    $EmergenciasTable,
+                    ContactoEmergencia
+                  >(db, table, e),
+                ),
+              )
+              .toList(),
+          prefetchHooksCallback: null,
+        ),
+      );
+}
+
+typedef $$EmergenciasTableProcessedTableManager =
+    ProcessedTableManager<
+      _$BaseDatos,
+      $EmergenciasTable,
+      ContactoEmergencia,
+      $$EmergenciasTableFilterComposer,
+      $$EmergenciasTableOrderingComposer,
+      $$EmergenciasTableAnnotationComposer,
+      $$EmergenciasTableCreateCompanionBuilder,
+      $$EmergenciasTableUpdateCompanionBuilder,
+      (
+        ContactoEmergencia,
+        BaseReferences<_$BaseDatos, $EmergenciasTable, ContactoEmergencia>,
+      ),
+      ContactoEmergencia,
+      PrefetchHooks Function()
+    >;
+typedef $$PortapapelesTableCreateCompanionBuilder =
+    PortapapelesCompanion Function({
+      Value<int> id,
+      required String texto,
+      required DateTime fecha,
+    });
+typedef $$PortapapelesTableUpdateCompanionBuilder =
+    PortapapelesCompanion Function({
+      Value<int> id,
+      Value<String> texto,
+      Value<DateTime> fecha,
+    });
+
+class $$PortapapelesTableFilterComposer
+    extends Composer<_$BaseDatos, $PortapapelesTable> {
+  $$PortapapelesTableFilterComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnFilters<int> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get texto => $composableBuilder(
+    column: $table.texto,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<DateTime> get fecha => $composableBuilder(
+    column: $table.fecha,
+    builder: (column) => ColumnFilters(column),
+  );
+}
+
+class $$PortapapelesTableOrderingComposer
+    extends Composer<_$BaseDatos, $PortapapelesTable> {
+  $$PortapapelesTableOrderingComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnOrderings<int> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get texto => $composableBuilder(
+    column: $table.texto,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<DateTime> get fecha => $composableBuilder(
+    column: $table.fecha,
+    builder: (column) => ColumnOrderings(column),
+  );
+}
+
+class $$PortapapelesTableAnnotationComposer
+    extends Composer<_$BaseDatos, $PortapapelesTable> {
+  $$PortapapelesTableAnnotationComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  GeneratedColumn<int> get id =>
+      $composableBuilder(column: $table.id, builder: (column) => column);
+
+  GeneratedColumn<String> get texto =>
+      $composableBuilder(column: $table.texto, builder: (column) => column);
+
+  GeneratedColumn<DateTime> get fecha =>
+      $composableBuilder(column: $table.fecha, builder: (column) => column);
+}
+
+class $$PortapapelesTableTableManager
+    extends
+        RootTableManager<
+          _$BaseDatos,
+          $PortapapelesTable,
+          RecortePortapapeles,
+          $$PortapapelesTableFilterComposer,
+          $$PortapapelesTableOrderingComposer,
+          $$PortapapelesTableAnnotationComposer,
+          $$PortapapelesTableCreateCompanionBuilder,
+          $$PortapapelesTableUpdateCompanionBuilder,
+          (
+            RecortePortapapeles,
+            BaseReferences<
+              _$BaseDatos,
+              $PortapapelesTable,
+              RecortePortapapeles
+            >,
+          ),
+          RecortePortapapeles,
+          PrefetchHooks Function()
+        > {
+  $$PortapapelesTableTableManager(_$BaseDatos db, $PortapapelesTable table)
+    : super(
+        TableManagerState(
+          db: db,
+          table: table,
+          createFilteringComposer: () =>
+              $$PortapapelesTableFilterComposer($db: db, $table: table),
+          createOrderingComposer: () =>
+              $$PortapapelesTableOrderingComposer($db: db, $table: table),
+          createComputedFieldComposer: () =>
+              $$PortapapelesTableAnnotationComposer($db: db, $table: table),
+          updateCompanionCallback: ({
+            Value<int> id = const Value.absent(),
+            Value<String> texto = const Value.absent(),
+            Value<DateTime> fecha = const Value.absent(),
+          }) => PortapapelesCompanion(id: id, texto: texto, fecha: fecha),
+          createCompanionCallback:
+              ({
+                Value<int> id = const Value.absent(),
+                required String texto,
+                required DateTime fecha,
+              }) => PortapapelesCompanion.insert(
+                id: id,
+                texto: texto,
+                fecha: fecha,
+              ),
+          withReferenceMapper: (p0) => p0
+              .map(
+                (e) => (
+                  e.readTable<$PortapapelesTable, RecortePortapapeles>(table),
+                  BaseReferences<
+                    _$BaseDatos,
+                    $PortapapelesTable,
+                    RecortePortapapeles
+                  >(db, table, e),
+                ),
+              )
+              .toList(),
+          prefetchHooksCallback: null,
+        ),
+      );
+}
+
+typedef $$PortapapelesTableProcessedTableManager =
+    ProcessedTableManager<
+      _$BaseDatos,
+      $PortapapelesTable,
+      RecortePortapapeles,
+      $$PortapapelesTableFilterComposer,
+      $$PortapapelesTableOrderingComposer,
+      $$PortapapelesTableAnnotationComposer,
+      $$PortapapelesTableCreateCompanionBuilder,
+      $$PortapapelesTableUpdateCompanionBuilder,
+      (
+        RecortePortapapeles,
+        BaseReferences<_$BaseDatos, $PortapapelesTable, RecortePortapapeles>,
+      ),
+      RecortePortapapeles,
+      PrefetchHooks Function()
+    >;
+typedef $$UsosDiariosTableCreateCompanionBuilder =
+    UsosDiariosCompanion Function({
+      Value<int> id,
+      required String dia,
+      required String paquete,
+      required int minutos,
+    });
+typedef $$UsosDiariosTableUpdateCompanionBuilder =
+    UsosDiariosCompanion Function({
+      Value<int> id,
+      Value<String> dia,
+      Value<String> paquete,
+      Value<int> minutos,
+    });
+
+class $$UsosDiariosTableFilterComposer
+    extends Composer<_$BaseDatos, $UsosDiariosTable> {
+  $$UsosDiariosTableFilterComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnFilters<int> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get dia => $composableBuilder(
+    column: $table.dia,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get paquete => $composableBuilder(
+    column: $table.paquete,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get minutos => $composableBuilder(
+    column: $table.minutos,
+    builder: (column) => ColumnFilters(column),
+  );
+}
+
+class $$UsosDiariosTableOrderingComposer
+    extends Composer<_$BaseDatos, $UsosDiariosTable> {
+  $$UsosDiariosTableOrderingComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnOrderings<int> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get dia => $composableBuilder(
+    column: $table.dia,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get paquete => $composableBuilder(
+    column: $table.paquete,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get minutos => $composableBuilder(
+    column: $table.minutos,
+    builder: (column) => ColumnOrderings(column),
+  );
+}
+
+class $$UsosDiariosTableAnnotationComposer
+    extends Composer<_$BaseDatos, $UsosDiariosTable> {
+  $$UsosDiariosTableAnnotationComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  GeneratedColumn<int> get id =>
+      $composableBuilder(column: $table.id, builder: (column) => column);
+
+  GeneratedColumn<String> get dia =>
+      $composableBuilder(column: $table.dia, builder: (column) => column);
+
+  GeneratedColumn<String> get paquete =>
+      $composableBuilder(column: $table.paquete, builder: (column) => column);
+
+  GeneratedColumn<int> get minutos =>
+      $composableBuilder(column: $table.minutos, builder: (column) => column);
+}
+
+class $$UsosDiariosTableTableManager
+    extends
+        RootTableManager<
+          _$BaseDatos,
+          $UsosDiariosTable,
+          UsoGuardado,
+          $$UsosDiariosTableFilterComposer,
+          $$UsosDiariosTableOrderingComposer,
+          $$UsosDiariosTableAnnotationComposer,
+          $$UsosDiariosTableCreateCompanionBuilder,
+          $$UsosDiariosTableUpdateCompanionBuilder,
+          (
+            UsoGuardado,
+            BaseReferences<_$BaseDatos, $UsosDiariosTable, UsoGuardado>,
+          ),
+          UsoGuardado,
+          PrefetchHooks Function()
+        > {
+  $$UsosDiariosTableTableManager(_$BaseDatos db, $UsosDiariosTable table)
+    : super(
+        TableManagerState(
+          db: db,
+          table: table,
+          createFilteringComposer: () =>
+              $$UsosDiariosTableFilterComposer($db: db, $table: table),
+          createOrderingComposer: () =>
+              $$UsosDiariosTableOrderingComposer($db: db, $table: table),
+          createComputedFieldComposer: () =>
+              $$UsosDiariosTableAnnotationComposer($db: db, $table: table),
+          updateCompanionCallback:
+              ({
+                Value<int> id = const Value.absent(),
+                Value<String> dia = const Value.absent(),
+                Value<String> paquete = const Value.absent(),
+                Value<int> minutos = const Value.absent(),
+              }) => UsosDiariosCompanion(
+                id: id,
+                dia: dia,
+                paquete: paquete,
+                minutos: minutos,
+              ),
+          createCompanionCallback:
+              ({
+                Value<int> id = const Value.absent(),
+                required String dia,
+                required String paquete,
+                required int minutos,
+              }) => UsosDiariosCompanion.insert(
+                id: id,
+                dia: dia,
+                paquete: paquete,
+                minutos: minutos,
+              ),
+          withReferenceMapper: (p0) => p0
+              .map(
+                (e) => (
+                  e.readTable<$UsosDiariosTable, UsoGuardado>(table),
+                  BaseReferences<_$BaseDatos, $UsosDiariosTable, UsoGuardado>(
+                    db,
+                    table,
+                    e,
+                  ),
+                ),
+              )
+              .toList(),
+          prefetchHooksCallback: null,
+        ),
+      );
+}
+
+typedef $$UsosDiariosTableProcessedTableManager =
+    ProcessedTableManager<
+      _$BaseDatos,
+      $UsosDiariosTable,
+      UsoGuardado,
+      $$UsosDiariosTableFilterComposer,
+      $$UsosDiariosTableOrderingComposer,
+      $$UsosDiariosTableAnnotationComposer,
+      $$UsosDiariosTableCreateCompanionBuilder,
+      $$UsosDiariosTableUpdateCompanionBuilder,
+      (
+        UsoGuardado,
+        BaseReferences<_$BaseDatos, $UsosDiariosTable, UsoGuardado>,
+      ),
+      UsoGuardado,
+      PrefetchHooks Function()
+    >;
+typedef $$AtajosTableCreateCompanionBuilder = AtajosCompanion Function({
+  Value<int> id,
+  required String nombre,
+  required String destino,
+});
+typedef $$AtajosTableUpdateCompanionBuilder = AtajosCompanion Function({
+  Value<int> id,
+  Value<String> nombre,
+  Value<String> destino,
+});
+
+class $$AtajosTableFilterComposer extends Composer<_$BaseDatos, $AtajosTable> {
+  $$AtajosTableFilterComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnFilters<int> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get nombre => $composableBuilder(
+    column: $table.nombre,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get destino => $composableBuilder(
+    column: $table.destino,
+    builder: (column) => ColumnFilters(column),
+  );
+}
+
+class $$AtajosTableOrderingComposer
+    extends Composer<_$BaseDatos, $AtajosTable> {
+  $$AtajosTableOrderingComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnOrderings<int> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get nombre => $composableBuilder(
+    column: $table.nombre,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get destino => $composableBuilder(
+    column: $table.destino,
+    builder: (column) => ColumnOrderings(column),
+  );
+}
+
+class $$AtajosTableAnnotationComposer
+    extends Composer<_$BaseDatos, $AtajosTable> {
+  $$AtajosTableAnnotationComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  GeneratedColumn<int> get id =>
+      $composableBuilder(column: $table.id, builder: (column) => column);
+
+  GeneratedColumn<String> get nombre =>
+      $composableBuilder(column: $table.nombre, builder: (column) => column);
+
+  GeneratedColumn<String> get destino =>
+      $composableBuilder(column: $table.destino, builder: (column) => column);
+}
+
+class $$AtajosTableTableManager
+    extends
+        RootTableManager<
+          _$BaseDatos,
+          $AtajosTable,
+          AtajoApp,
+          $$AtajosTableFilterComposer,
+          $$AtajosTableOrderingComposer,
+          $$AtajosTableAnnotationComposer,
+          $$AtajosTableCreateCompanionBuilder,
+          $$AtajosTableUpdateCompanionBuilder,
+          (AtajoApp, BaseReferences<_$BaseDatos, $AtajosTable, AtajoApp>),
+          AtajoApp,
+          PrefetchHooks Function()
+        > {
+  $$AtajosTableTableManager(_$BaseDatos db, $AtajosTable table)
+    : super(
+        TableManagerState(
+          db: db,
+          table: table,
+          createFilteringComposer: () =>
+              $$AtajosTableFilterComposer($db: db, $table: table),
+          createOrderingComposer: () =>
+              $$AtajosTableOrderingComposer($db: db, $table: table),
+          createComputedFieldComposer: () =>
+              $$AtajosTableAnnotationComposer($db: db, $table: table),
+          updateCompanionCallback: ({
+            Value<int> id = const Value.absent(),
+            Value<String> nombre = const Value.absent(),
+            Value<String> destino = const Value.absent(),
+          }) => AtajosCompanion(id: id, nombre: nombre, destino: destino),
+          createCompanionCallback:
+              ({
+                Value<int> id = const Value.absent(),
+                required String nombre,
+                required String destino,
+              }) => AtajosCompanion.insert(
+                id: id,
+                nombre: nombre,
+                destino: destino,
+              ),
+          withReferenceMapper: (p0) => p0
+              .map(
+                (e) => (
+                  e.readTable<$AtajosTable, AtajoApp>(table),
+                  BaseReferences<_$BaseDatos, $AtajosTable, AtajoApp>(
+                    db,
+                    table,
+                    e,
+                  ),
+                ),
+              )
+              .toList(),
+          prefetchHooksCallback: null,
+        ),
+      );
+}
+
+typedef $$AtajosTableProcessedTableManager =
+    ProcessedTableManager<
+      _$BaseDatos,
+      $AtajosTable,
+      AtajoApp,
+      $$AtajosTableFilterComposer,
+      $$AtajosTableOrderingComposer,
+      $$AtajosTableAnnotationComposer,
+      $$AtajosTableCreateCompanionBuilder,
+      $$AtajosTableUpdateCompanionBuilder,
+      (AtajoApp, BaseReferences<_$BaseDatos, $AtajosTable, AtajoApp>),
+      AtajoApp,
+      PrefetchHooks Function()
+    >;
+typedef $$MedicionesAlmacenTableCreateCompanionBuilder =
+    MedicionesAlmacenCompanion Function({
+      Value<int> id,
+      required int bytesLibres,
+      required DateTime fecha,
+    });
+typedef $$MedicionesAlmacenTableUpdateCompanionBuilder =
+    MedicionesAlmacenCompanion Function({
+      Value<int> id,
+      Value<int> bytesLibres,
+      Value<DateTime> fecha,
+    });
+
+class $$MedicionesAlmacenTableFilterComposer
+    extends Composer<_$BaseDatos, $MedicionesAlmacenTable> {
+  $$MedicionesAlmacenTableFilterComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnFilters<int> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get bytesLibres => $composableBuilder(
+    column: $table.bytesLibres,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<DateTime> get fecha => $composableBuilder(
+    column: $table.fecha,
+    builder: (column) => ColumnFilters(column),
+  );
+}
+
+class $$MedicionesAlmacenTableOrderingComposer
+    extends Composer<_$BaseDatos, $MedicionesAlmacenTable> {
+  $$MedicionesAlmacenTableOrderingComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnOrderings<int> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get bytesLibres => $composableBuilder(
+    column: $table.bytesLibres,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<DateTime> get fecha => $composableBuilder(
+    column: $table.fecha,
+    builder: (column) => ColumnOrderings(column),
+  );
+}
+
+class $$MedicionesAlmacenTableAnnotationComposer
+    extends Composer<_$BaseDatos, $MedicionesAlmacenTable> {
+  $$MedicionesAlmacenTableAnnotationComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  GeneratedColumn<int> get id =>
+      $composableBuilder(column: $table.id, builder: (column) => column);
+
+  GeneratedColumn<int> get bytesLibres => $composableBuilder(
+    column: $table.bytesLibres,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<DateTime> get fecha =>
+      $composableBuilder(column: $table.fecha, builder: (column) => column);
+}
+
+class $$MedicionesAlmacenTableTableManager
+    extends
+        RootTableManager<
+          _$BaseDatos,
+          $MedicionesAlmacenTable,
+          MedicionAlmacen,
+          $$MedicionesAlmacenTableFilterComposer,
+          $$MedicionesAlmacenTableOrderingComposer,
+          $$MedicionesAlmacenTableAnnotationComposer,
+          $$MedicionesAlmacenTableCreateCompanionBuilder,
+          $$MedicionesAlmacenTableUpdateCompanionBuilder,
+          (
+            MedicionAlmacen,
+            BaseReferences<
+              _$BaseDatos,
+              $MedicionesAlmacenTable,
+              MedicionAlmacen
+            >,
+          ),
+          MedicionAlmacen,
+          PrefetchHooks Function()
+        > {
+  $$MedicionesAlmacenTableTableManager(
+    _$BaseDatos db,
+    $MedicionesAlmacenTable table,
+  ) : super(
+        TableManagerState(
+          db: db,
+          table: table,
+          createFilteringComposer: () =>
+              $$MedicionesAlmacenTableFilterComposer($db: db, $table: table),
+          createOrderingComposer: () =>
+              $$MedicionesAlmacenTableOrderingComposer($db: db, $table: table),
+          createComputedFieldComposer: () =>
+              $$MedicionesAlmacenTableAnnotationComposer(
+                $db: db,
+                $table: table,
+              ),
+          updateCompanionCallback:
+              ({
+                Value<int> id = const Value.absent(),
+                Value<int> bytesLibres = const Value.absent(),
+                Value<DateTime> fecha = const Value.absent(),
+              }) => MedicionesAlmacenCompanion(
+                id: id,
+                bytesLibres: bytesLibres,
+                fecha: fecha,
+              ),
+          createCompanionCallback:
+              ({
+                Value<int> id = const Value.absent(),
+                required int bytesLibres,
+                required DateTime fecha,
+              }) => MedicionesAlmacenCompanion.insert(
+                id: id,
+                bytesLibres: bytesLibres,
+                fecha: fecha,
+              ),
+          withReferenceMapper: (p0) => p0
+              .map(
+                (e) => (
+                  e.readTable<$MedicionesAlmacenTable, MedicionAlmacen>(table),
+                  BaseReferences<
+                    _$BaseDatos,
+                    $MedicionesAlmacenTable,
+                    MedicionAlmacen
+                  >(db, table, e),
+                ),
+              )
+              .toList(),
+          prefetchHooksCallback: null,
+        ),
+      );
+}
+
+typedef $$MedicionesAlmacenTableProcessedTableManager =
+    ProcessedTableManager<
+      _$BaseDatos,
+      $MedicionesAlmacenTable,
+      MedicionAlmacen,
+      $$MedicionesAlmacenTableFilterComposer,
+      $$MedicionesAlmacenTableOrderingComposer,
+      $$MedicionesAlmacenTableAnnotationComposer,
+      $$MedicionesAlmacenTableCreateCompanionBuilder,
+      $$MedicionesAlmacenTableUpdateCompanionBuilder,
+      (
+        MedicionAlmacen,
+        BaseReferences<_$BaseDatos, $MedicionesAlmacenTable, MedicionAlmacen>,
+      ),
+      MedicionAlmacen,
+      PrefetchHooks Function()
+    >;
 
 class $BaseDatosManager {
   final _$BaseDatos _db;
@@ -9198,4 +13254,22 @@ class $BaseDatosManager {
       $$TarjetasEstudioTableTableManager(_db, _db.tarjetasEstudio);
   $$EnlacesTableTableManager get enlaces =>
       $$EnlacesTableTableManager(_db, _db.enlaces);
+  $$BovedaTableTableManager get boveda =>
+      $$BovedaTableTableManager(_db, _db.boveda);
+  $$SemillasTotpTableTableManager get semillasTotp =>
+      $$SemillasTotpTableTableManager(_db, _db.semillasTotp);
+  $$AnimosTableTableManager get animos =>
+      $$AnimosTableTableManager(_db, _db.animos);
+  $$EditorialTableTableManager get editorial =>
+      $$EditorialTableTableManager(_db, _db.editorial);
+  $$EmergenciasTableTableManager get emergencias =>
+      $$EmergenciasTableTableManager(_db, _db.emergencias);
+  $$PortapapelesTableTableManager get portapapeles =>
+      $$PortapapelesTableTableManager(_db, _db.portapapeles);
+  $$UsosDiariosTableTableManager get usosDiarios =>
+      $$UsosDiariosTableTableManager(_db, _db.usosDiarios);
+  $$AtajosTableTableManager get atajos =>
+      $$AtajosTableTableManager(_db, _db.atajos);
+  $$MedicionesAlmacenTableTableManager get medicionesAlmacen =>
+      $$MedicionesAlmacenTableTableManager(_db, _db.medicionesAlmacen);
 }

@@ -121,6 +121,7 @@ class PuenteNativo(private val actividad: Activity) : MethodChannel.MethodCallHa
                     PuenteFase2(actividad).manejar(call, result) -> {}
                     PuenteFase3(actividad).manejar(call, result) -> {}
                     PuenteFase4(actividad).manejar(call, result) -> {}
+                    PuenteV15(actividad).manejar(call, result) -> {}
                     else -> result.notImplemented()
                 }
             }
@@ -143,6 +144,12 @@ class PuenteNativo(private val actividad: Activity) : MethodChannel.MethodCallHa
             }
         }
         receptorSms = null
+    }
+
+    private fun ciclosDeCarga(intent: Intent): Int? {
+        if (Build.VERSION.SDK_INT < 34) return null
+        val ciclos = intent.getIntExtra(BatteryManager.EXTRA_CYCLE_COUNT, -1)
+        return if (ciclos >= 0) ciclos else null
     }
 
     // ---------------------------------------------------------------- Batería
@@ -171,6 +178,7 @@ class PuenteNativo(private val actividad: Activity) : MethodChannel.MethodCallHa
             // EXTRA_TEMPERATURE viene en décimas de grado Celsius.
             "temperatura" to if (temperatura == Int.MIN_VALUE) null else temperatura / 10.0,
             "voltaje" to if (voltaje > 0) voltaje else null,
+            "ciclos" to ciclosDeCarga(intent),
             "salud" to when (salud) {
                 BatteryManager.BATTERY_HEALTH_GOOD -> "buena"
                 BatteryManager.BATTERY_HEALTH_OVERHEAT -> "sobrecalentada"

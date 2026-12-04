@@ -10,11 +10,13 @@ La versión 1.2 añade la salud extendida del sistema, el estado de accesibilida
 
 La versión 1.3 añade la lista de cámaras, una foto que se queda en el teléfono, la ubicación aproximada con lugares guardados y la postura de seguridad que Android sí informa. No es un antivirus y no publica en redes.
 
-La versión 1.4 cierra el encargo: clientes y trabajos locales, horas por marcas de inicio y fin, borradores de texto, tarjetas de estudio, enlaces http o https y exportación CSV por la hoja de compartir. Nada de eso se publica solo ni se sincroniza con una plataforma.
+La versión 1.4 añade clientes y trabajos locales, horas por marcas de inicio y fin, borradores de texto, tarjetas de estudio, enlaces http o https y exportación CSV por la hoja de compartir. Nada de eso se publica solo ni se sincroniza con una plataforma.
 
-## Estado final
+La versión 1.5 completa lo que el teléfono permite de las cinco fases: SMS con permiso, PDF de texto, contactos, NFC, Bluetooth emparejado, widget, atajo del panel rápido, bóveda y TOTP cifrados, consultas con clave que usted escribe, y un no claro cuando Android no entrega el dato. No es el cierre de un catálogo de 205 funciones: varias siguen siendo imposibles sin root o sin una política de Google, y están en [LIMITACIONES.md](LIMITACIONES.md).
 
-Aura 1.4 es el cierre de las cinco entregas. Cada respuesta que puede medirse sale del teléfono, de una API pública o de un dato que usted escribió. Si falta un permiso, la tarjeta lo dice y abre el ajuste.
+## Estado
+
+Aura 1.5.0 no cierra el catálogo. Cada respuesta que puede medirse sale del teléfono, de una API pública o de un dato que usted escribió. Si falta un permiso o una clave, la tarjeta lo dice.
 
 | Versión | Qué quedó |
 | --- | --- |
@@ -23,8 +25,9 @@ Aura 1.4 es el cierre de las cinco entregas. Cada respuesta que puede medirse sa
 | 1.2 | Salud extendida del sistema, accesibilidad, lectura de la pantalla con confirmación, rutinas locales y rechazo a publicar en redes |
 | 1.3 | Cámaras, foto local, ubicación aproximada, lugares, distancia en línea recta y postura de seguridad |
 | 1.4 | Trabajo freelance local, borradores, repaso, enlaces y exportación |
+| 1.5 | SMS, PDF, contactos, NFC, Bluetooth, widget, panel rápido, seguridad local, integraciones con su clave y los límites que Android no deja cruzar |
 
-Lo que sigue fuera está en [LIMITACIONES.md](LIMITACIONES.md): conversación de audio simultánea con Gemini, antivirus, redes sociales, facturación fiscal y plataformas de freelance.
+Lo que sigue fuera está en [LIMITACIONES.md](LIMITACIONES.md): conversación de audio simultánea con Gemini, Whisper dentro del APK, antivirus, redes sociales, facturación fiscal, Health Connect y el seguimiento con la app cerrada.
 
 ## Instalar el APK desde el teléfono
 

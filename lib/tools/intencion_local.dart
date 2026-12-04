@@ -3,6 +3,7 @@ import '../features/fase3/logica_fase3.dart';
 import '../features/finance/tasa_dolar.dart';
 import '../features/reminders/interpretar_aviso.dart';
 import 'calculos.dart';
+import 'intencion_v15.dart';
 
 /// Intención que se resuelve en el teléfono, sin llamar a ningún modelo.
 class IntencionLocal {
@@ -45,6 +46,9 @@ IntencionLocal? detectarIntencion(String frase, {DateTime? ahora}) {
       'texto': aviso.texto,
     });
   }
+
+  final v15 = detectarIntencionV15(normal);
+  if (v15 != null) return v15;
 
   if (RegExp(r'\b(que hora|qué hora|hora es|fecha|que dia|qué día|dia es)\b').hasMatch(normal)) {
     return const IntencionLocal('hora');

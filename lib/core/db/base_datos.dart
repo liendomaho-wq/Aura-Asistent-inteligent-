@@ -173,6 +173,75 @@ class Enlaces extends Table {
   DateTimeColumn get creada => dateTime()();
 }
 
+/// Secreto del usuario, cifrado. No es una clave de API del repositorio.
+@DataClassName('SecretoBoveda')
+class Boveda extends Table {
+  IntColumn get id => integer().autoIncrement()();
+  TextColumn get nombre => text()();
+  TextColumn get secretoCifrado => text()();
+  DateTimeColumn get creada => dateTime()();
+}
+
+@DataClassName('SemillaTotp')
+class SemillasTotp extends Table {
+  IntColumn get id => integer().autoIncrement()();
+  TextColumn get nombre => text()();
+  TextColumn get secretoCifrado => text()();
+  DateTimeColumn get creada => dateTime()();
+}
+
+@DataClassName('Animo')
+class Animos extends Table {
+  IntColumn get id => integer().autoIncrement()();
+  IntColumn get valor => integer()();
+  TextColumn get nota => text().nullable()();
+  DateTimeColumn get fecha => dateTime()();
+}
+
+@DataClassName('PiezaEditorial')
+class Editorial extends Table {
+  IntColumn get id => integer().autoIncrement()();
+  TextColumn get titulo => text()();
+  TextColumn get guion => text()();
+  DateTimeColumn get fecha => dateTime()();
+}
+
+@DataClassName('ContactoEmergencia')
+class Emergencias extends Table {
+  IntColumn get id => integer().autoIncrement()();
+  TextColumn get nombre => text()();
+  TextColumn get telefono => text()();
+}
+
+@DataClassName('RecortePortapapeles')
+class Portapapeles extends Table {
+  IntColumn get id => integer().autoIncrement()();
+  TextColumn get texto => text()();
+  DateTimeColumn get fecha => dateTime()();
+}
+
+@DataClassName('UsoGuardado')
+class UsosDiarios extends Table {
+  IntColumn get id => integer().autoIncrement()();
+  TextColumn get dia => text()();
+  TextColumn get paquete => text()();
+  IntColumn get minutos => integer()();
+}
+
+@DataClassName('AtajoApp')
+class Atajos extends Table {
+  IntColumn get id => integer().autoIncrement()();
+  TextColumn get nombre => text()();
+  TextColumn get destino => text()();
+}
+
+@DataClassName('MedicionAlmacen')
+class MedicionesAlmacen extends Table {
+  IntColumn get id => integer().autoIncrement()();
+  IntColumn get bytesLibres => integer()();
+  DateTimeColumn get fecha => dateTime()();
+}
+
 @DriftDatabase(tables: [
   Notas,
   Recordatorios,
@@ -190,6 +259,15 @@ class Enlaces extends Table {
   BorradoresTexto,
   TarjetasEstudio,
   Enlaces,
+  Boveda,
+  SemillasTotp,
+  Animos,
+  Editorial,
+  Emergencias,
+  Portapapeles,
+  UsosDiarios,
+  Atajos,
+  MedicionesAlmacen,
 ])
 class BaseDatos extends _$BaseDatos {
   BaseDatos([QueryExecutor? ejecutor]) : super(ejecutor ?? _abrir());
@@ -198,7 +276,7 @@ class BaseDatos extends _$BaseDatos {
   BaseDatos.memoria() : super(NativeDatabase.memory());
 
   @override
-  int get schemaVersion => 5;
+  int get schemaVersion => 6;
 
   @override
   MigrationStrategy get migration => MigrationStrategy(
@@ -223,6 +301,17 @@ class BaseDatos extends _$BaseDatos {
             await m.createTable(borradoresTexto);
             await m.createTable(tarjetasEstudio);
             await m.createTable(enlaces);
+          }
+          if (from < 6) {
+            await m.createTable(boveda);
+            await m.createTable(semillasTotp);
+            await m.createTable(animos);
+            await m.createTable(editorial);
+            await m.createTable(emergencias);
+            await m.createTable(portapapeles);
+            await m.createTable(usosDiarios);
+            await m.createTable(atajos);
+            await m.createTable(medicionesAlmacen);
           }
         },
       );
@@ -503,6 +592,88 @@ class BaseDatos extends _$BaseDatos {
   }
 
   Future<int> borrarMemoria() => delete(mensajes).go();
+
+  Future<int> guardarSecreto(String nombre, String cifrado) => into(boveda).insert(BovedaCompanion.insert(
+        nombre: nombre,
+        secretoCifrado: cifrado,
+        creada: DateTime.now(),
+      ));
+
+  Future<List<SecretoBoveda>> listarSecretos() => (select(boveda)..orderBy([(b) => OrderingTerm.asc(b.nombre)])).get();
+
+  Future<void> borrarSecreto(int id) => (delete(boveda)..where((b) => b.id.equals(id))).go();
+
+  Future<int> guardarSemilla(String nombre, String cifrado) => into(semillasTotp).insert(SemillasTotpCompanion.insert(
+        nombre: nombre,
+        secretoCifrado: cifrado,
+        creada: DateTime.now(),
+      ));
+
+  Future<List<SemillaTotp>> listarSemillas() => (select(semillasTotp)..orderBy([(s) => OrderingTerm.asc(s.nombre)])).get();
+
+  Future<void> borrarSemilla(int id) => (delete(semillasTotp)..where((s) => s.id.equals(id))).go();
+
+  Future<int> anotarAnimo(int valor, String? nota) => into(animos).insert(AnimosCompanion.insert(
+        valor: valor,
+        nota: Value(nota),
+        fecha: DateTime.now(),
+      ));
+
+  Future<List<Animo>> listarAnimos() => (select(animos)..orderBy([(a) => OrderingTerm.desc(a.fecha)])).get();
+
+  Future<int> guardarPieza(String titulo, String guion, DateTime fecha) => into(editorial).insert(EditorialCompanion.insert(
+        titulo: titulo,
+        guion: guion,
+        fecha: fecha,
+      ));
+
+  Future<List<PiezaEditorial>> listarPiezas() => (select(editorial)..orderBy([(e) => OrderingTerm.asc(e.fecha)])).get();
+
+  Future<void> borrarPieza(int id) => (delete(editorial)..where((e) => e.id.equals(id))).go();
+
+  Future<int> guardarEmergencia(String nombre, String telefono) => into(emergencias).insert(EmergenciasCompanion.insert(
+        nombre: nombre,
+        telefono: telefono,
+      ));
+
+  Future<List<ContactoEmergencia>> listarEmergencias() => (select(emergencias)..orderBy([(e) => OrderingTerm.asc(e.nombre)])).get();
+
+  Future<void> borrarEmergencia(int id) => (delete(emergencias)..where((e) => e.id.equals(id))).go();
+
+  Future<int> guardarRecorte(String texto) => into(portapapeles).insert(PortapapelesCompanion.insert(
+        texto: texto,
+        fecha: DateTime.now(),
+      ));
+
+  Future<List<RecortePortapapeles>> listarRecortes() => (select(portapapeles)
+        ..orderBy([(p) => OrderingTerm.desc(p.fecha)])
+        ..limit(30))
+      .get();
+
+  Future<void> guardarUso(String dia, String paquete, int minutos) async {
+    await (delete(usosDiarios)..where((u) => u.dia.equals(dia) & u.paquete.equals(paquete))).go();
+    await into(usosDiarios).insert(UsosDiariosCompanion.insert(dia: dia, paquete: paquete, minutos: minutos));
+  }
+
+  Future<List<UsoGuardado>> usosDesde(String dia) =>
+      (select(usosDiarios)..where((u) => u.dia.isBiggerOrEqualValue(dia))).get();
+
+  Future<int> guardarAtajo(String nombre, String destino) => into(atajos).insert(AtajosCompanion.insert(
+        nombre: nombre,
+        destino: destino,
+      ));
+
+  Future<List<AtajoApp>> listarAtajos() => (select(atajos)..orderBy([(a) => OrderingTerm.asc(a.nombre)])).get();
+
+  Future<void> anotarAlmacen(int bytes) => into(medicionesAlmacen).insert(MedicionesAlmacenCompanion.insert(
+        bytesLibres: bytes,
+        fecha: DateTime.now(),
+      ));
+
+  Future<List<MedicionAlmacen>> ultimasMediciones() => (select(medicionesAlmacen)
+        ..orderBy([(m) => OrderingTerm.desc(m.fecha)])
+        ..limit(2))
+      .get();
 }
 
 LazyDatabase _abrir() {

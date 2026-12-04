@@ -7,6 +7,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:path_provider/path_provider.dart';
 import 'package:record/record.dart';
+import 'package:timezone/timezone.dart' as tz;
 import 'package:vosk_flutter_service/vosk_flutter_service.dart';
 
 import '../../core/proveedores.dart';
@@ -37,9 +38,25 @@ class _PantallaPomodoroState extends ConsumerState<PantallaPomodoro> {
   void _alternar() {
     if (_corriendo) {
       _reloj?.cancel();
+      ref.read(avisosProvider).cancel(id: 112);
       setState(() => _corriendo = false);
       return;
     }
+    final fin = tz.TZDateTime.now(tz.local).add(Duration(seconds: _estado.segundosRestantes));
+    ref.read(avisosProvider).zonedSchedule(
+          id: 112,
+          scheduledDate: fin,
+          notificationDetails: const NotificationDetails(
+            android: AndroidNotificationDetails(
+              'aura_pomodoro',
+              'Pomodoro',
+              channelDescription: 'Aviso al terminar la fase, aunque cierre la pantalla. El reloj de la app no sigue si se cierra.',
+            ),
+          ),
+          androidScheduleMode: AndroidScheduleMode.inexactAllowWhileIdle,
+          title: 'Pomodoro',
+          body: 'Debería terminar esta fase. Si cerró la pantalla, el contador de Aura no siguió; este aviso sí se programó.',
+        );
     _reloj = Timer.periodic(const Duration(seconds: 1), (_) async {
       final anterior = _estado.fase;
       final siguiente = _estado.tick();

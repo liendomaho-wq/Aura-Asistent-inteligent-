@@ -26,6 +26,7 @@ import 'herramientas_fase2.dart';
 import 'herramientas_fase3.dart';
 import 'herramientas_fase4.dart';
 import 'herramientas_fase5.dart';
+import 'herramientas_v15.dart';
 
 /// Dependencias reales que comparten las herramientas.
 class ServiciosAura {
@@ -82,6 +83,7 @@ List<Herramienta> crearHerramientas(ServiciosAura s) => [
       ...crearHerramientasFase3(s),
       ...crearHerramientasFase4(s),
       ...crearHerramientasFase5(s),
+      ...crearHerramientasV15(s),
     ];
 
 ResultadoHerramienta _error(String titulo, String detalle) =>
@@ -1555,17 +1557,33 @@ class _Red extends Herramienta {
       ip = null;
     }
     int? latencia;
+    int? variacion;
     String? falloLatencia;
+    final muestras = <int>[];
     try {
-      final reloj = Stopwatch()..start();
-      await s.dio.head<dynamic>(
-        'https://www.gstatic.com/generate_204',
-        options: Options(validateStatus: (c) => c != null && c < 500, receiveTimeout: const Duration(seconds: 8)),
-      );
-      reloj.stop();
-      latencia = reloj.elapsedMilliseconds;
+      for (var i = 0; i < 3; i++) {
+        final reloj = Stopwatch()..start();
+        await s.dio.head<dynamic>(
+          'https://www.gstatic.com/generate_204',
+          options: Options(validateStatus: (c) => c != null && c < 500, receiveTimeout: const Duration(seconds: 8)),
+        );
+        reloj.stop();
+        muestras.add(reloj.elapsedMilliseconds);
+      }
+      latencia = muestras.reduce((a, b) => a + b) ~/ muestras.length;
+      final media = latencia.toDouble();
+      variacion = (muestras.map((m) => (m - media).abs()).reduce((a, b) => a + b) / muestras.length).round();
     } catch (e) {
-      falloLatencia = 'No pude medir la latencia HTTP.';
+      falloLatencia = muestras.isEmpty ? 'No pude medir la latencia HTTP.' : null;
+      if (muestras.isNotEmpty) latencia = muestras.reduce((a, b) => a + b) ~/ muestras.length;
+    }
+    int? rssi;
+    try {
+      final senal = await s.nativo.puente('senalWifi');
+      final valor = senal['rssi'];
+      if (valor is num) rssi = valor.toInt();
+    } catch (_) {
+      rssi = null;
     }
     double? mbps;
     int? bytes;
@@ -1585,7 +1603,7 @@ class _Red extends Herramienta {
     }
     final voz = StringBuffer('Red: ${nombres.join(', ')}.');
     if (ip != null) voz.write(' IP local $ip.');
-    if (latencia != null) voz.write(' Latencia HTTP $latencia milisegundos.');
+    if (latencia != null) voz.write(' Latencia HTTP media $latencia milisegundos.');
     if (mbps != null) voz.write(' Una muestra dio ${mbps.toStringAsFixed(1)} megabits por segundo.');
     return ResultadoHerramienta(
       voz: voz.toString(),
@@ -1596,9 +1614,11 @@ class _Red extends Herramienta {
           'tipos': nombres,
           'ip': ip,
           'latenciaMs': latencia,
+          'variacionMs': variacion,
+          'rssi': rssi,
           'muestraBytes': bytes,
           'mbps': mbps,
-          'aviso': 'La latencia es HTTP, no un ping ICMP. La velocidad es una sola descarga corta, no un test de laboratorio.',
+          'aviso': 'La latencia es HTTP, no un ping ICMP. La variación es la desviación media de tres muestras. La señal Wi-Fi, si aparece, no incluye el nombre de la red. La velocidad es una sola descarga corta.',
           'falloLatencia': ?falloLatencia,
           'falloVelocidad': ?falloVelocidad,
         },

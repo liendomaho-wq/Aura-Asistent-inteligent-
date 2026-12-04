@@ -3,6 +3,8 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../core/proveedores.dart';
 import '../../core/theme.dart';
+import '../v15/claves_servicio.dart';
+import '../v15/logica_v15.dart';
 import '../voice/estado_aura.dart';
 import 'ajustes.dart';
 
@@ -24,6 +26,12 @@ class _PantallaAjustesState extends ConsumerState<PantallaAjustes> {
   late final TextEditingController _modeloTts;
   late final TextEditingController _prompt;
   late final TextEditingController _clienteGoogle;
+  late final TextEditingController _canal;
+  late final TextEditingController _modeloVision;
+  late final TextEditingController _ocupado;
+  final Map<String, TextEditingController> _claves = {
+    for (final id in ClavesServicio.ids) id: TextEditingController(),
+  };
   List<Map<String, String>> _voces = const [];
   double? _velocidad;
   double? _tono;
@@ -41,6 +49,9 @@ class _PantallaAjustesState extends ConsumerState<PantallaAjustes> {
     _modeloTts = TextEditingController(text: a.modeloTts);
     _prompt = TextEditingController(text: a.promptPersonalizado ?? '');
     _clienteGoogle = TextEditingController(text: a.clienteGoogle);
+    _canal = TextEditingController(text: a.canalYoutube);
+    _modeloVision = TextEditingController(text: a.modeloVision);
+    _ocupado = TextEditingController(text: a.mensajeOcupado);
     _cargarVoces();
   }
 
@@ -64,6 +75,12 @@ class _PantallaAjustesState extends ConsumerState<PantallaAjustes> {
     _modeloTts.dispose();
     _prompt.dispose();
     _clienteGoogle.dispose();
+    _canal.dispose();
+    _modeloVision.dispose();
+    _ocupado.dispose();
+    for (final c in _claves.values) {
+      c.dispose();
+    }
     super.dispose();
   }
 
@@ -173,7 +190,47 @@ class _PantallaAjustesState extends ConsumerState<PantallaAjustes> {
             ),
           ),
           const SizedBox(height: 12),
-          TextField(controller: _prompt, minLines: 3, maxLines: 6, decoration: const InputDecoration(labelText: 'Personalidad (vacío = la de Aura)')),
+          DropdownButton<String>(
+            isExpanded: true,
+            value: personalidades.contains(a.personalidad) ? a.personalidad : 'formal',
+            items: const [
+              DropdownMenuItem(value: 'formal', child: Text('Tono formal')),
+              DropdownMenuItem(value: 'casual', child: Text('Tono cercano, de usted')),
+              DropdownMenuItem(value: 'coach', child: Text('Tono de entrenador, de usted')),
+            ],
+            onChanged: (modo) {
+              if (modo == null) return;
+              ref.read(ajustesProvider.notifier).actualizar(a.copyWith(personalidad: modo));
+            },
+          ),
+          SwitchListTile(
+            title: const Text('Leer títulos al conducir'),
+            subtitle: const Text('Con acceso a notificaciones, lee el título de las nuevas. No lee el cuerpo.'),
+            value: a.modoConduccion,
+            onChanged: (v) => ref.read(ajustesProvider.notifier).actualizar(a.copyWith(modoConduccion: v)),
+          ),
+          SwitchListTile(
+            title: const Text('Leer SMS al llegar'),
+            subtitle: const Text('Hace falta el permiso de SMS. No guardo el texto.'),
+            value: a.leerSms,
+            onChanged: (v) => ref.read(ajustesProvider.notifier).actualizar(a.copyWith(leerSms: v)),
+          ),
+          TextField(controller: _ocupado, decoration: const InputDecoration(labelText: 'Texto de ocupado (no se envía solo)')),
+          const SizedBox(height: 8),
+          TextField(controller: _canal, decoration: const InputDecoration(labelText: 'Id del canal de YouTube')),
+          const SizedBox(height: 8),
+          TextField(controller: _modeloVision, decoration: const InputDecoration(labelText: 'Modelo de Gemini para visión')),
+          const SizedBox(height: 8),
+          for (final id in ClavesServicio.ids)
+            Padding(
+              padding: const EdgeInsets.only(bottom: 8),
+              child: TextField(
+                controller: _claves[id],
+                obscureText: !id.endsWith('url'),
+                decoration: InputDecoration(labelText: 'Clave o URL: $id', hintText: 'Vacío conserva la guardada'),
+              ),
+            ),
+          TextField(controller: _prompt, minLines: 3, maxLines: 6, decoration: const InputDecoration(labelText: 'Personalidad extra (vacío = la de Aura)')),
           const SizedBox(height: 16),
           FilledButton(onPressed: _guardarTextos, child: const Text('Guardar')),
           TextButton(
@@ -203,7 +260,16 @@ class _PantallaAjustesState extends ConsumerState<PantallaAjustes> {
           promptPersonalizado: _prompt.text.trim().isEmpty ? null : _prompt.text.trim(),
           borrarPrompt: _prompt.text.trim().isEmpty,
           clienteGoogle: _clienteGoogle.text.trim(),
+          canalYoutube: _canal.text.trim(),
+          modeloVision: _modeloVision.text.trim().isEmpty ? a.modeloVision : _modeloVision.text.trim(),
+          mensajeOcupado: _ocupado.text.trim(),
         ));
+    for (final entrada in _claves.entries) {
+      if (entrada.value.text.trim().isNotEmpty) {
+        await ClavesServicio.guardar(entrada.key, entrada.value.text);
+        entrada.value.clear();
+      }
+    }
     _gemini.clear();
     _openrouter.clear();
     if (mounted) {

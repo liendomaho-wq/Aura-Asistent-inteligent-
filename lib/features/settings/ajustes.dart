@@ -29,6 +29,12 @@ class AjustesAura {
     this.memoriaActiva = true,
     this.promptPersonalizado,
     this.clienteGoogle = '',
+    this.personalidad = 'formal',
+    this.modoConduccion = false,
+    this.leerSms = false,
+    this.mensajeOcupado = '',
+    this.canalYoutube = '',
+    this.modeloVision = 'gemini-flash-latest',
   });
 
   final String nombreUsuario;
@@ -62,6 +68,14 @@ class AjustesAura {
 
   /// Identificador público de cliente OAuth (web), si Google Cloud lo exige. No es una clave secreta.
   final String clienteGoogle;
+
+  /// formal, casual o coach. Siempre de usted.
+  final String personalidad;
+  final bool modoConduccion;
+  final bool leerSms;
+  final String mensajeOcupado;
+  final String canalYoutube;
+  final String modeloVision;
 
   bool get tieneGemini => claveGemini.trim().isNotEmpty;
   bool get tieneOpenRouter => claveOpenRouter.trim().isNotEmpty;
@@ -100,6 +114,12 @@ class AjustesAura {
     bool? memoriaActiva,
     String? promptPersonalizado,
     String? clienteGoogle,
+    String? personalidad,
+    bool? modoConduccion,
+    bool? leerSms,
+    String? mensajeOcupado,
+    String? canalYoutube,
+    String? modeloVision,
     bool borrarPrompt = false,
   }) {
     return AjustesAura(
@@ -127,6 +147,12 @@ class AjustesAura {
       promptPersonalizado:
           borrarPrompt ? null : (promptPersonalizado ?? this.promptPersonalizado),
       clienteGoogle: clienteGoogle ?? this.clienteGoogle,
+      personalidad: personalidad ?? this.personalidad,
+      modoConduccion: modoConduccion ?? this.modoConduccion,
+      leerSms: leerSms ?? this.leerSms,
+      mensajeOcupado: mensajeOcupado ?? this.mensajeOcupado,
+      canalYoutube: canalYoutube ?? this.canalYoutube,
+      modeloVision: modeloVision ?? this.modeloVision,
     );
   }
 }
@@ -176,6 +202,12 @@ class RepositorioAjustes {
       memoriaActiva: p.getBool('memoria') ?? true,
       promptPersonalizado: p.getString('prompt'),
       clienteGoogle: p.getString('cliente_google') ?? '',
+      personalidad: p.getString('personalidad') ?? d.personalidad,
+      modoConduccion: p.getBool('modo_conduccion') ?? false,
+      leerSms: p.getBool('leer_sms') ?? false,
+      mensajeOcupado: p.getString('mensaje_ocupado') ?? '',
+      canalYoutube: p.getString('canal_youtube') ?? '',
+      modeloVision: p.getString('modelo_vision') ?? d.modeloVision,
     );
   }
 
@@ -201,6 +233,12 @@ class RepositorioAjustes {
     await p.setBool('huella', a.exigirHuella);
     await p.setBool('memoria', a.memoriaActiva);
     await p.setString('cliente_google', a.clienteGoogle);
+    await p.setString('personalidad', a.personalidad);
+    await p.setBool('modo_conduccion', a.modoConduccion);
+    await p.setBool('leer_sms', a.leerSms);
+    await p.setString('mensaje_ocupado', a.mensajeOcupado);
+    await p.setString('canal_youtube', a.canalYoutube);
+    await p.setString('modelo_vision', a.modeloVision);
     if (a.promptPersonalizado == null) {
       await p.remove('prompt');
     } else {

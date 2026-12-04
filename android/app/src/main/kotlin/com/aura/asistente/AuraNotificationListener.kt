@@ -17,6 +17,43 @@ import android.service.notification.StatusBarNotification
  */
 class AuraNotificationListener : NotificationListenerService() {
 
+    override fun onNotificationPosted(sbn: StatusBarNotification?) {
+        if (sbn == null || sbn.packageName == packageName) return
+        val titulo = sbn.notification.extras.getCharSequence(android.app.Notification.EXTRA_TITLE)?.toString() ?: return
+        val paquete = sbn.packageName.lowercase()
+        if (paquete.contains("workana") || titulo.lowercase().contains("workana")) {
+            avisarWorkana(titulo)
+        }
+        val prefs = getSharedPreferences("FlutterSharedPreferences", MODE_PRIVATE)
+        if (prefs.getBoolean("flutter.modo_conduccion", false)) {
+            hablarTitulo(titulo)
+        }
+    }
+
+    private fun avisarWorkana(titulo: String) {
+        val canal = "aura_workana"
+        val gestor = getSystemService(android.app.NotificationManager::class.java)
+        if (android.os.Build.VERSION.SDK_INT >= 26) {
+            gestor.createNotificationChannel(
+                android.app.NotificationChannel(canal, "Avisos de Workana", android.app.NotificationManager.IMPORTANCE_DEFAULT),
+            )
+        }
+        val aviso = android.app.Notification.Builder(this, canal)
+            .setSmallIcon(android.R.drawable.stat_notify_chat)
+            .setContentTitle("Workana")
+            .setContentText(titulo.take(120))
+            .build()
+        gestor.notify(7101, aviso)
+    }
+
+    private fun hablarTitulo(titulo: String) {
+        lateinit var voz: android.speech.tts.TextToSpeech
+        voz = android.speech.tts.TextToSpeech(this) { estado ->
+            if (estado != android.speech.tts.TextToSpeech.SUCCESS) return@TextToSpeech
+            voz.speak(titulo.take(120), android.speech.tts.TextToSpeech.QUEUE_ADD, null, "aura-conducir")
+        }
+    }
+
     override fun onListenerConnected() {
         super.onListenerConnected()
         instancia = this

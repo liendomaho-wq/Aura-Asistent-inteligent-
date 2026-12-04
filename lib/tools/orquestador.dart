@@ -6,6 +6,7 @@ import '../features/ai_engine/motor_ia.dart';
 import '../features/cards/leer_respuesta.dart';
 import '../features/cards/tarjeta.dart';
 import '../features/settings/ajustes.dart';
+import '../features/v15/logica_v15.dart';
 import 'herramienta.dart';
 import 'intencion_local.dart';
 
@@ -136,6 +137,16 @@ class Orquestador {
     final sistema = StringBuffer(await cargarPrompt())
       ..writeln()
       ..writeln('La persona se llama ${ajustes.nombreUsuario}. Trátela de usted y sea breve.')
+      ..writeln(textoPersonalidad(ajustes.personalidad));
+    final relacionadas = await base.buscarNotas(texto);
+    if (relacionadas.isNotEmpty) {
+      sistema.writeln('Notas del teléfono que coinciden por palabras. Úselas solo si vienen al caso. No invente el resto:');
+      for (final nota in relacionadas.take(3)) {
+        final cuerpo = nota.contenido.length > 180 ? nota.contenido.substring(0, 180) : nota.contenido;
+        sistema.writeln('- ${nota.titulo}: $cuerpo');
+      }
+    }
+    sistema
       ..writeln('Si necesita un dato real, llame una herramienta. No invente cifras.')
       ..writeln('Si responde sin herramienta, devuelva solo JSON: '
           '{"habla":"frase breve","tarjeta":{"tipo":"texto","titulo":"...","datos":{"texto":"..."}}}. '

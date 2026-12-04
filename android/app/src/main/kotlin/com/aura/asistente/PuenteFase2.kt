@@ -213,6 +213,10 @@ class PuenteFase2(private val actividad: Activity) {
         val nombre = when (permiso) {
             "registro_llamadas" -> Manifest.permission.READ_CALL_LOG
             "microfono" -> Manifest.permission.RECORD_AUDIO
+            "sms" -> Manifest.permission.READ_SMS
+            "contactos_escribir" -> Manifest.permission.WRITE_CONTACTS
+            "colgar" -> Manifest.permission.ANSWER_PHONE_CALLS
+            "bluetooth" -> Manifest.permission.BLUETOOTH_CONNECT
             else -> throw ErrorAura("PERMISO", "Permiso no reconocido.")
         }
         if (actividad.checkSelfPermission(nombre) == PackageManager.PERMISSION_GRANTED) {
